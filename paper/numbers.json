@@ -1,0 +1,319 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "long cycle",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "third rate",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "floor 2 1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "floor 1 2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "floor 3 2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "floor 2 3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "floor 4 1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "floor 1 4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "floor 6 1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "floor 1 6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "floor 5 4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C- is largest",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "test and radius",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "other letters",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lap",
+      "ok": true
+    },
+    {
+      "detail": "[19, 31, 21]",
+      "name": "lap closes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "negative (1, 1, 2, 2, 2)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "negative (1, 2, 1, 2, 2)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ratio above the floor",
+      "ok": true
+    },
+    {
+      "detail": "1038",
+      "name": "necklaces",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bounds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "signs",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "floors": "$2$ & $1$ & $1$ & $1.5850$ & $1.5954$ \\\\\n$1$ & $2$ & $1$ & $1.5850$ & $1.5918$ \\\\\n$3$ & $2$ & $2$ & $2.3219$ & $2.3311$ \\\\\n$2$ & $3$ & $2$ & $2.3219$ & $2.3289$ \\\\\n$4$ & $1$ & $2$ & $2.3219$ & $2.3305$ \\\\\n$1$ & $4$ & $2$ & $2.3219$ & $2.3255$ \\\\\n$6$ & $1$ & $2$ & $2.8074$ & $2.8121$ \\\\\n$1$ & $6$ & $2$ & $2.8074$ & $2.8094$ \\\\\n$5$ & $4$ & $3$ & $3.1699$ & $3.1756$ \\\\"
+  },
+  "values": {
+    "lapStates": {
+      "auxiliary": false,
+      "key": "lapStates",
+      "note": "Cycle for c = 3",
+      "ratio": null,
+      "raw": "19,31,21",
+      "tex": "19,31,21",
+      "word": null
+    },
+    "logThree": {
+      "auxiliary": false,
+      "key": "logThree",
+      "note": "log2(3), cut",
+      "ratio": null,
+      "raw": "1.5849",
+      "tex": "1.5849",
+      "word": null
+    },
+    "longRatio": {
+      "auxiliary": false,
+      "key": "longRatio",
+      "note": "59/36, cut",
+      "ratio": null,
+      "raw": "1.6388",
+      "tex": "1.6388",
+      "word": null
+    },
+    "lowRatio": {
+      "auxiliary": false,
+      "key": "lowRatio",
+      "note": "S/L of 1,1,2,2,2",
+      "ratio": null,
+      "raw": "1.6",
+      "tex": "1.6",
+      "word": null
+    },
+    "rOne": {
+      "auxiliary": false,
+      "key": "rOne",
+      "note": "r_1 for a = 2, b = 1",
+      "ratio": null,
+      "raw": "0.4500",
+      "tex": "0.4500",
+      "word": null
+    },
+    "rTwo": {
+      "auxiliary": false,
+      "key": "rTwo",
+      "note": "r_2 for a = 2, b = 1",
+      "ratio": null,
+      "raw": "-0.3058",
+      "tex": "-0.3058",
+      "word": null
+    },
+    "rateHigh": {
+      "auxiliary": false,
+      "key": "rateHigh",
+      "note": "M(mu)",
+      "ratio": null,
+      "raw": "0.0406",
+      "tex": "0.0406",
+      "word": null
+    },
+    "rateLow": {
+      "auxiliary": false,
+      "key": "rateLow",
+      "note": "m(mu)",
+      "ratio": null,
+      "raw": "-0.0333",
+      "tex": "-0.0333",
+      "word": null
+    },
+    "ratesLength": {
+      "auxiliary": false,
+      "key": "ratesLength",
+      "note": "Length of the listed words",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": null
+    },
+    "ratesMax": {
+      "auxiliary": false,
+      "key": "ratesMax",
+      "note": "Largest rate",
+      "ratio": null,
+      "raw": "0.0367",
+      "tex": "0.0367",
+      "word": null
+    },
+    "ratesMin": {
+      "auxiliary": false,
+      "key": "ratesMin",
+      "note": "Least rate",
+      "ratio": null,
+      "raw": "-0.0275",
+      "tex": "-0.0275",
+      "word": null
+    },
+    "ratesReal": {
+      "auxiliary": false,
+      "key": "ratesReal",
+      "note": "Realizable ones",
+      "ratio": null,
+      "raw": "496",
+      "tex": "496",
+      "word": null
+    },
+    "ratesWords": {
+      "auxiliary": false,
+      "key": "ratesWords",
+      "note": "Words of length 18",
+      "ratio": null,
+      "raw": "1038",
+      "tex": "1038",
+      "word": null
+    },
+    "sixCount": {
+      "auxiliary": false,
+      "key": "sixCount",
+      "note": "Orderings up to rotation",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": null
+    },
+    "sixMax": {
+      "auxiliary": false,
+      "key": "sixMax",
+      "note": "Largest spectral radius",
+      "ratio": null,
+      "raw": "1.0225",
+      "tex": "1.0225",
+      "word": null
+    },
+    "sixMaxWord": {
+      "auxiliary": false,
+      "key": "sixMaxWord",
+      "note": "Word along C-",
+      "ratio": null,
+      "raw": "1,2,1,2,1,3",
+      "tex": "1,2,1,2,1,3",
+      "word": null
+    },
+    "sixMin": {
+      "auxiliary": false,
+      "key": "sixMin",
+      "note": "Least spectral radius",
+      "ratio": null,
+      "raw": "0.8582",
+      "tex": "0.8582",
+      "word": null
+    },
+    "sixMinWord": {
+      "auxiliary": false,
+      "key": "sixMinWord",
+      "note": "A word with it",
+      "ratio": null,
+      "raw": "1,1,1,2,3,2",
+      "tex": "1,1,1,2,3,2",
+      "word": null
+    },
+    "sixOther": {
+      "auxiliary": false,
+      "key": "sixOther",
+      "note": "Largest for 1,1,2,2,2,3",
+      "ratio": null,
+      "raw": "0.5773",
+      "tex": "0.5773",
+      "word": null
+    },
+    "sixRatio": {
+      "auxiliary": false,
+      "key": "sixRatio",
+      "note": "S/L of 1,1,1,2,2,3",
+      "ratio": null,
+      "raw": "5/3",
+      "tex": "5/3",
+      "word": null
+    },
+    "sixValues": {
+      "auxiliary": false,
+      "key": "sixValues",
+      "note": "Different spectral radii",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": null
+    },
+    "thetaTwoOne": {
+      "auxiliary": false,
+      "key": "thetaTwoOne",
+      "note": "theta(2,1), cut",
+      "ratio": null,
+      "raw": "1.5954",
+      "tex": "1.5954",
+      "word": null
+    }
+  }
+}
