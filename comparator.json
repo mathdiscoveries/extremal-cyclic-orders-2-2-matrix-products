@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SignDetDecidesCyclicOrderMaximizesSpectral.extremal_cycles_exist",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.cycle_determines_product",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_neg",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_pos",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_zero",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.four_letter_identity",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.sign_condition_exact",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.coupled_lap_iff_map",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_lap_iff_cycle",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.lap_word_letters",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.partB_realizable_iff",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.partB_one_ordering",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.partC_det_neg",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.partC_det_pos",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
+    "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,600 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "a",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "b",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "e",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "d",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "c₀",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "f₀",
+              "type": "ℕ"
+            }
+          ],
+          "name": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.coupled",
+          "type": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "a",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "b",
+              "type": "ℕ"
+            }
+          ],
+          "name": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence",
+          "type": "ℕ → ℕ → SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily"
+        }
+      ],
+      "kind": "inductive",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.IsLapWord",
+      "type": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily → ℕ → {L : ℕ} → [NeZero L] → (Fin L → ℕ × ℕ) → Prop",
+      "value": "fun (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily) (N : ℕ) {L : ℕ} [NeZero L] (w : Fin L → ℕ × ℕ) =>\n  match F with\n  | SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.coupled a b e d c₀ f₀ =>\n    ∃ (x : Fin L → ℕ) (y : Fin L → ℕ),\n      (∀ (i : Fin L), Odd (x i) ∧ Odd (y i)) ∧\n        ∀ (i : Fin L),\n          2 ^ (w i).1 * x (i + 1) = a * x i + b * y i + N * c₀ ∧ 2 ^ (w i).2 * y (i + 1) = e * x i + d * y i + N * f₀\n  | SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence a b =>\n    ∃ (x : Fin L → ℕ),\n      (∀ (i : Fin L), Odd (x i)) ∧ ∀ (i : Fin L), (w i).2 = 0 ∧ 2 ^ (w i).1 * x (i + 1) = a * x i + b * x (i - 1) + N"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.IsLetter",
+      "type": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily → ℕ × ℕ → Prop",
+      "value": "fun (x : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily) (x_1 : ℕ × ℕ) =>\n  match x, x_1 with\n  | SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.coupled a b e d c₀ f₀, l => 1 ≤ l.1 ∧ 1 ≤ l.2\n  | SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence a b, l => 1 ≤ l.1 ∧ l.2 = 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.IsValid",
+      "type": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily → Prop",
+      "value": "fun (x : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily) =>\n  match x with\n  | SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.coupled a b e d c₀ f₀ =>\n    1 ≤ b ∧\n      1 ≤ e ∧ (a ≠ 0 ∨ d ≠ 0) ∧ Odd (↑a * ↑d - ↑b * ↑e) ∧ (c₀ ≠ 0 ∨ f₀ ≠ 0) ∧ c₀ ≡ a + b [MOD 2] ∧ f₀ ≡ e + d [MOD 2]\n  | SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence a b => 1 ≤ a ∧ 1 ≤ b ∧ Odd (a + b)",
+      "value_typed": "fun (x : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily) =>\n  match x with\n  | SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.coupled a b e d c₀ f₀ =>\n    1 ≤ b ∧\n      1 ≤ e ∧\n        (a ≠ 0 ∨ d ≠ 0) ∧\n          Odd ((↑a : ℤ) * (↑d : ℤ) - (↑b : ℤ) * (↑e : ℤ)) ∧ (c₀ ≠ 0 ∨ f₀ ≠ 0) ∧ c₀ ≡ a + b [MOD 2] ∧ f₀ ≡ e + d [MOD 2]\n  | SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence a b => 1 ≤ a ∧ 1 ≤ b ∧ Odd (a + b)"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.Realizable",
+      "type": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily → {L : ℕ} → [NeZero L] → (Fin L → ℕ × ℕ) → Prop",
+      "value": "fun (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily) {L : ℕ} [NeZero L] (w : Fin L → ℕ × ℕ) =>\n  ∃ (N : ℕ), Odd N ∧ F.IsLapWord N w"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.matrix",
+      "type": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily → Matrix (Fin 2) (Fin 2) ℝ",
+      "value": "fun (x : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily) =>\n  match x with\n  | SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.coupled a b e d c₀ f₀ => !![↑a, ↑b; ↑e, ↑d]\n  | SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence a b => !![↑a, ↑b; 1, 0]",
+      "value_typed": "fun (x : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily) =>\n  match x with\n  | SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.coupled a b e d c₀ f₀ =>\n    !![(↑a : ℝ), (↑b : ℝ); (↑e : ℝ), (↑d : ℝ)]\n  | SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence a b => !![(↑a : ℝ), (↑b : ℝ); 1, 0]"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies",
+      "type": "Finset (ℕ × ℕ) → (ℕ × ℕ → ℚ) → {L : ℕ} → (Fin L → ℕ × ℕ) → Prop",
+      "value": "fun (K : Finset (ℕ × ℕ)) (μ : ℕ × ℕ → ℚ) {L : ℕ} (w : Fin L → ℕ × ℕ) =>\n  (∀ (i : Fin L), w i ∈ K) ∧ ∀ k ∈ K, ↑{i : Fin L | w i = k}.card = ↑L * μ k",
+      "value_typed": "fun (K : Finset (ℕ × ℕ)) (μ : ℕ × ℕ → ℚ) {L : ℕ} (w : Fin L → ℕ × ℕ) =>\n  (∀ (i : Fin L), w i ∈ K) ∧ ∀ k ∈ K, (↑{i : Fin L | w i = k}.card : ℚ) = (↑L : ℚ) * μ k"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.IsAdmissible",
+      "type": "Finset (ℕ × ℕ) → (ℕ × ℕ → ℚ) → ℕ → Prop",
+      "value": "fun (K : Finset (ℕ × ℕ)) (μ : ℕ × ℕ → ℚ) (L : ℕ) => ∀ k ∈ K, ∃ (m : ℕ), ↑L * μ k = ↑m",
+      "value_typed": "fun (K : Finset (ℕ × ℕ)) (μ : ℕ × ℕ → ℚ) (L : ℕ) => ∀ k ∈ K, ∃ (m : ℕ), (↑L : ℚ) * μ k = (↑m : ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus",
+      "type": "{n : ℕ} → [NeZero n] → Equiv.Perm (Fin n) → Prop",
+      "value": "fun {n : ℕ} [NeZero n] (g : Equiv.Perm (Fin n)) =>\n  ∀ (i j : Fin n),\n    i < j →\n      (SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours g i j ↔\n        ↑i + 1 + (↑j + 1) = n ∨\n          ↑i + 1 + (↑j + 1) = n + 2 ∨ ↑i + 1 = 1 ∧ ↑j + 1 = n ∨ Even n ∧ ↑i + 1 = n / 2 ∧ ↑j + 1 = n / 2 + 1)",
+      "value_typed": "fun {n : ℕ} [NeZero n] (g : Equiv.Perm (Fin n)) =>\n  ∀ (i j : Fin n),\n    i < j →\n      (SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours g i j ↔\n        (↑i : ℕ) + 1 + ((↑j : ℕ) + 1) = n ∨\n          (↑i : ℕ) + 1 + ((↑j : ℕ) + 1) = n + 2 ∨\n            (↑i : ℕ) + 1 = 1 ∧ (↑j : ℕ) + 1 = n ∨ Even n ∧ (↑i : ℕ) + 1 = n / 2 ∧ (↑j : ℕ) + 1 = n / 2 + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus",
+      "type": "{n : ℕ} → [NeZero n] → Equiv.Perm (Fin n) → Prop",
+      "value": "fun {n : ℕ} [NeZero n] (g : Equiv.Perm (Fin n)) =>\n  ∀ (i j : Fin n),\n    i < j →\n      (SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours g i j ↔\n        ↑j + 1 = ↑i + 1 + 2 ∨ ↑i + 1 = 1 ∧ ↑j + 1 = 2 ∨ ↑i + 1 = n - 1 ∧ ↑j + 1 = n)",
+      "value_typed": "fun {n : ℕ} [NeZero n] (g : Equiv.Perm (Fin n)) =>\n  ∀ (i j : Fin n),\n    i < j →\n      (SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours g i j ↔\n        (↑j : ℕ) + 1 = (↑i : ℕ) + 1 + 2 ∨ (↑i : ℕ) + 1 = 1 ∧ (↑j : ℕ) + 1 = 2 ∨ (↑i : ℕ) + 1 = n - 1 ∧ (↑j : ℕ) + 1 = n)"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle",
+      "type": "ℕ → ℕ → ℕ → {L : ℕ} → [NeZero L] → (Fin L → ℕ) → Prop",
+      "value": "fun (a b c : ℕ) {L : ℕ} [NeZero L] (x : Fin L → ℕ) =>\n  ∀ (i : Fin L),\n    Odd (x i) ∧ x (i + 1) = SignDetDecidesCyclicOrderMaximizesSpectral.oddPart (a * x i + b * x (i - 1) + c)"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.IsFrequencyVector",
+      "type": "Finset (ℕ × ℕ) → (ℕ × ℕ → ℚ) → Prop",
+      "value": "fun (K : Finset (ℕ × ℕ)) (μ : ℕ × ℕ → ℚ) => (∀ k ∈ K, 0 < μ k) ∧ ∑ k ∈ K, μ k = 1"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.IsRanking",
+      "type": "Finset (ℕ × ℕ) → List (ℕ × ℕ) → Prop",
+      "value": "fun (K : Finset (ℕ × ℕ)) (ks : List (ℕ × ℕ)) =>\n  ks.Nodup ∧\n    ks.toFinset = K ∧\n      List.Pairwise\n        (fun (k l : ℕ × ℕ) =>\n          SignDetDecidesCyclicOrderMaximizesSpectral.ratio k ≤ SignDetDecidesCyclicOrderMaximizesSpectral.ratio l)\n        ks"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours",
+      "type": "{n : ℕ} → [NeZero n] → Equiv.Perm (Fin n) → Fin n → Fin n → Prop",
+      "value": "fun {n : ℕ} [NeZero n] (g : Equiv.Perm (Fin n)) (i j : Fin n) =>\n  ∃ (k : Fin n), g k = i ∧ g (k + 1) = j ∨ g k = j ∧ g (k + 1) = i",
+      "value_typed": "fun {n : ℕ} [NeZero n] (g : Equiv.Perm (Fin n)) (i j : Fin n) =>\n  ∃ (k : Fin n),\n    (g : Fin n → Fin n) k = i ∧ (g : Fin n → Fin n) (k + 1) = j ∨\n      (g : Fin n → Fin n) k = j ∧ (g : Fin n → Fin n) (k + 1) = i"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings",
+      "type": "ℕ → ℕ → ℕ → {L : ℕ} → [NeZero L] → (Fin L → ℕ) → ℕ",
+      "value": "fun (a b c : ℕ) {L : ℕ} [NeZero L] (x : Fin L → ℕ) => ∑ i : Fin L, padicValNat 2 (a * x i + b * x (i - 1) + c)"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct",
+      "type": "Matrix (Fin 2) (Fin 2) ℝ → {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → Equiv.Perm (Fin n) → Matrix (Fin 2) (Fin 2) ℝ",
+      "value": "fun (M : Matrix (Fin 2) (Fin 2) ℝ) {n : ℕ} (s t : Fin n → ℝ) (g : Equiv.Perm (Fin n)) =>\n  (List.ofFn fun (k : Fin n) => SignDetDecidesCyclicOrderMaximizesSpectral.diagMat (s (g k)) (t (g k)) * M).prod",
+      "value_typed": "fun (M : Matrix (Fin 2) (Fin 2) ℝ) {n : ℕ} (s t : Fin n → ℝ) (g : Equiv.Perm (Fin n)) =>\n  (List.ofFn fun (k : Fin n) =>\n      SignDetDecidesCyclicOrderMaximizesSpectral.diagMat (s ((g : Fin n → Fin n) k)) (t ((g : Fin n → Fin n) k)) *\n        M).prod"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.diagMat",
+      "type": "ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℝ",
+      "value": "fun (s t : ℝ) => !![s, 0; 0, t]"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (a b : ℕ) =>\n  have j := ⌊Real.logb 2 (↑a + ↑b)⌋₊;\n  have r := fun (k : ℕ) =>\n    SignDetDecidesCyclicOrderMaximizesSpectral.letterRate\n      (SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence a b).matrix (k, 0);\n  ↑j + r j / (r j - r (j + 1))",
+      "value_typed": "fun (a b : ℕ) =>\n  have j := ⌊Real.logb 2 ((↑a : ℝ) + (↑b : ℝ))⌋₊;\n  have r := fun (k : ℕ) =>\n    SignDetDecidesCyclicOrderMaximizesSpectral.letterRate\n      (SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence a b).matrix (k, 0);\n  (↑j : ℝ) + r j / (r j - r (j + 1))"
+    },
+    {
+      "equations": [
+        {
+          "name": "SignDetDecidesCyclicOrderMaximizesSpectral.letterMatrix.eq_1",
+          "statement": "∀ (l : ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.letterMatrix l = SignDetDecidesCyclicOrderMaximizesSpectral.diagMat ((1 / 2) ^ l.1) ((1 / 2) ^ l.2)"
+        }
+      ],
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.letterMatrix",
+      "type": "ℕ × ℕ → Matrix (Fin 2) (Fin 2) ℝ",
+      "value": "fun (l : ℕ × ℕ) => SignDetDecidesCyclicOrderMaximizesSpectral.diagMat ((1 / 2) ^ l.1) ((1 / 2) ^ l.2)"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.letterRate",
+      "type": "Matrix (Fin 2) (Fin 2) ℝ → ℕ × ℕ → ℝ",
+      "value": "fun (M : Matrix (Fin 2) (Fin 2) ℝ) (k : ℕ × ℕ) =>\n  Real.logb 2\n    (SignDetDecidesCyclicOrderMaximizesSpectral.specRadius\n      (SignDetDecidesCyclicOrderMaximizesSpectral.letterMatrix k * M))"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.meanRate",
+      "type": "Matrix (Fin 2) (Fin 2) ℝ → Finset (ℕ × ℕ) → (ℕ × ℕ → ℚ) → ℝ",
+      "value": "fun (M : Matrix (Fin 2) (Fin 2) ℝ) (K : Finset (ℕ × ℕ)) (μ : ℕ × ℕ → ℚ) =>\n  ∑ k ∈ K, ↑(μ k) * SignDetDecidesCyclicOrderMaximizesSpectral.letterRate M k",
+      "value_typed": "fun (M : Matrix (Fin 2) (Fin 2) ℝ) (K : Finset (ℕ × ℕ)) (μ : ℕ × ℕ → ℚ) =>\n  ∑ k ∈ K, (↑(μ k) : ℝ) * SignDetDecidesCyclicOrderMaximizesSpectral.letterRate M k"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.oddPart",
+      "type": "ℕ → ℕ",
+      "value": "fun (N : ℕ) => N / 2 ^ padicValNat 2 N"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.pairRate",
+      "type": "Matrix (Fin 2) (Fin 2) ℝ → ℕ × ℕ → ℕ × ℕ → ℝ",
+      "value": "fun (M : Matrix (Fin 2) (Fin 2) ℝ) (k l : ℕ × ℕ) =>\n  1 / 2 *\n    Real.logb 2\n      (SignDetDecidesCyclicOrderMaximizesSpectral.specRadius\n        (SignDetDecidesCyclicOrderMaximizesSpectral.letterMatrix k * M *\n            SignDetDecidesCyclicOrderMaximizesSpectral.letterMatrix l *\n          M))"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.quantile",
+      "type": "(ℕ × ℕ → ℚ) → List (ℕ × ℕ) → ℝ → ℕ × ℕ",
+      "value": "fun (μ : ℕ × ℕ → ℚ) (ks : List (ℕ × ℕ)) (u : ℝ) =>\n  ks.getD (sInf {i : ℕ | u ≤ (List.map (fun (k : ℕ × ℕ) => ↑(μ k)) (List.take (i + 1) ks)).sum}) (0, 0)",
+      "value_typed": "fun (μ : ℕ × ℕ → ℚ) (ks : List (ℕ × ℕ)) (u : ℝ) =>\n  ks.getD (sInf {i : ℕ | u ≤ (List.map (fun (k : ℕ × ℕ) => (↑(μ k) : ℝ)) (List.take (i + 1) ks)).sum}) (0, 0)"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.rateLimits",
+      "type": "Matrix (Fin 2) (Fin 2) ℝ → Finset (ℕ × ℕ) → (ℕ × ℕ → ℚ) → Set ℝ",
+      "value": "fun (M : Matrix (Fin 2) (Fin 2) ℝ) (K : Finset (ℕ × ℕ)) (μ : ℕ × ℕ → ℚ) =>\n  {x : ℝ |\n    ∃ (L : ℕ → ℕ) (w : (j : ℕ) → Fin (L j) → ℕ × ℕ),\n      (∀ (j : ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ (w j)) ∧\n        Filter.Tendsto L Filter.atTop Filter.atTop ∧\n          Filter.Tendsto (fun (j : ℕ) => SignDetDecidesCyclicOrderMaximizesSpectral.wordRate M (w j)) Filter.atTop\n            (nhds x)}"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.ratio",
+      "type": "ℕ × ℕ → ℝ",
+      "value": "fun (l : ℕ × ℕ) => (1 / 2) ^ l.2 / (1 / 2) ^ l.1"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.specRadius",
+      "type": "Matrix (Fin 2) (Fin 2) ℝ → ℝ",
+      "value": "fun (X : Matrix (Fin 2) (Fin 2) ℝ) => (spectralRadius ℂ (X.map ⇑(algebraMap ℝ ℂ))).toReal",
+      "value_typed": "fun (X : Matrix (Fin 2) (Fin 2) ℝ) => (spectralRadius ℂ (X.map (⇑(algebraMap ℝ ℂ) : ℝ → ℂ))).toReal"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.totalHalvings",
+      "type": "{L : ℕ} → (Fin L → ℕ × ℕ) → ℕ",
+      "value": "fun {L : ℕ} (w : Fin L → ℕ × ℕ) => ∑ i : Fin L, ((w i).1 + (w i).2)"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.upperRate",
+      "type": "Matrix (Fin 2) (Fin 2) ℝ → (ℕ × ℕ → ℚ) → List (ℕ × ℕ) → ℝ",
+      "value": "fun (M : Matrix (Fin 2) (Fin 2) ℝ) (μ : ℕ × ℕ → ℚ) (ks : List (ℕ × ℕ)) =>\n  ∫ (u : ℝ) in 0..1,\n    SignDetDecidesCyclicOrderMaximizesSpectral.pairRate M (SignDetDecidesCyclicOrderMaximizesSpectral.quantile μ ks u)\n      (SignDetDecidesCyclicOrderMaximizesSpectral.quantile μ ks (1 - u))"
+    },
+    {
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix",
+      "type": "Matrix (Fin 2) (Fin 2) ℝ → {L : ℕ} → (Fin L → ℕ × ℕ) → Matrix (Fin 2) (Fin 2) ℝ",
+      "value": "fun (M : Matrix (Fin 2) (Fin 2) ℝ) {L : ℕ} (w : Fin L → ℕ × ℕ) =>\n  (List.ofFn fun (i : Fin L) => SignDetDecidesCyclicOrderMaximizesSpectral.letterMatrix (w i) * M).reverse.prod"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.wordRate",
+      "type": "Matrix (Fin 2) (Fin 2) ℝ → {L : ℕ} → (Fin L → ℕ × ℕ) → ℝ",
+      "value": "fun (M : Matrix (Fin 2) (Fin 2) ℝ) {L : ℕ} (w : Fin L → ℕ × ℕ) =>\n  1 / ↑L *\n    Real.logb 2\n      (SignDetDecidesCyclicOrderMaximizesSpectral.specRadius\n        (SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix M w))",
+      "value_typed": "fun (M : Matrix (Fin 2) (Fin 2) ℝ) {L : ℕ} (w : Fin L → ℕ × ℕ) =>\n  1 / (↑L : ℝ) *\n    Real.logb 2\n      (SignDetDecidesCyclicOrderMaximizesSpectral.specRadius\n        (SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix M w))"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.IsLapWord",
+      "details": [
+        "HSub.hSub at Fin"
+      ],
+      "kind": "truncating_sub"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle",
+      "details": [
+        "HSub.hSub at Fin"
+      ],
+      "kind": "truncating_sub"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings",
+      "details": [
+        "HSub.hSub at Fin"
+      ],
+      "kind": "truncating_sub"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
+      "details": [
+        "Real.logb",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
+      "details": [
+        "HSub.hSub at Fin"
+      ],
+      "kind": "truncating_sub"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.extremal_cycles_exist",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.letterMatrix",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.letterRate",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.oddPart",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.pairRate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.pairRate",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_neg",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_pos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
+      "details": [
+        "Real.logb",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.quantile",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.ratio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_lap_iff_cycle",
+      "details": [
+        "HSub.hSub at Fin"
+      ],
+      "kind": "truncating_sub"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.sign_condition_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.specRadius",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.upperRate",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.wordRate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.wordRate",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.coupled_lap_iff_map",
+      "statement": "∀ (a b e d c f : ℕ), 1 ≤ b → 1 ≤ e → ∀ (L : ℕ) [inst : NeZero L] (x y : Fin L → ℕ), (∀ (i : Fin L), Odd (x i)) → (∀ (i : Fin L), Odd (y i)) → ∀ (w : Fin L → ℕ × ℕ), (∀ (i : Fin L), 2 ^ (w i).1 * x (i + 1) = a * x i + b * y i + c ∧ 2 ^ (w i).2 * y (i + 1) = e * x i + d * y i + f) ↔ ∀ (i : Fin L), (x (i + 1) = SignDetDecidesCyclicOrderMaximizesSpectral.oddPart (a * x i + b * y i + c) ∧ y (i + 1) = SignDetDecidesCyclicOrderMaximizesSpectral.oddPart (e * x i + d * y i + f)) ∧ (w i).1 = padicValNat 2 (a * x i + b * y i + c) ∧ (w i).2 = padicValNat 2 (e * x i + d * y i + f)",
+      "statement_sha256": "d8490b4b0a76302e5375872f5a436cb6794cb5cb7e149c57ea963a4f89d76f78"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.cycle_determines_product",
+      "statement": "∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → ∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → ∀ (s t : Fin n → ℝ), (∀ (i : Fin n), 0 < s i) → (∀ (i : Fin n), 0 < t i) → ∀ (g g' : Equiv.Perm (Fin n)), (∀ (i j : Fin n), SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours g i j ↔ SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours g' i j) → (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g).trace = (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g').trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g) = SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g')",
+      "statement_sha256": "692de16417b8c0cba4873585793b2c575a453846597e059a0d85781f3ff017e1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
+      "statement": "(∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → (∃ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g) ∧ ∃ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g ∧ ∀ (k : Fin n), ↑(g k) + 1 = if 2 * ↑k < n then 2 * ↑k + 1 else 2 * (n - ↑k)) ∧ (∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → ∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → ∀ (s t : Fin n → ℝ), (∀ (i : Fin n), 0 < s i) → (∀ (i : Fin n), 0 < t i) → ∀ (g g' : Equiv.Perm (Fin n)), (∀ (i j : Fin n), SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours g i j ↔ SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours g' i j) → (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g).trace = (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g').trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g) = SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g')) ∧ (∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → ∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → ∀ (s t : Fin n → ℝ), (∀ (i : Fin n), 0 < s i) → (∀ (i : Fin n), 0 < t i) → (Monotone fun (i : Fin n) => t i / s i) → M.det < 0 → ∀ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g → ∀ (g' : Equiv.Perm (Fin n)), (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g').trace ≤ (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g') ≤ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g)) ∧ (∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → ∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → ∀ (s t : Fin n → ℝ), (∀ (i : Fin n), 0 < s i) → (∀ (i : Fin n), 0 < t i) → (Monotone fun (i : Fin n) => t i / s i) → 0 < M.det → ∀ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g → ∀ (g' : Equiv.Perm (Fin n)), (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g').trace ≤ (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g') ≤ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g)) ∧ (∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → ∀ (n : ℕ) [NeZero n], 3 ≤ n → ∀ (s t : Fin n → ℝ), (∀ (i : Fin n), 0 < s i) → (∀ (i : Fin n), 0 < t i) → M.det = 0 → ∀ (g g' : Equiv.Perm (Fin n)), (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g).trace = (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g').trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g) = SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g')) ∧ (∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (sa ta sb tb : ℝ), (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace - (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace = -M.det * (M 0 1 * M 1 0) * (sa * tb - sb * ta) ^ 2) ∧ (∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → 0 < M 0 1 * M 1 0 → ∀ (sa ta sb tb : ℝ), 0 < sa → 0 < ta → 0 < sb → 0 < tb → ta / sa ≠ tb / sb → (0 < M.det → (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace < (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M) < SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M)) ∧ (M.det < 0 → (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace < (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M) < SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M)) ∧ (ta / sa < tb / sb → ∀ (g g' : Equiv.Perm (Fin 4)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g → SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g' → (0 < M.det → (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g).trace < (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g').trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g) < SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g')) ∧ (M.det < 0 → (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g').trace < (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g') < SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g)))) ∧ (∀ (a b e d c f : ℕ), 1 ≤ b → 1 ≤ e → ∀ (L : ℕ) [inst : NeZero L] (x y : Fin L → ℕ), (∀ (i : Fin L), Odd (x i)) → (∀ (i : Fin L), Odd (y i)) → ∀ (w : Fin L → ℕ × ℕ), (∀ (i : Fin L), 2 ^ (w i).1 * x (i + 1) = a * x i + b * y i + c ∧ 2 ^ (w i).2 * y (i + 1) = e * x i + d * y i + f) ↔ ∀ (i : Fin L), (x (i + 1) = SignDetDecidesCyclicOrderMaximizesSpectral.oddPart (a * x i + b * y i + c) ∧ y (i + 1) = SignDetDecidesCyclicOrderMaximizesSpectral.oddPart (e * x i + d * y i + f)) ∧ (w i).1 = padicValNat 2 (a * x i + b * y i + c) ∧ (w i).2 = padicValNat 2 (e * x i + d * y i + f)) ∧ (∀ (a b c : ℕ), 1 ≤ a → 1 ≤ b → ∀ (L : ℕ) [inst : NeZero L] (x : Fin L → ℕ), (∀ (i : Fin L), Odd (x i)) → ∀ (w : Fin L → ℕ), (∀ (i : Fin L), 2 ^ w i * x (i + 1) = a * x i + b * x (i - 1) + c) ↔ SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle a b c x ∧ ∀ (i : Fin L), w i = padicValNat 2 (a * x i + b * x (i - 1) + c)) ∧ (∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (N : ℕ), Odd N → ∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), F.IsLapWord N w → ∀ (i : Fin L), F.IsLetter (w i)) ∧ (∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), (∀ (i : Fin L), F.IsLetter (w i)) → (F.Realizable w ↔ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix F.matrix w) < 1) ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix F.matrix w) < 1 ↔ (2 ^ SignDetDecidesCyclicOrderMaximizesSpectral.totalHalvings w • SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix F.matrix w).trace < 2 ^ SignDetDecidesCyclicOrderMaximizesSpectral.totalHalvings w + F.matrix.det ^ L ∧ |F.matrix.det| ^ L < 2 ^ SignDetDecidesCyclicOrderMaximizesSpectral.totalHalvings w)) ∧ (∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (L : ℕ) [inst : NeZero L], 3 ≤ L → ∀ (l : Fin L → ℕ × ℕ), (∀ (i : Fin L), F.IsLetter (l i)) → (Monotone fun (i : Fin L) => SignDetDecidesCyclicOrderMaximizesSpectral.ratio (l i)) → F.matrix.det ≠ 0 ∧ (F.matrix.det < 0 → ∀ (g : Equiv.Perm (Fin L)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g → ((∀ (σ : Equiv.Perm (Fin L)), F.Realizable (l ∘ ⇑σ)) ↔ F.Realizable (l ∘ ⇑g))) ∧ (0 < F.matrix.det → ∀ (g : Equiv.Perm (Fin L)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g → ((∀ (σ : Equiv.Perm (Fin L)), F.Realizable (l ∘ ⇑σ)) ↔ F.Realizable (l ∘ ⇑g)))) ∧ (∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (K : Finset (ℕ × ℕ)), (∀ k ∈ K, F.IsLetter k) → ∀ (μ : ℕ × ℕ → ℚ), SignDetDecidesCyclicOrderMaximizesSpectral.IsFrequencyVector K μ → ∀ (ks : List (ℕ × ℕ)), SignDetDecidesCyclicOrderMaximizesSpectral.IsRanking K ks → F.matrix.det < 0 → (∀ (L : ℕ) [NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ≤ SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w ∧ SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w ≤ SignDetDecidesCyclicOrderMaximizesSpectral.upperRate F.matrix μ ks ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ < SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w ↔ ∃ (i : Fin L) (j : Fin L), SignDetDecidesCyclicOrderMaximizesSpectral.ratio (w i) ≠ SignDetDecidesCyclicOrderMaximizesSpectral.ratio (w j))) ∧ SignDetDecidesCyclicOrderMaximizesSpectral.rateLimits F.matrix K μ = Set.Icc (SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ) (SignDetDecidesCyclicOrderMaximizesSpectral.upperRate F.matrix μ ks) ∧ (0 ≤ SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ → ∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → ¬F.Realizable w) ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.upperRate F.matrix μ ks ≤ 0 → ∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → F.Realizable w) ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ < 0 → 0 < SignDetDecidesCyclicOrderMaximizesSpectral.upperRate F.matrix μ ks → ∃ (L₀ : ℕ), ∀ (F' : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F'.IsValid → F'.matrix = F.matrix → (∀ k ∈ K, F'.IsLetter k) → ∀ (L : ℕ) [inst : NeZero L], L₀ ≤ L → SignDetDecidesCyclicOrderMaximizesSpectral.IsAdmissible K μ L → (∃ (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w ∧ F'.Realizable w) ∧ ∃ (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w ∧ ¬F'.Realizable w)) ∧ (∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (K : Finset (ℕ × ℕ)), (∀ k ∈ K, F.IsLetter k) → ∀ (μ : ℕ × ℕ → ℚ), SignDetDecidesCyclicOrderMaximizesSpectral.IsFrequencyVector K μ → 0 < F.matrix.det → (∀ (L : ℕ) [NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w ≤ SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w < SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ↔ ∃ (i : Fin L) (j : Fin L), SignDetDecidesCyclicOrderMaximizesSpectral.ratio (w i) ≠ SignDetDecidesCyclicOrderMaximizesSpectral.ratio (w j))) ∧ IsLUB (SignDetDecidesCyclicOrderMaximizesSpectral.rateLimits F.matrix K μ) (SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ) ∧ SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ∈ SignDetDecidesCyclicOrderMaximizesSpectral.rateLimits F.matrix K μ ∧ ((∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → F.Realizable w) ↔ SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ≤ 0) ∧ (0 < SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ → ∃ (L₀ : ℕ), ∀ (F' : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F'.IsValid → F'.matrix = F.matrix → (∀ k ∈ K, F'.IsLetter k) → ∀ (L : ℕ) [inst : NeZero L], L₀ ≤ L → SignDetDecidesCyclicOrderMaximizesSpectral.IsAdmissible K μ L → ∃ (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w ∧ ¬F'.Realizable w)) ∧ ∀ (a b : ℕ), 1 ≤ a → 1 ≤ b → Odd (a + b) → (∀ (k : ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.letterRate (SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence a b).matrix (k, 0) = Real.logb 2 (↑a + √(↑a ^ 2 + 4 * ↑b * 2 ^ k)) - ↑k - 1) ∧ (∀ (c : ℕ), Odd c → ∀ (L : ℕ) [inst : NeZero L] (x : Fin L → ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle a b c x → SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor a b < ↑(SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings a b c x) / ↑L) ∧ ∀ (θ' : ℝ), SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor a b < θ' → ∃ (c : ℕ), Odd c ∧ ∃ (L : ℕ) (x : NeZero L) (x_1 : Fin L → ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle a b c x_1 ∧ ↑(SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings a b c x_1) / ↑L < θ'",
+      "statement_sha256": "511096735d114176f4b6ff178c37ed91391cc21a02109dd9c0b4ca6799435fc9",
+      "statement_typed": "(∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → (∃ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g) ∧ ∃ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g ∧ ∀ (k : Fin n), (↑((g : Fin n → Fin n) k) : ℕ) + 1 = if 2 * (↑k : ℕ) < n then 2 * (↑k : ℕ) + 1 else 2 * (n - (↑k : ℕ))) ∧ (∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → ∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → ∀ (s t : Fin n → ℝ), (∀ (i : Fin n), 0 < s i) → (∀ (i : Fin n), 0 < t i) → ∀ (g g' : Equiv.Perm (Fin n)), (∀ (i j : Fin n), SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours g i j ↔ SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours g' i j) → (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g).trace = (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g').trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g) = SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g')) ∧ (∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → ∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → ∀ (s t : Fin n → ℝ), (∀ (i : Fin n), 0 < s i) → (∀ (i : Fin n), 0 < t i) → (Monotone fun (i : Fin n) => t i / s i) → M.det < 0 → ∀ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g → ∀ (g' : Equiv.Perm (Fin n)), (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g').trace ≤ (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g') ≤ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g)) ∧ (∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → ∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → ∀ (s t : Fin n → ℝ), (∀ (i : Fin n), 0 < s i) → (∀ (i : Fin n), 0 < t i) → (Monotone fun (i : Fin n) => t i / s i) → 0 < M.det → ∀ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g → ∀ (g' : Equiv.Perm (Fin n)), (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g').trace ≤ (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g') ≤ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g)) ∧ (∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → ∀ (n : ℕ) [NeZero n], 3 ≤ n → ∀ (s t : Fin n → ℝ), (∀ (i : Fin n), 0 < s i) → (∀ (i : Fin n), 0 < t i) → M.det = 0 → ∀ (g g' : Equiv.Perm (Fin n)), (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g).trace = (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g').trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g) = SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g')) ∧ (∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (sa ta sb tb : ℝ), (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace - (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace = -M.det * (M 0 1 * M 1 0) * (sa * tb - sb * ta) ^ 2) ∧ (∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → 0 < M 0 1 * M 1 0 → ∀ (sa ta sb tb : ℝ), 0 < sa → 0 < ta → 0 < sb → 0 < tb → ta / sa ≠ tb / sb → (0 < M.det → (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace < (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M) < SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M)) ∧ (M.det < 0 → (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace < (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M) < SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M)) ∧ (ta / sa < tb / sb → ∀ (g g' : Equiv.Perm (Fin 4)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g → SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g' → (0 < M.det → (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g).trace < (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g').trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g) < SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g')) ∧ (M.det < 0 → (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g').trace < (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g') < SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g)))) ∧ (∀ (a b e d c f : ℕ), 1 ≤ b → 1 ≤ e → ∀ (L : ℕ) [inst : NeZero L] (x y : Fin L → ℕ), (∀ (i : Fin L), Odd (x i)) → (∀ (i : Fin L), Odd (y i)) → ∀ (w : Fin L → ℕ × ℕ), (∀ (i : Fin L), 2 ^ (w i).1 * x (i + 1) = a * x i + b * y i + c ∧ 2 ^ (w i).2 * y (i + 1) = e * x i + d * y i + f) ↔ ∀ (i : Fin L), (x (i + 1) = SignDetDecidesCyclicOrderMaximizesSpectral.oddPart (a * x i + b * y i + c) ∧ y (i + 1) = SignDetDecidesCyclicOrderMaximizesSpectral.oddPart (e * x i + d * y i + f)) ∧ (w i).1 = padicValNat 2 (a * x i + b * y i + c) ∧ (w i).2 = padicValNat 2 (e * x i + d * y i + f)) ∧ (∀ (a b c : ℕ), 1 ≤ a → 1 ≤ b → ∀ (L : ℕ) [inst : NeZero L] (x : Fin L → ℕ), (∀ (i : Fin L), Odd (x i)) → ∀ (w : Fin L → ℕ), (∀ (i : Fin L), 2 ^ w i * x (i + 1) = a * x i + b * x (i - 1) + c) ↔ SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle a b c x ∧ ∀ (i : Fin L), w i = padicValNat 2 (a * x i + b * x (i - 1) + c)) ∧ (∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (N : ℕ), Odd N → ∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), F.IsLapWord N w → ∀ (i : Fin L), F.IsLetter (w i)) ∧ (∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), (∀ (i : Fin L), F.IsLetter (w i)) → (F.Realizable w ↔ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix F.matrix w) < 1) ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix F.matrix w) < 1 ↔ (2 ^ SignDetDecidesCyclicOrderMaximizesSpectral.totalHalvings w • SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix F.matrix w).trace < 2 ^ SignDetDecidesCyclicOrderMaximizesSpectral.totalHalvings w + F.matrix.det ^ L ∧ |F.matrix.det| ^ L < 2 ^ SignDetDecidesCyclicOrderMaximizesSpectral.totalHalvings w)) ∧ (∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (L : ℕ) [inst : NeZero L], 3 ≤ L → ∀ (l : Fin L → ℕ × ℕ), (∀ (i : Fin L), F.IsLetter (l i)) → (Monotone fun (i : Fin L) => SignDetDecidesCyclicOrderMaximizesSpectral.ratio (l i)) → F.matrix.det ≠ 0 ∧ (F.matrix.det < 0 → ∀ (g : Equiv.Perm (Fin L)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g → ((∀ (σ : Equiv.Perm (Fin L)), F.Realizable (l ∘ (⇑σ : Fin L → Fin L))) ↔ F.Realizable (l ∘ (⇑g : Fin L → Fin L)))) ∧ (0 < F.matrix.det → ∀ (g : Equiv.Perm (Fin L)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g → ((∀ (σ : Equiv.Perm (Fin L)), F.Realizable (l ∘ (⇑σ : Fin L → Fin L))) ↔ F.Realizable (l ∘ (⇑g : Fin L → Fin L))))) ∧ (∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (K : Finset (ℕ × ℕ)), (∀ k ∈ K, F.IsLetter k) → ∀ (μ : ℕ × ℕ → ℚ), SignDetDecidesCyclicOrderMaximizesSpectral.IsFrequencyVector K μ → ∀ (ks : List (ℕ × ℕ)), SignDetDecidesCyclicOrderMaximizesSpectral.IsRanking K ks → F.matrix.det < 0 → (∀ (L : ℕ) [NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ≤ SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w ∧ SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w ≤ SignDetDecidesCyclicOrderMaximizesSpectral.upperRate F.matrix μ ks ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ < SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w ↔ ∃ (i : Fin L) (j : Fin L), SignDetDecidesCyclicOrderMaximizesSpectral.ratio (w i) ≠ SignDetDecidesCyclicOrderMaximizesSpectral.ratio (w j))) ∧ SignDetDecidesCyclicOrderMaximizesSpectral.rateLimits F.matrix K μ = Set.Icc (SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ) (SignDetDecidesCyclicOrderMaximizesSpectral.upperRate F.matrix μ ks) ∧ (0 ≤ SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ → ∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → ¬F.Realizable w) ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.upperRate F.matrix μ ks ≤ 0 → ∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → F.Realizable w) ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ < 0 → 0 < SignDetDecidesCyclicOrderMaximizesSpectral.upperRate F.matrix μ ks → ∃ (L₀ : ℕ), ∀ (F' : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F'.IsValid → F'.matrix = F.matrix → (∀ k ∈ K, F'.IsLetter k) → ∀ (L : ℕ) [inst : NeZero L], L₀ ≤ L → SignDetDecidesCyclicOrderMaximizesSpectral.IsAdmissible K μ L → (∃ (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w ∧ F'.Realizable w) ∧ ∃ (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w ∧ ¬F'.Realizable w)) ∧ (∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (K : Finset (ℕ × ℕ)), (∀ k ∈ K, F.IsLetter k) → ∀ (μ : ℕ × ℕ → ℚ), SignDetDecidesCyclicOrderMaximizesSpectral.IsFrequencyVector K μ → 0 < F.matrix.det → (∀ (L : ℕ) [NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w ≤ SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w < SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ↔ ∃ (i : Fin L) (j : Fin L), SignDetDecidesCyclicOrderMaximizesSpectral.ratio (w i) ≠ SignDetDecidesCyclicOrderMaximizesSpectral.ratio (w j))) ∧ IsLUB (SignDetDecidesCyclicOrderMaximizesSpectral.rateLimits F.matrix K μ) (SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ) ∧ SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ∈ SignDetDecidesCyclicOrderMaximizesSpectral.rateLimits F.matrix K μ ∧ ((∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → F.Realizable w) ↔ SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ≤ 0) ∧ (0 < SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ → ∃ (L₀ : ℕ), ∀ (F' : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F'.IsValid → F'.matrix = F.matrix → (∀ k ∈ K, F'.IsLetter k) → ∀ (L : ℕ) [inst : NeZero L], L₀ ≤ L → SignDetDecidesCyclicOrderMaximizesSpectral.IsAdmissible K μ L → ∃ (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w ∧ ¬F'.Realizable w)) ∧ ∀ (a b : ℕ), 1 ≤ a → 1 ≤ b → Odd (a + b) → (∀ (k : ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.letterRate (SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence a b).matrix (k, 0) = Real.logb 2 ((↑a : ℝ) + √((↑a : ℝ) ^ 2 + 4 * (↑b : ℝ) * 2 ^ k)) - (↑k : ℝ) - 1) ∧ (∀ (c : ℕ), Odd c → ∀ (L : ℕ) [inst : NeZero L] (x : Fin L → ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle a b c x → SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor a b < (↑(SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings a b c x) : ℝ) / (↑L : ℝ)) ∧ ∀ (θ' : ℝ), SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor a b < θ' → ∃ (c : ℕ), Odd c ∧ ∃ (L : ℕ) (x : NeZero L) (x_1 : Fin L → ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle a b c x_1 ∧ (↑(SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings a b c x_1) : ℝ) / (↑L : ℝ) < θ'"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.extremal_cycles_exist",
+      "statement": "∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → (∃ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g) ∧ ∃ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g ∧ ∀ (k : Fin n), ↑(g k) + 1 = if 2 * ↑k < n then 2 * ↑k + 1 else 2 * (n - ↑k)",
+      "statement_sha256": "2c3889c94aff6b6f0a2c5a4a3645534a00ef31ce26bc990b8d89a84ad532f8be",
+      "statement_typed": "∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → (∃ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g) ∧ ∃ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g ∧ ∀ (k : Fin n), (↑((g : Fin n → Fin n) k) : ℕ) + 1 = if 2 * (↑k : ℕ) < n then 2 * (↑k : ℕ) + 1 else 2 * (n - (↑k : ℕ))"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.four_letter_identity",
+      "statement": "∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (sa ta sb tb : ℝ), (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace - (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace = -M.det * (M 0 1 * M 1 0) * (sa * tb - sb * ta) ^ 2",
+      "statement_sha256": "155e47f1c820f72564298ee28b3ab2d3adfdd31ccf365a8ecc7c38c33c8b57e3"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.lap_word_letters",
+      "statement": "∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (N : ℕ), Odd N → ∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), F.IsLapWord N w → ∀ (i : Fin L), F.IsLetter (w i)",
+      "statement_sha256": "14a7d4f10500e9caf5483b685be0a242ab67fa842a89492369c177b9ae9835cb"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_neg",
+      "statement": "∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → ∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → ∀ (s t : Fin n → ℝ), (∀ (i : Fin n), 0 < s i) → (∀ (i : Fin n), 0 < t i) → (Monotone fun (i : Fin n) => t i / s i) → M.det < 0 → ∀ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g → ∀ (g' : Equiv.Perm (Fin n)), (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g').trace ≤ (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g') ≤ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g)",
+      "statement_sha256": "387a61fe9866522d559d3e33fe5ec86638c9eedd8fda490e1fe5b04785076f75"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_pos",
+      "statement": "∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → ∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → ∀ (s t : Fin n → ℝ), (∀ (i : Fin n), 0 < s i) → (∀ (i : Fin n), 0 < t i) → (Monotone fun (i : Fin n) => t i / s i) → 0 < M.det → ∀ (g : Equiv.Perm (Fin n)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g → ∀ (g' : Equiv.Perm (Fin n)), (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g').trace ≤ (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g') ≤ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g)",
+      "statement_sha256": "2e435a2e07e9284a78ae2dfc648d1f9066fec67780dd35692118b940feff0702"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_zero",
+      "statement": "∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → ∀ (n : ℕ) [NeZero n], 3 ≤ n → ∀ (s t : Fin n → ℝ), (∀ (i : Fin n), 0 < s i) → (∀ (i : Fin n), 0 < t i) → M.det = 0 → ∀ (g g' : Equiv.Perm (Fin n)), (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g).trace = (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g').trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g) = SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M s t g')",
+      "statement_sha256": "5a8435fa397cc38c96849fca618f1d0a80b85b3bc88842689bf79cb84ae95c4f"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.partB_one_ordering",
+      "statement": "∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (L : ℕ) [inst : NeZero L], 3 ≤ L → ∀ (l : Fin L → ℕ × ℕ), (∀ (i : Fin L), F.IsLetter (l i)) → (Monotone fun (i : Fin L) => SignDetDecidesCyclicOrderMaximizesSpectral.ratio (l i)) → F.matrix.det ≠ 0 ∧ (F.matrix.det < 0 → ∀ (g : Equiv.Perm (Fin L)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g → ((∀ (σ : Equiv.Perm (Fin L)), F.Realizable (l ∘ ⇑σ)) ↔ F.Realizable (l ∘ ⇑g))) ∧ (0 < F.matrix.det → ∀ (g : Equiv.Perm (Fin L)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g → ((∀ (σ : Equiv.Perm (Fin L)), F.Realizable (l ∘ ⇑σ)) ↔ F.Realizable (l ∘ ⇑g)))",
+      "statement_sha256": "9bf2f4bb26e8a13c928e6c8d8bf9acd17058d2424f60a9c9a07b986b75daadce",
+      "statement_typed": "∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (L : ℕ) [inst : NeZero L], 3 ≤ L → ∀ (l : Fin L → ℕ × ℕ), (∀ (i : Fin L), F.IsLetter (l i)) → (Monotone fun (i : Fin L) => SignDetDecidesCyclicOrderMaximizesSpectral.ratio (l i)) → F.matrix.det ≠ 0 ∧ (F.matrix.det < 0 → ∀ (g : Equiv.Perm (Fin L)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g → ((∀ (σ : Equiv.Perm (Fin L)), F.Realizable (l ∘ (⇑σ : Fin L → Fin L))) ↔ F.Realizable (l ∘ (⇑g : Fin L → Fin L)))) ∧ (0 < F.matrix.det → ∀ (g : Equiv.Perm (Fin L)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g → ((∀ (σ : Equiv.Perm (Fin L)), F.Realizable (l ∘ (⇑σ : Fin L → Fin L))) ↔ F.Realizable (l ∘ (⇑g : Fin L → Fin L))))"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.partB_realizable_iff",
+      "statement": "∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), (∀ (i : Fin L), F.IsLetter (w i)) → (F.Realizable w ↔ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix F.matrix w) < 1) ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix F.matrix w) < 1 ↔ (2 ^ SignDetDecidesCyclicOrderMaximizesSpectral.totalHalvings w • SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix F.matrix w).trace < 2 ^ SignDetDecidesCyclicOrderMaximizesSpectral.totalHalvings w + F.matrix.det ^ L ∧ |F.matrix.det| ^ L < 2 ^ SignDetDecidesCyclicOrderMaximizesSpectral.totalHalvings w)",
+      "statement_sha256": "171388005135892a8f1dc20faa6ac3fbbe10503abe4331bfcfca1c567206e876"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.partC_det_neg",
+      "statement": "∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (K : Finset (ℕ × ℕ)), (∀ k ∈ K, F.IsLetter k) → ∀ (μ : ℕ × ℕ → ℚ), SignDetDecidesCyclicOrderMaximizesSpectral.IsFrequencyVector K μ → ∀ (ks : List (ℕ × ℕ)), SignDetDecidesCyclicOrderMaximizesSpectral.IsRanking K ks → F.matrix.det < 0 → (∀ (L : ℕ) [NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ≤ SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w ∧ SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w ≤ SignDetDecidesCyclicOrderMaximizesSpectral.upperRate F.matrix μ ks ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ < SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w ↔ ∃ (i : Fin L) (j : Fin L), SignDetDecidesCyclicOrderMaximizesSpectral.ratio (w i) ≠ SignDetDecidesCyclicOrderMaximizesSpectral.ratio (w j))) ∧ SignDetDecidesCyclicOrderMaximizesSpectral.rateLimits F.matrix K μ = Set.Icc (SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ) (SignDetDecidesCyclicOrderMaximizesSpectral.upperRate F.matrix μ ks) ∧ (0 ≤ SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ → ∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → ¬F.Realizable w) ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.upperRate F.matrix μ ks ≤ 0 → ∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → F.Realizable w) ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ < 0 → 0 < SignDetDecidesCyclicOrderMaximizesSpectral.upperRate F.matrix μ ks → ∃ (L₀ : ℕ), ∀ (F' : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F'.IsValid → F'.matrix = F.matrix → (∀ k ∈ K, F'.IsLetter k) → ∀ (L : ℕ) [inst : NeZero L], L₀ ≤ L → SignDetDecidesCyclicOrderMaximizesSpectral.IsAdmissible K μ L → (∃ (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w ∧ F'.Realizable w) ∧ ∃ (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w ∧ ¬F'.Realizable w)",
+      "statement_sha256": "d6d1fff0c54b6bc8d41ed9b788b3956f0a5ae8ac68edeceb5dd5e58fe141ff43"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.partC_det_pos",
+      "statement": "∀ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F.IsValid → ∀ (K : Finset (ℕ × ℕ)), (∀ k ∈ K, F.IsLetter k) → ∀ (μ : ℕ × ℕ → ℚ), SignDetDecidesCyclicOrderMaximizesSpectral.IsFrequencyVector K μ → 0 < F.matrix.det → (∀ (L : ℕ) [NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w ≤ SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ∧ (SignDetDecidesCyclicOrderMaximizesSpectral.wordRate F.matrix w < SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ↔ ∃ (i : Fin L) (j : Fin L), SignDetDecidesCyclicOrderMaximizesSpectral.ratio (w i) ≠ SignDetDecidesCyclicOrderMaximizesSpectral.ratio (w j))) ∧ IsLUB (SignDetDecidesCyclicOrderMaximizesSpectral.rateLimits F.matrix K μ) (SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ) ∧ SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ∈ SignDetDecidesCyclicOrderMaximizesSpectral.rateLimits F.matrix K μ ∧ ((∀ (L : ℕ) [inst : NeZero L] (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w → F.Realizable w) ↔ SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ ≤ 0) ∧ (0 < SignDetDecidesCyclicOrderMaximizesSpectral.meanRate F.matrix K μ → ∃ (L₀ : ℕ), ∀ (F' : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily), F'.IsValid → F'.matrix = F.matrix → (∀ k ∈ K, F'.IsLetter k) → ∀ (L : ℕ) [inst : NeZero L], L₀ ≤ L → SignDetDecidesCyclicOrderMaximizesSpectral.IsAdmissible K μ L → ∃ (w : Fin L → ℕ × ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies K μ w ∧ ¬F'.Realizable w)",
+      "statement_sha256": "b5b439b0caa0b0b5a9ef33b153492318c5ee2a9763246d5357b13f53dd0b3e2f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
+      "statement": "∀ (a b : ℕ), 1 ≤ a → 1 ≤ b → Odd (a + b) → (∀ (k : ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.letterRate (SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence a b).matrix (k, 0) = Real.logb 2 (↑a + √(↑a ^ 2 + 4 * ↑b * 2 ^ k)) - ↑k - 1) ∧ (∀ (c : ℕ), Odd c → ∀ (L : ℕ) [inst : NeZero L] (x : Fin L → ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle a b c x → SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor a b < ↑(SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings a b c x) / ↑L) ∧ ∀ (θ' : ℝ), SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor a b < θ' → ∃ (c : ℕ), Odd c ∧ ∃ (L : ℕ) (x : NeZero L) (x_1 : Fin L → ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle a b c x_1 ∧ ↑(SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings a b c x_1) / ↑L < θ'",
+      "statement_sha256": "a43be513191c8bba4386b14a2a332e383462b61f03a2dd8760be4e0dd9e22ba0",
+      "statement_typed": "∀ (a b : ℕ), 1 ≤ a → 1 ≤ b → Odd (a + b) → (∀ (k : ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.letterRate (SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.recurrence a b).matrix (k, 0) = Real.logb 2 ((↑a : ℝ) + √((↑a : ℝ) ^ 2 + 4 * (↑b : ℝ) * 2 ^ k)) - (↑k : ℝ) - 1) ∧ (∀ (c : ℕ), Odd c → ∀ (L : ℕ) [inst : NeZero L] (x : Fin L → ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle a b c x → SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor a b < (↑(SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings a b c x) : ℝ) / (↑L : ℝ)) ∧ ∀ (θ' : ℝ), SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor a b < θ' → ∃ (c : ℕ), Odd c ∧ ∃ (L : ℕ) (x : NeZero L) (x_1 : Fin L → ℕ), SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle a b c x_1 ∧ (↑(SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings a b c x_1) : ℝ) / (↑L : ℝ) < θ'"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_lap_iff_cycle",
+      "statement": "∀ (a b c : ℕ), 1 ≤ a → 1 ≤ b → ∀ (L : ℕ) [inst : NeZero L] (x : Fin L → ℕ), (∀ (i : Fin L), Odd (x i)) → ∀ (w : Fin L → ℕ), (∀ (i : Fin L), 2 ^ w i * x (i + 1) = a * x i + b * x (i - 1) + c) ↔ SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle a b c x ∧ ∀ (i : Fin L), w i = padicValNat 2 (a * x i + b * x (i - 1) + c)",
+      "statement_sha256": "6859b5e842325eecdefb46754d8085c635a45ea100c21752bde77f0ac3108661"
+    },
+    {
+      "name": "SignDetDecidesCyclicOrderMaximizesSpectral.sign_condition_exact",
+      "statement": "∀ (M : Matrix (Fin 2) (Fin 2) ℝ), (∀ (i j : Fin 2), 0 ≤ M i j) → 0 < M 0 1 * M 1 0 → ∀ (sa ta sb tb : ℝ), 0 < sa → 0 < ta → 0 < sb → 0 < tb → ta / sa ≠ tb / sb → (0 < M.det → (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace < (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M) < SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M)) ∧ (M.det < 0 → (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace < (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M) < SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sa ta * M * SignDetDecidesCyclicOrderMaximizesSpectral.diagMat sb tb * M)) ∧ (ta / sa < tb / sb → ∀ (g g' : Equiv.Perm (Fin 4)), SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g → SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g' → (0 < M.det → (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g).trace < (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g').trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g) < SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g')) ∧ (M.det < 0 → (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g').trace < (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g).trace ∧ SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g') < SignDetDecidesCyclicOrderMaximizesSpectral.specRadius (SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct M ![sa, sa, sb, sb] ![ta, ta, tb, tb] g)))",
+      "statement_sha256": "46bb3f3938033ea02ca041c225f5cf85e1f4456bf17379fe5823f897e1e7653f"
+    }
+  ]
+}

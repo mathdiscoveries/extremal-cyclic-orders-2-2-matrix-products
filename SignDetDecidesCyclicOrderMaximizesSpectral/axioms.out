@@ -1,0 +1,648 @@
+'SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.IsValid.base_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.IsValid.det_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.IsValid.exists_ty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies.admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies.comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies.exists_perm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies.sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.HasFrequencies.sum_letter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.IsLapWord.states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Near.log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Near.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Near.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Near.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Near.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Near.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.coupled_lap_iff_map_nonvacuous' depends on axioms: [propext]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.cycleHalvings_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.cycleHalvings_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.cycle_determines_product_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.cyclicProduct_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.cyclicProduct_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.diagMat_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.diagMat_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.eq_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.extremal_cycles_exist_nonvacuous' depends on axioms: [propext]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.four_letter_identity_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.halvingFloor_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.halvingFloor_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.hasFrequencies_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.hasFrequencies_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isAdmissible_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isAdmissible_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isCMinus_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isCMinus_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isCMinus_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isCPlus_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isCPlus_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isCPlus_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isCycle_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isCycle_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isFrequencyVector_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isFrequencyVector_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isLapWord_fails' depends on axioms: [propext, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isLapWord_holds' depends on axioms: [propext]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isLapWord_recurrence' depends on axioms: [propext]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isLetter_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isLetter_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isRanking_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isRanking_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isValid_coupled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isValid_coupled_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isValid_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isValid_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.isValid_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.lap_word_letters_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.letterMatrix_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.letterMatrix_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.letterRate_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.letterRate_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.letterRate_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.letterRate_signs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.matrix_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.matrix_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.meanRate_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.meanRate_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.neighbours_fails' depends on axioms: [propext, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.neighbours_holds' depends on axioms: [propext, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.oddPart_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.oddPart_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.oddPart_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.pairRate_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.pairRate_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.pairRate_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partA_det_neg_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partA_det_pos_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partA_det_zero_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partB_one_ordering_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partB_realizable_iff_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partC_det_neg_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partC_det_pos_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partD_sharp_floor_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.quantile_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.quantile_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.quantile_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.rateLimits_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.rateLimits_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.ratio_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.ratio_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.realizable_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.realizable_holds' depends on axioms: [propext]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.recurrence_lap_iff_cycle_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.sign_condition_exact_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.specRadius_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.specRadius_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.totalHalvings_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.totalHalvings_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.upperRate_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.upperRate_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.wordMatrix_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.wordMatrix_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.wordMatrix_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.wordRate_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.wordRate_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.wordRate_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Ty.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Ty.diagMat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Ty.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Ty.mulVec_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Ty.mul_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Ty.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Ty.of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Ty.off01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Ty.off10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Ty.specRadius_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.Ty.vecMul_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.add_ciInf_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.add_one_ne' depends on axioms: [propext, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.admissible_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.base_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.bil_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.binEntropy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.chain_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.chain_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.chain_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.const_of_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.continuous_cyclicProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.continuous_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.count_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.coupled_lap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.coupled_lap_iff_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cum_succ' depends on axioms: [propext]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cycSum_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cycSum_eq_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cycSum_le_of_greedy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cycSum_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cycSum_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cycle_determines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cycle_determines_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct_conj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct_eq_seg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct_reverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct_rotate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.cyclicProduct_ty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.diagMat_mul_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.diagMat_mul_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.diagMat_mul_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.diag_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.disc_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_high_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_integer_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_letter_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_low_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_near_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_odd_multiple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_odd_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_perm_of_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_perm_of_list' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_quantile_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_ratio_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_swap_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_value_eq_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_word_between' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.exists_word_of_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.extremal_cycles_exist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.floor_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.four_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.four_letter_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.four_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.four_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.idx_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.idx_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.idx_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.indep_det_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.isCMinus_minusPerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.isCPlus_plusPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.isStep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.lap_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.lap_word_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.le_pot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.letterMatrix_mul_ty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.letterRate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.list_prod_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.logRad_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.log_cyclic_le_opposite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.log_cyclic_of_det_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.log_cyclic_of_det_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.log_cyclic_of_ratio_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.log_eq_sum_of_ratio_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.log_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.log_le_opposite_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.log_le_sum_of_det_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.log_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.log_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.log_two_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.lower_of_det_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.max_det_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.max_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.mem_rateLimits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.mem_spectrum_map_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.neighbours_comm' depends on axioms: [propext, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.neighbours_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.neighbours_irrefl' depends on axioms: [propext, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.neighbours_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.ofFn_prod_eq_seg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.ofFn_prod_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.ofFn_reverse_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.ofNat_self' depends on axioms: [propext]
+'SignDetDecidesCyclicOrderMaximizesSpectral.ofNat_val'' depends on axioms: [propext]
+'SignDetDecidesCyclicOrderMaximizesSpectral.ofNat_val_succ' depends on axioms: [propext, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.ofNat_zero'' depends on axioms: [propext]
+'SignDetDecidesCyclicOrderMaximizesSpectral.one_ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.pair_value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.partB_one_ordering' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.partB_realizable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.partC_det_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.partC_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.partC_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.partC_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.partD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.pathSum_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.pathSum_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.pathSum_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.path_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.permOf_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.pot0_bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.pot0_eq_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.pot0_of_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.pot_four_point_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.pot_four_point_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.pot_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.pot_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.pot_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.psi_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.rad_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.rad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.rad_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.rad_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.rate_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.rate_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.ratio_eq_of_parallel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.rayleigh_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.realizable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.realizable_iff_logRad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.realizable_reverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.realizable_rotate' depends on axioms: [propext, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_lap_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_lap_iff_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_letter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.rseg_ty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.secant_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.second_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.seg_succ'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.seg_ty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.sign_condition_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.sign_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.site_sum_sort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_diagMat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_entry_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_eq_of_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_le_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_le_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_lt_one_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_mul_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_mul_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.specRadius_word_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.step_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.step_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.sum_le_of_isCMinus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.sum_le_of_isCPlus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.sum_le_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.sum_log_le_of_det_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.sum_pairRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.sum_range_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.tendsto_specRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.trace_and_radius_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.trace_le_of_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.trace_le_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.trace_nonneg'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.trace_prod_of_det_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.two_mul_cycSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.two_pow_mul_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.upperRate_eq_of_ranking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.upper_of_det_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.upper_of_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.val_add_one' depends on axioms: [propext, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.value_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix_eq_cyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix_eq_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix_eq_rev' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix_eq_rseg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.wordMatrix_ty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDetDecidesCyclicOrderMaximizesSpectral.zipWith_reverse_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

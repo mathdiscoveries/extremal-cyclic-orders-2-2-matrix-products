@@ -1,0 +1,413 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: The sign of det M decides which cyclic order maximizes the spectral radius of a product of matrices D_i
+    M, for a nonnegative 2 by 2 matrix M and positive diagonal D_i
+  description: For a nonnegative real 2 by 2 matrix M and n>=3 positive diagonal matrices D_i=diag(s_i,t_i), numbered
+    with t_i/s_i nondecreasing, one explicit cyclic order of the matrices D_i M maximizes the trace and the spectral
+    radius of the product if det M<0, another one does if det M>0, and all orders agree if det M=0. This is applied
+    to two families of integer maps that divide out powers of 2 (hypotheses in the README). A word of halving numbers
+    belongs to a closed lap of positive odd integers, for some positive odd multiple of the base offsets, exactly
+    when its matrix product has spectral radius below 1. For words with prescribed positive rational letter frequencies,
+    all limits of the growth rates are determined if det M<0, and the largest limit if det M>0. For x_(n+1)=odd(a
+    x_n+b x_(n-1)+c), with a,b>=1 and a+b odd, the sharp lower bound of halvings per step, over all positive odd
+    c together, is proved. Lean proves 16 of 16 compared statements. Generated and checked by AI systems. No human
+    mathematician has yet refereed the proof. https://mathdiscoveries.org/results/extremal-cyclic-orders-2-2-matrix-products
+  authors:
+  - Tyler B. Hughes
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler B. Hughes
+classification:
+  arxiv:
+  - math.DS
+  - math.CO
+  - math.NT
+  msc2020:
+  - 15A18
+  - 15B48
+  - 05A20
+  - 11B83
+sources:
+- title: The sign of det M decides which cyclic order maximizes the spectral radius of a product of matrices D_i
+    M, for a nonnegative 2 by 2 matrix M and positive diagonal D_i
+  authors:
+  - Tyler B. Hughes
+  id: "https://doi.org/10.5281/zenodo.25671490"
+  type: paper
+  location: "https://doi.org/10.5281/zenodo.25671490"
+  relationship: formalizes
+  author_endorsement: participated
+  note: "The companion paper. It presents Parts A to D of the result, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/extremal-cyclic-orders-2-2-matrix-products."
+- title: Optimal Consecutive-2-Out-of-n Systems
+  authors:
+  - D. Z. Du
+  - F. K. Hwang
+  id: https://doi.org/10.1287/moor.11.1.187
+  type: paper
+  location: Mathematics of Operations Research 11 (1986), no. 1, 187–191, abstract
+  relationship: independently-proves
+  author_endorsement: n/a
+  note: 'The abstract states that the cycle conjecture is proved: for a cycle of n items that fails if and only
+    if two consecutive items fail, one explicit order minimizes the probability of failure. In our notation that
+    is the cycle C- for the matrix [[1, 1], [1, 0]]. The theorem partA_det_neg proves this maximality for every
+    nonnegative matrix with negative determinant, by another argument. The translation into failure probabilities
+    is not formalized. Only the abstract was read.'
+- title: Partial classification of spectrum maximizing products for pairs of 2×2 matrices
+  authors:
+  - Piotr Laskawiec
+  id: https://arxiv.org/abs/2406.16680
+  type: paper
+  location: arXiv:2406.16680, https://doi.org/10.1016/j.laa.2025.04.014
+  relationship: independently-proves
+  author_endorsement: n/a
+  note: The proof of Corollary 5.4 shows that every product of a factors A and b factors B, with a, b ≥ 1, has spectral
+    radius below ρ(A)^a ρ(B)^b for real diagonalizable A, B with nonzero traces and det(AB - BA) > 0. The condition
+    on the traces is added here, since A = diag(1, -1) and B = [[0, 1], [1, 0]] give equality for the product AB.
+    Lemma 5.1 there, on which the proof rests, fails as printed when the largest singular value of a factor repeats.
+    For two letters with different t/s the upper bound in partC_det_pos is this inequality for the matrices A =
+    D_k M and B = D_l M, and it is proved here by another argument. For real 2 by 2 matrices Theorem 2.2 there gives
+    tr(ABAB) - tr(AABB) = -det(AB - BA). The theorem four_letter_identity evaluates this for A = D_a M and B = D_b
+    M. The classification of spectrum maximizing products is not formalized. Also published as doi:10.1016/j.laa.2025.04.014.
+- title: Extreme Hamiltonian lines
+  authors:
+  - Fred Supnick
+  id: https://doi.org/10.2307/1970124
+  type: paper
+  location: Annals of Mathematics (2) 66 (1957), 179–201
+  relationship: independently-proves
+  author_endorsement: n/a
+  note: 'Supnick''s fixed-tour theorem: for a symmetric Monge cost matrix one tour, here C+, has the least cost.
+    The supporting lemma sum_le_of_isCPlus is this theorem for n ≥ 3 with costs of the opposite sign, and is proved
+    here by reversing segments. The original was not opened. The statement is known through later papers.'
+- title: Circular rearrangement inequality
+  authors:
+  - Haiyang Yu
+  id: https://doi.org/10.7153/jmi-2018-12-48
+  type: paper
+  location: Journal of Mathematical Inequalities 12 (2018), no. 3, 635–643, Theorems 1 and 2
+  relationship: independently-proves
+  author_endorsement: n/a
+  note: 'Theorems 1 and 2: for n ≥ 3 real numbers the sum of the products of neighbours on a cycle is largest at
+    C+ and smallest at C-. They are the cases c(i, j) = a_i a_j of the supporting lemma sum_le_of_isCPlus and c(i,
+    j) = -a_i a_j of sum_le_of_isCMinus, which are proved here by another argument. The product case is not stated
+    separately in Lean.'
+- title: Circular Rearrangement Inequality and Optimal Cyclic Birth and Death Chains
+  authors:
+  - Gabriel Raposo
+  id: https://arxiv.org/abs/2609.11774
+  type: paper
+  location: arXiv:2609.11774, Theorem 1.5
+  relationship: independently-proves
+  author_endorsement: n/a
+  note: 'Theorem 1.5: for positive numbers the sum of the products of k consecutive terms on a cycle is largest
+    at the greedy order. For k = 2 and n ≥ 3 this is the case c(i, j) = x_i x_j of the supporting lemma sum_le_of_isCPlus,
+    proved here by another argument. Other values of k and the birth and death chains are not formalized.'
+- title: Variational Principles and Rearrangement Inequalities for asymmetric Operators on Periodic Lattices
+  authors:
+  - Xing Liang
+  id: https://arxiv.org/abs/2608.11986
+  type: paper
+  location: arXiv:2608.11986, Theorem 1.5 and Theorem 3.1
+  relationship: background
+  author_endorsement: n/a
+  note: Uses Supnick's theorem to show that one order of a periodic potential maximizes a principal eigenvalue of
+    an operator on a cycle. It treats N by N matrices, not products of 2 by 2 matrices. It is our source for the
+    statement of Supnick's theorem.
+- title: On the extremal values of the cyclic continuants of Motzkin and Straus
+  authors:
+  - Alessandro De Luca
+  - Luca Q. Zamboni
+  id: https://arxiv.org/abs/2108.11313
+  type: paper
+  location: arXiv:2108.11313, Proposition 3.7 and Proposition 3.9
+  relationship: background
+  author_endorsement: n/a
+  note: Extremal cyclic arrangements for regular cyclic continuants with digits at least 2, a neighbouring question
+    on products of 2 by 2 matrices in which one entry varies.
+- title: A comment on consecutive-2-out-of-n systems
+  authors:
+  - Vladimir G. Deineko
+  - Gerhard J. Woeginger
+  id: https://zbmath.org/1656608
+  type: paper
+  location: Operations Research Letters 28 (2001), 169–171, Zbl 0992.90017, abstract
+  relationship: background
+  author_endorsement: n/a
+  note: Argues that the result of Du and Hwang is a special case of Supnick's theorem. Corominas (2002) reports
+    a flaw in the argument. Only the abstract was read.
+- title: A remark about “A comment on consecutive-2-out-of-n systems”
+  authors:
+  - Albert Corominas
+  id: https://doi.org/10.1016/S0167-6377(02)00105-0
+  type: paper
+  location: Operations Research Letters 30 (2002), 69–70, abstract
+  relationship: background
+  author_endorsement: n/a
+  note: Reports a flaw in the argument of Deineko and Woeginger. Only the abstract was read.
+- title: The increase of sums and products dependent on (y_1, …, y_n) by rearrangement of this set
+  authors:
+  - Shoshana Abramovich
+  id: https://doi.org/10.1007/BF02771104
+  type: paper
+  location: Israel Journal of Mathematics 5 (1967), 177–181, abstract
+  relationship: background
+  author_endorsement: n/a
+  note: Conditions under which cyclic sums and products of a function of neighbours are largest at the circular
+    symmetrical order. Only the abstract was read.
+- title: Extremal values of continuants
+  authors:
+  - G. Ramharter
+  id: https://doi.org/10.1090/S0002-9939-1983-0712621-7
+  type: paper
+  location: Proceedings of the American Mathematical Society 89 (1983), 189–201, abstract
+  relationship: background
+  author_endorsement: n/a
+  note: Extremal arrangements for continuants, a neighbouring question. Only the abstract was read.
+- title: On the existence of cycles of given length in integer sequences like x_{n+1} = x_n/2 if x_n even, and x_{n+1}
+    = 3x_n + 1 otherwise
+  authors:
+  - Corrado Böhm
+  - Giovanna Sontacchi
+  id: Atti Accad. Naz. Lincei Rend. 64 (1978), 260–264
+  type: paper
+  location: Atti della Accademia Nazionale dei Lincei, Rendiconti 64 (1978), 260–264
+  relationship: background
+  author_endorsement: n/a
+  note: Integer cycles of the 3x+1 map. The original was not opened; the account is that of Lagarias (1990).
+- title: The set of rational cycles for the 3x+1 problem
+  authors:
+  - Jeffrey C. Lagarias
+  id: https://doi.org/10.4064/aa-56-1-33-53
+  type: paper
+  location: Acta Arithmetica 56 (1990), 33–53
+  relationship: background
+  author_endorsement: n/a
+  note: For every pattern of n parities exactly one rational number x with odd denominator has this pattern under
+    the 3x+1 map T and satisfies T^n(x) = x. The least period may divide n. This is a one-variable analogue of the
+    question which halving words occur.
+- title: Cycles of higher-order Collatz sequences
+  authors:
+  - John L. Simons
+  id: https://doi.org/10.7546/nntdm.2022.28.1.48-63
+  type: paper
+  location: Notes on Number Theory and Discrete Mathematics 28 (2022), no. 1, 48–63
+  relationship: background
+  author_endorsement: n/a
+  note: Existence of 1-cycles for one second-order recurrence of Collatz type that divides by 2 one step at a time.
+- title: Second order difference equations related to the Collatz 3n+1 conjecture
+  authors:
+  - Dean Clark
+  id: https://doi.org/10.1080/10236199508808008
+  type: paper
+  location: Journal of Difference Equations and Applications 1 (1995), no. 1, 73–85, zbMATH review
+  relationship: background
+  author_endorsement: n/a
+  note: Limits of solutions of second-order difference equations of Collatz type. Only the zbMATH review was read.
+- title: The multi-stripe travelling salesman problem
+  authors:
+  - Eranda Çela
+  - Vladimir G. Deineko
+  - Gerhard J. Woeginger
+  id: https://arxiv.org/abs/1609.09796
+  type: paper
+  location: arXiv:1609.09796, Theorem 2.1
+  relationship: background
+  author_endorsement: n/a
+  note: 'States Supnick''s theorem: for a symmetric Monge cost matrix 1, 3, 5, …, 6, 4, 2 is a shortest tour. It
+    treats sums over neighbours and no matrix products.'
+- title: Matrix products with constraints on the sliding block relative frequencies of different factors
+  authors:
+  - Victor Kozyakin
+  id: https://arxiv.org/abs/1403.5050
+  type: paper
+  location: arXiv:1403.5050
+  relationship: background
+  author_endorsement: n/a
+  note: A Berger-Wang formula for products whose factors have frequencies within given bounds in every block of
+    a fixed length. It holds in every dimension and does not evaluate the growth rate.
+- title: Non-Sturmian sequences of matrices providing the maximum growth rate of matrix products
+  authors:
+  - Victor Kozyakin
+  id: https://arxiv.org/abs/2112.00391
+  type: paper
+  location: arXiv:2112.00391, abstract
+  relationship: background
+  author_endorsement: n/a
+  note: A class of matrices whose products of largest growth have index sequences that are not Sturmian. The frequencies
+    of the factors are free there. Only the abstract was read.
+- title: 'Well-Solvable Special Cases of the Traveling Salesman Problem: A Survey'
+  authors:
+  - Rainer E. Burkard
+  - Vladimir G. Deineko
+  - René van Dal
+  - Jack A. A. van der Veen
+  - Gerhard J. Woeginger
+  id: https://doi.org/10.1137/S0036144596297514
+  type: paper
+  location: SIAM Review 40 (1998), abstract
+  relationship: background
+  author_endorsement: n/a
+  note: A survey of travelling salesman problems with special costs. Only the abstract was read.
+- title: Rearrangement inequality on a circular domain
+  authors:
+  - R. Friedberg
+  - J. M. Luttinger
+  id: https://doi.org/10.2172/4446751
+  type: paper
+  location: Report, doi:10.2172/4446751
+  relationship: background
+  author_endorsement: n/a
+  note: An integral rearrangement inequality for functions on a circular domain. It rearranges the functions at
+    the sites and keeps the order of the sites.
+- title: Even-Length Cycles Through Length 36 and Per-Length Finiteness for a Second-Order Collatz Map
+  authors:
+  - Tyler B. Hughes
+  id: https://doi.org/10.5281/zenodo.25338131
+  type: paper
+  location: Zenodo (2026), doi:10.5281/zenodo.25338131
+  relationship: adapts
+  author_endorsement: n/a
+  note: An earlier article of the same project on x_(n+1) = odd(2 x_n + x_(n-1) + c) for c = 1 and c = -1. For c
+    = 1 it proves 2^S > 3^L, that is S/L > log_2 3, for every cycle of positive odd integers, where L is the
+    length and S the total number of halvings. The theorem partD_sharp_floor strengthens and extends this bound.
+    For all integers a, b ≥ 1 with a + b odd and every positive odd c, every cycle of positive odd integers of
+    x_(n+1) = odd(a x_n + b x_(n-1) + c) has S/L > θ(a, b), and no larger constant works for all positive odd c.
+    For a = 2 and b = 1 the bound is θ(2, 1) ≈ 1.5954, while log_2 3 ≈ 1.5850. This numerical comparison is not
+    formalized.
+lean:
+  version: leanprover/lean4:v4.35.0
+  mathlib_version: v4.35.0
+  target: SignDetDecidesCyclicOrderMaximizesSpectral
+  challenge_file: Challenge.lean
+  solution_file: Solution.lean
+  comparator_config: comparator.json
+  verify_file: SignDetDecidesCyclicOrderMaximizesSpectral/Verify.lean
+  sanity_file: SignDetDecidesCyclicOrderMaximizesSpectral/Sanity.lean
+verification:
+  status: verified
+  compared_theorems: 16
+  exact_claims: 16
+  total_claims: 16
+  sorry_count: 0
+  native_decide_count: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  human_refereed: false
+  disclosure: Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+related_formalizations:
+- title: Even-Length Cycles Through Length 36 and Per-Length Finiteness for a Second-Order Collatz Map
+  id: c04-loops-of-every-even-length
+  relationship: independent
+  note: A package by the same author on the recurrence x_(n+1) = odd(2 x_n + x_(n-1) + c) for c = 1 and c = -1.
+    For c = 1 this is the member a = 2, b = 1 of the second family here. No code is shared.
+status:
+  scope: All 16 compared statements, under the hypotheses stated in Challenge.lean. No cited result and no open
+    problem is assumed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: Lean 4 and Mathlib
+    tool_setup: Lean checks the proofs and reports the axioms of the compared statements.
+    prompting_notes: The statements and the proofs were written from the source statement and its written proof.
+  spend_usd: not tracked
+  notes: "AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The human author built and operated the automated workflow and oversees release decisions. The checking step is the Lean 4 kernel, which checked the library; Verify.lean prints the axioms. Challenge.lean contains sorry placeholders for the comparator. Specific AI model names and versions are not included in this archive."
+fidelity:
+  divergences: A letter w of the recurrence (B2) is written as the pair (w, 0), whose matrix is diag(2^-w, 1), so
+    that Parts B and C are stated once for both families. An arrangement is a permutation of Fin n, and a statement
+    about C- or C+ holds for every permutation with that set of neighbours. The strict inequalities of Part C are
+    stated as equivalences. The proof uses a dual expression for the entropy function of the written proof; sources/lean-proof.md
+    lists all differences.
+review:
+  status: unchecked
+  reviewers: []
+  notes: No human mathematician has yet refereed the proof.
+alignment:
+  namespace: SignDetDecidesCyclicOrderMaximizesSpectral
+  theorems:
+  - name: extremal_cycles_exist
+    informal: For every n ≥ 3 some arrangement of n indices runs along the cycle C-, and the arrangement 1, 3, 5,
+      …, 6, 4, 2 runs along the cycle C+.
+  - name: cycle_determines_product
+    informal: Let M be a real 2 by 2 matrix with nonnegative entries, n ≥ 3, and D_i = diag(s_i, t_i) with all s_i,
+      t_i > 0. If two arrangements have the same pairs of neighbours, their cyclic products have the same trace
+      and the same spectral radius.
+  - name: partA_det_neg
+    informal: Let M be a real 2 by 2 matrix with nonnegative entries, n ≥ 3, and D_i = diag(s_i, t_i) with all s_i,
+      t_i > 0. Let t_i/s_i be nondecreasing in i and det M < 0. Then no arrangement gives a larger trace or a larger
+      spectral radius than an arrangement along C-.
+  - name: partA_det_pos
+    informal: Let M be a real 2 by 2 matrix with nonnegative entries, n ≥ 3, and D_i = diag(s_i, t_i) with all s_i,
+      t_i > 0. Let t_i/s_i be nondecreasing in i and det M > 0. Then no arrangement gives a larger trace or a larger
+      spectral radius than an arrangement along C+.
+  - name: partA_det_zero
+    informal: Let M be a real 2 by 2 matrix with nonnegative entries, n ≥ 3, and D_i = diag(s_i, t_i) with all s_i,
+      t_i > 0. If det M = 0, trace and spectral radius of the cyclic product do not depend on the arrangement.
+  - name: four_letter_identity
+    informal: 'For every real M = [[α, β], [γ, δ]] and all real s_a, t_a, s_b, t_b, with D_a = diag(s_a, t_a) and
+      D_b = diag(s_b, t_b): tr(D_a M D_b M D_a M D_b M) - tr(D_a M D_a M D_b M D_b M) = -det(M) β γ (s_a t_b - s_b
+      t_a)².'
+  - name: sign_condition_exact
+    informal: Let M = [[α, β], [γ, δ]] have nonnegative entries with β γ > 0, let s_a, t_a, s_b, t_b be positive
+      and t_a/s_a ≠ t_b/s_b. The word a, b, a, b has a strictly smaller trace and spectral radius than a, a, b,
+      b if det M > 0, and strictly larger ones if det M < 0. If t_a/s_a < t_b/s_b, then for the four matrices D_a,
+      D_a, D_b, D_b the cycle C- is strictly worse than C+ if det M > 0, and C+ is strictly worse than C- if det
+      M < 0.
+  - name: coupled_lap_iff_map
+    informal: Let a, b, e, d, c, f be natural numbers with b, e ≥ 1, and let x_i, y_i be odd natural numbers indexed
+      modulo L ≥ 1. The lap equations 2^(w_i) x_(i+1) = a x_i + b y_i + c and 2^(v_i) y_(i+1) = e x_i + d y_i +
+      f hold for all i if and only if the map (x, y) ↦ (odd(a x + b y + c), odd(e x + d y + f)) sends each state
+      to the next one and w_i, v_i are the exponents of 2 that it divides out.
+  - name: recurrence_lap_iff_cycle
+    informal: Let a, b ≥ 1 and c ≥ 0 be integers, and let x_i be odd natural numbers indexed modulo L ≥ 1. The lap
+      equations 2^(w_i) x_(i+1) = a x_i + b x_(i-1) + c hold for all i if and only if x is a cycle of x_(n+1) =
+      odd(a x_n + b x_(n-1) + c) and each w_i is the exponent of 2 divided out at step i.
+  - name: lap_word_letters
+    informal: Take a family (B1) with natural a, b, e, d, b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
+      c₀, f₀ not both 0, c₀ ≡ a + b and f₀ ≡ e + d modulo 2; or (B2) with a, b ≥ 1 and a + b odd. For every positive
+      odd N, the halving word of a closed lap of length L ≥ 1 for the base offsets multiplied by N uses only letters
+      of the family.
+  - name: partB_realizable_iff
+    informal: Take a family (B1) with natural a, b, e, d, b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
+      c₀, f₀ not both 0, c₀ ≡ a + b and f₀ ≡ e + d modulo 2; or (B2) with a, b ≥ 1 and a + b odd. Let w be a word
+      of L ≥ 1 letters with product P, total number S of halvings and Q = 2^S P. The word is realizable if and only
+      if ρ(P) < 1, and this holds if and only if both tr Q < 2^S + (det M)^L and abs(det M)^L < 2^S.
+  - name: partB_one_ordering
+    informal: 'Take a family (B1) with natural a, b, e, d, b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
+      c₀, f₀ not both 0, c₀ ≡ a + b and f₀ ≡ e + d modulo 2; or (B2) with a, b ≥ 1 and a + b odd. For L ≥ 3 letters,
+      repetitions allowed, numbered with t/s nondecreasing: det M ≠ 0; if det M < 0, every ordering is realizable
+      if and only if the ordering along C- is; if det M > 0, every ordering is realizable if and only if the ordering
+      along C+ is.'
+  - name: partC_det_neg
+    informal: Take a family (B1) with natural a, b, e, d, b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
+      c₀, f₀ not both 0, c₀ ≡ a + b and f₀ ≡ e + d modulo 2; or (B2) with a, b ≥ 1 and a + b odd. Let K be a finite
+      set of letters of the family and μ a rational frequency vector on K with all μ_k > 0 and total 1. Let det
+      M < 0. Every word w of length L ≥ 1 with frequencies exactly μ has m(μ) ≤ rate(w) ≤ M(μ), and the left inequality
+      is strict if and only if two letters of w have different t/s. The set of limits of rate(w) as L → ∞ is [m(μ),
+      M(μ)]. No such word is realizable if m(μ) ≥ 0, and every such word is if M(μ) ≤ 0. If m(μ) < 0 < M(μ), both
+      kinds occur at every admissible length above a bound that depends only on M, K and μ.
+  - name: partC_det_pos
+    informal: Take a family (B1) with natural a, b, e, d, b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
+      c₀, f₀ not both 0, c₀ ≡ a + b and f₀ ≡ e + d modulo 2; or (B2) with a, b ≥ 1 and a + b odd. Let K be a finite
+      set of letters of the family and μ a rational frequency vector on K with all μ_k > 0 and total 1. Let det
+      M > 0. Every word w of length L ≥ 1 with frequencies exactly μ has rate(w) ≤ m(μ), strictly if and only if
+      two letters of w have different t/s. The number m(μ) is the supremum of the limits of the rates and is itself
+      such a limit. Every such word, of every length, is realizable if and only if m(μ) ≤ 0. If m(μ) > 0, words
+      that are not realizable occur at every admissible length above a bound that depends only on M, K and μ.
+  - name: partD_sharp_floor
+    informal: Let a, b ≥ 1 with a + b odd, j = ⌊log₂(a + b)⌋, r_k = log₂ ρ(diag(2^-k, 1) [[a, b], [1, 0]]) and θ(a,
+      b) = j + r_j/(r_j - r_(j+1)). Then r_k = log₂(a + √(a² + 4 b 2^k)) - k - 1 for every natural number k. Every
+      cycle of positive odd integers of x_(n+1) = odd(a x_n + b x_(n-1) + c), for every positive odd c, has S/L
+      > θ(a, b), where L is its length and S its total number of halvings. For every real θ' > θ(a, b) some positive
+      odd c has a cycle with S/L < θ'.
+  - name: det_sign_extremal_cyclic_orders_and_halving_maps
+    informal: The conjunction of the 15 other statements listed here, each with its own hypotheses.

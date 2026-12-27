@@ -1,0 +1,149 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "The sign of det M decides which cyclic order maximizes the spectral radius of a product of matrices D_i M, for a nonnegative 2 by 2 matrix M and positive diagonal D_i",
+  "description": "For a nonnegative real 2 by 2 matrix M and n>=3 positive diagonal matrices D_i=diag(s_i,t_i), numbered with t_i/s_i nondecreasing, one explicit cyclic order of the matrices D_i M maximizes the trace and the spectral radius of the product if det M<0, another one does if det M>0, and all orders agree if det M=0. This is applied to two families of integer maps that divide out powers of 2 (hypotheses in the README). A word of halving numbers belongs to a closed lap of positive odd integers, for some positive odd multiple of the base offsets, exactly when its matrix product has spectral radius below 1. For words with prescribed positive rational letter frequencies, all limits of the growth rates are determined if det M<0, and the largest limit if det M>0. For x_(n+1)=odd(a x_n+b x_(n-1)+c), with a,b>=1 and a+b odd, the sharp lower bound of halvings per step, over all positive odd c together, is proved. Lean proves 16 of 16 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "spectral radius",
+    "matrix products",
+    "cyclic rearrangement",
+    "Collatz-type maps",
+    "integer cycles",
+    "math.DS",
+    "math.CO",
+    "math.NT",
+    "MSC 2020: 15A18",
+    "MSC 2020: 15B48",
+    "MSC 2020: 05A20",
+    "MSC 2020: 11B83"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25671490",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/extremal-cyclic-orders-2-2-matrix-products",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1287/moor.11.1.187",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2406.16680",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/j.laa.2025.04.014",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/1970124",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.7153/jmi-2018-12-48",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2609.11774",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2608.11986",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2108.11313",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://zbmath.org/1656608",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1016/S0167-6377(02)00105-0",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF02771104",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0002-9939-1983-0712621-7",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4064/aa-56-1-33-53",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.7546/nntdm.2022.28.1.48-63",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/10236199508808008",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1609.09796",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1403.5050",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2112.00391",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1137/S0036144596297514",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2172/4446751",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25338131",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

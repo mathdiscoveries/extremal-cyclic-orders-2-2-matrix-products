@@ -1,0 +1,24 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import SignDetDecidesCyclicOrderMaximizesSpectral.Basic
+public import SignDetDecidesCyclicOrderMaximizesSpectral.Blocks
+public import SignDetDecidesCyclicOrderMaximizesSpectral.Cycles
+public import SignDetDecidesCyclicOrderMaximizesSpectral.Defs
+public import SignDetDecidesCyclicOrderMaximizesSpectral.Laps
+public import SignDetDecidesCyclicOrderMaximizesSpectral.Main
+public import SignDetDecidesCyclicOrderMaximizesSpectral.OneLetter
+public import SignDetDecidesCyclicOrderMaximizesSpectral.PartA
+public import SignDetDecidesCyclicOrderMaximizesSpectral.PartB
+public import SignDetDecidesCyclicOrderMaximizesSpectral.PartC
+public import SignDetDecidesCyclicOrderMaximizesSpectral.PartD
+public import SignDetDecidesCyclicOrderMaximizesSpectral.Perron
+public import SignDetDecidesCyclicOrderMaximizesSpectral.Potential
+public import SignDetDecidesCyclicOrderMaximizesSpectral.Quantile
+public import SignDetDecidesCyclicOrderMaximizesSpectral.Rates
+public import SignDetDecidesCyclicOrderMaximizesSpectral.Sanity
+public import SignDetDecidesCyclicOrderMaximizesSpectral.Supplement

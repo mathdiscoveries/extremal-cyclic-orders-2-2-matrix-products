@@ -1,0 +1,273 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "89cc1be2e95d76787cd7af100537e2e3d7f31bb8c112a25b3d2a6b9c75615a39",
+    "lake-manifest.json": "a772f83dbc5ac8f5ee3b08695e87ce55cd7f07c9279e680acfc9848c9be9576b",
+    "lakefile.toml": "56f7076fb28883a789111a44a4de38db9b56d98691c28c3d5506aa0a2d0900be",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "893a75396366946e045e29905f55459fcbd5c2500fab086a7a3efef6c74e1c12",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.IsLapWord",
+        "details": [
+          "HSub.hSub at Fin"
+        ],
+        "kind": "truncating_sub"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle",
+        "details": [
+          "HSub.hSub at Fin"
+        ],
+        "kind": "truncating_sub"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings",
+        "details": [
+          "HSub.hSub at Fin"
+        ],
+        "kind": "truncating_sub"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
+        "details": [
+          "Real.logb",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
+        "details": [
+          "HSub.hSub at Fin"
+        ],
+        "kind": "truncating_sub"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.extremal_cycles_exist",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.letterMatrix",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.letterRate",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.oddPart",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.pairRate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.pairRate",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_neg",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_pos",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
+        "details": [
+          "Real.logb",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.quantile",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.ratio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_lap_iff_cycle",
+        "details": [
+          "HSub.hSub at Fin"
+        ],
+        "kind": "truncating_sub"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.sign_condition_exact",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.specRadius",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.upperRate",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.wordRate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.wordRate",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "SignDetDecidesCyclicOrderMaximizesSpectral.coupled_lap_iff_map": "∃ (a : ℕ) (b : ℕ) (e : ℕ) (d : ℕ) (c : ℕ) (f : ℕ) (_ : 1 ≤ b) (_ : 1 ≤ e) (L : ℕ) (_ : NeZero L) (x : Fin L → ℕ) (y : Fin L → ℕ) (_ : ∀ (i : Fin L), Odd (x i)) (_ : ∀ (i : Fin L), Odd (y i)) (w : Fin L → ℕ × ℕ), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.cycle_determines_product": "∃ (M : Matrix (Fin 2) (Fin 2) ℝ) (_ : ∀ (i j : Fin 2), 0 ≤ M i j) (n : ℕ) (inst : NeZero n) (_ : 3 ≤ n) (s : Fin n → ℝ) (t : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 < s i) (_ : ∀ (i : Fin n), 0 < t i) (g : Equiv.Perm (Fin n)) (g' : Equiv.Perm (Fin n)) (_ : ∀ (i j : Fin n), SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours g i j ↔ SignDetDecidesCyclicOrderMaximizesSpectral.Neighbours g' i j), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps": "True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.extremal_cycles_exist": "∃ (n : ℕ) (_ : NeZero n) (_ : 3 ≤ n), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.four_letter_identity": "∃ (M : Matrix (Fin 2) (Fin 2) ℝ) (sa : ℝ) (ta : ℝ) (sb : ℝ) (tb : ℝ), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.lap_word_letters": "∃ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily) (_ : F.IsValid) (N : ℕ) (_ : Odd N) (L : ℕ) (inst : NeZero L) (w : Fin L → ℕ × ℕ) (_ : F.IsLapWord N w) (i : Fin L), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_neg": "∃ (M : Matrix (Fin 2) (Fin 2) ℝ) (_ : ∀ (i j : Fin 2), 0 ≤ M i j) (n : ℕ) (inst : NeZero n) (_ : 3 ≤ n) (s : Fin n → ℝ) (t : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 < s i) (_ : ∀ (i : Fin n), 0 < t i) (_ : Monotone fun (i : Fin n) => t i / s i) (_ : M.det < 0) (g : Equiv.Perm (Fin n)) (_ : SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus g) (g' : Equiv.Perm (Fin n)), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_pos": "∃ (M : Matrix (Fin 2) (Fin 2) ℝ) (_ : ∀ (i j : Fin 2), 0 ≤ M i j) (n : ℕ) (inst : NeZero n) (_ : 3 ≤ n) (s : Fin n → ℝ) (t : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 < s i) (_ : ∀ (i : Fin n), 0 < t i) (_ : Monotone fun (i : Fin n) => t i / s i) (_ : 0 < M.det) (g : Equiv.Perm (Fin n)) (_ : SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus g) (g' : Equiv.Perm (Fin n)), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_zero": "∃ (M : Matrix (Fin 2) (Fin 2) ℝ) (_ : ∀ (i j : Fin 2), 0 ≤ M i j) (n : ℕ) (_ : NeZero n) (_ : 3 ≤ n) (s : Fin n → ℝ) (t : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 < s i) (_ : ∀ (i : Fin n), 0 < t i) (_ : M.det = 0) (g : Equiv.Perm (Fin n)) (g' : Equiv.Perm (Fin n)), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partB_one_ordering": "∃ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily) (_ : F.IsValid) (L : ℕ) (_ : NeZero L) (_ : 3 ≤ L) (l : Fin L → ℕ × ℕ) (_ : ∀ (i : Fin L), F.IsLetter (l i)) (_ : Monotone fun (i : Fin L) => SignDetDecidesCyclicOrderMaximizesSpectral.ratio (l i)), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partB_realizable_iff": "∃ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily) (_ : F.IsValid) (L : ℕ) (_ : NeZero L) (w : Fin L → ℕ × ℕ) (_ : ∀ (i : Fin L), F.IsLetter (w i)), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partC_det_neg": "∃ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily) (_ : F.IsValid) (K : Finset (ℕ × ℕ)) (_ : ∀ k ∈ K, F.IsLetter k) (μ : ℕ × ℕ → ℚ) (_ : SignDetDecidesCyclicOrderMaximizesSpectral.IsFrequencyVector K μ) (ks : List (ℕ × ℕ)) (_ : SignDetDecidesCyclicOrderMaximizesSpectral.IsRanking K ks) (_ : F.matrix.det < 0), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partC_det_pos": "∃ (F : SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily) (_ : F.IsValid) (K : Finset (ℕ × ℕ)) (_ : ∀ k ∈ K, F.IsLetter k) (μ : ℕ × ℕ → ℚ) (_ : SignDetDecidesCyclicOrderMaximizesSpectral.IsFrequencyVector K μ) (_ : 0 < F.matrix.det), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor": "∃ (a : ℕ) (b : ℕ) (_ : 1 ≤ a) (_ : 1 ≤ b) (_ : Odd (a + b)), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_lap_iff_cycle": "∃ (a : ℕ) (b : ℕ) (c : ℕ) (_ : 1 ≤ a) (_ : 1 ≤ b) (L : ℕ) (_ : NeZero L) (x : Fin L → ℕ) (_ : ∀ (i : Fin L), Odd (x i)) (w : Fin L → ℕ), True",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.sign_condition_exact": "∃ (M : Matrix (Fin 2) (Fin 2) ℝ) (_ : ∀ (i j : Fin 2), 0 ≤ M i j) (_ : 0 < M 0 1 * M 1 0) (sa : ℝ) (ta : ℝ) (sb : ℝ) (tb : ℝ) (_ : 0 < sa) (_ : 0 < ta) (_ : 0 < sb) (_ : 0 < tb) (_ : ta / sa ≠ tb / sb), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "SignDetDecidesCyclicOrderMaximizesSpectral.coupled_lap_iff_map": "d8490b4b0a76302e5375872f5a436cb6794cb5cb7e149c57ea963a4f89d76f78",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.cycle_determines_product": "692de16417b8c0cba4873585793b2c575a453846597e059a0d85781f3ff017e1",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps": "511096735d114176f4b6ff178c37ed91391cc21a02109dd9c0b4ca6799435fc9",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.extremal_cycles_exist": "2c3889c94aff6b6f0a2c5a4a3645534a00ef31ce26bc990b8d89a84ad532f8be",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.four_letter_identity": "155e47f1c820f72564298ee28b3ab2d3adfdd31ccf365a8ecc7c38c33c8b57e3",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.lap_word_letters": "14a7d4f10500e9caf5483b685be0a242ab67fa842a89492369c177b9ae9835cb",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_neg": "387a61fe9866522d559d3e33fe5ec86638c9eedd8fda490e1fe5b04785076f75",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_pos": "2e435a2e07e9284a78ae2dfc648d1f9066fec67780dd35692118b940feff0702",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_zero": "5a8435fa397cc38c96849fca618f1d0a80b85b3bc88842689bf79cb84ae95c4f",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partB_one_ordering": "9bf2f4bb26e8a13c928e6c8d8bf9acd17058d2424f60a9c9a07b986b75daadce",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partB_realizable_iff": "171388005135892a8f1dc20faa6ac3fbbe10503abe4331bfcfca1c567206e876",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partC_det_neg": "d6d1fff0c54b6bc8d41ed9b788b3956f0a5ae8ac68edeceb5dd5e58fe141ff43",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partC_det_pos": "b5b439b0caa0b0b5a9ef33b153492318c5ee2a9763246d5357b13f53dd0b3e2f",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor": "a43be513191c8bba4386b14a2a332e383462b61f03a2dd8760be4e0dd9e22ba0",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_lap_iff_cycle": "6859b5e842325eecdefb46754d8085c635a45ea100c21752bde77f0ac3108661",
+      "SignDetDecidesCyclicOrderMaximizesSpectral.sign_condition_exact": "46bb3f3938033ea02ca041c225f5cf85e1f4456bf17379fe5823f897e1e7653f"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "SignDetDecidesCyclicOrderMaximizesSpectral"
+}
