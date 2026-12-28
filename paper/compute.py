@@ -3,6 +3,7 @@
 # Standard Library
 import math
 from collections import Counter
+from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
 from fractions import Fraction
 from itertools import permutations
 
@@ -63,8 +64,13 @@ def closes(states, word, a, b, c):
     return True
 
 
+def log_two(x):
+    return Decimal(x).ln() / Decimal(2).ln()
+
+
 def letter_rate(k, a, b):
-    return math.log2(a + math.sqrt(a * a + 4 * b * 2**k)) - k - 1
+    root = Decimal(a * a + 4 * b * 2**k).sqrt()
+    return log_two(a + root) - k - 1
 
 
 def floor_of(a, b):
@@ -112,21 +118,34 @@ def necklaces(ones, size):
 
 
 def cut(x, digits):
-    """Decimal text of a positive x, cut and not rounded."""
-    return f'{math.floor(x * 10**digits) / 10**digits:.{digits}f}'
+    """Round toward minus infinity, including for negative endpoints."""
+    unit = Decimal(1).scaleb(-digits)
+    return str(x.quantize(unit, rounding=ROUND_FLOOR))
 
 
 def main():
+    with localcontext() as ctx:
+        ctx.prec = 60
+        compute()
+
+
+def compute():
     out = Emitter()
 
-    out.emit('logThree', cut(math.log2(3), 4), note='log2(3), cut')
+    out.emit('logThree', cut(log_two(3), 4), note='log2(3), cut')
     out.emit('thetaTwoOne', cut(floor_of(2, 1)[1], 4),
              note='theta(2,1), cut')
-    out.emit('longRatio', cut(59 / 36, 4), note='59/36, cut')
+    out.emit('longRatio', cut(Decimal(59) / 36, 4), note='59/36, cut')
     out.check('long cycle', 59 / 36 > floor_of(2, 1)[1])
+    test_word = (2,) * 56 + (3,) * 242
+    test_mean = Fraction(sum(test_word), len(test_word))
+    theta = floor_of(6, 1)[1]
+    shown = Decimal(cut(theta, 4))
+    out.check('cycle near the floor', realizable(test_word, 6, 1)
+              and shown <= theta < test_mean < shown + Decimal('0.0001'))
 
     one, two, three = (letter_rate(k, 2, 1) for k in (1, 2, 3))
-    out.check('third rate', abs(three + 1) < 1e-12)
+    out.check('third rate', abs(three + 1) < Decimal('1e-50'))
     out.emit('rOne', f'{one:.4f}', note='r_1 for a = 2, b = 1')
     out.emit('rTwo', f'{two:.4f}', note='r_2 for a = 2, b = 1')
 
@@ -134,9 +153,14 @@ def main():
     for a, b in ((2, 1), (1, 2), (3, 2), (2, 3), (4, 1), (1, 4), (6, 1),
                  (1, 6), (5, 4)):
         j, theta = floor_of(a, b)
-        out.check(f'floor {a} {b}', j < math.log2(a + b) < theta < j + 1)
-        rows.append(rf'${a}$ & ${b}$ & ${j}$ & ${math.log2(a + b):.4f}$ '
-                    rf'& ${theta:.4f}$ \\')
+        log_sum = log_two(a + b)
+        out.check(f'floor {a} {b}', j < log_sum < theta < j + 1)
+        for lower in (log_sum, theta):
+            shown = Decimal(cut(lower, 4))
+            out.check(f'rounded down {a} {b} {shown}',
+                      shown <= lower < shown + Decimal('0.0001'))
+        rows.append(rf'${a}$ & ${b}$ & ${j}$ & ${cut(log_sum, 4)}$ '
+                    rf'& ${cut(theta, 4)}$ \\')
     out.emit_table('floors', '\n'.join(rows))
 
     words = sorted({least_turn(w) for w in permutations((1, 1, 1, 2, 2, 3))})
@@ -170,21 +194,33 @@ def main():
     out.check('ratio above the floor', 8 / 5 > floor_of(2, 1)[1])
     out.emit('lowRatio', str(8 / 5), note='S/L of 1,1,2,2,2')
 
-    pair = math.log2(radius(word_matrix((1, 3), 2, 1))) / 2
+    x = word_matrix((1, 3), 2, 1)
+    trace = x[0] + x[3]
+    det = x[0] * x[3] - x[1] * x[2]
+    trace = Decimal(trace.numerator) / trace.denominator
+    det = Decimal(det.numerator) / det.denominator
+    pair = log_two((trace + (trace**2 - 4 * det).sqrt()) / 2) / 2
     mean, upper = (2 * one + three) / 3, (one + 2 * pair) / 3
-    words = necklaces(12, 18)
-    rates = {w: math.log2(radius(word_matrix(w, 2, 1))) / 18 for w in words}
+    length = 18
+    words = necklaces(2 * length // 3, length)
+    out.check('word lengths', all(len(w) == length for w in words))
+    rates = {w: math.log2(radius(word_matrix(w, 2, 1))) / length
+             for w in words}
     count = Counter(realizable(w, 2, 1) for w in words)
     out.check('necklaces', len(set(map(least_turn, words))) == len(words)
               == 1038, str(len(words)))
-    out.check('bounds', all(mean <= r <= upper + 1e-12
+    out.check('bounds', all(float(mean) <= r <= float(upper) + 1e-12
                             for r in rates.values()))
     out.check('signs', all(realizable(w, 2, 1) == (r < 0)
                            for w, r in rates.items()))
-    out.emit('rateLow', f'{mean:.4f}', note='m(mu)')
-    out.emit('rateHigh', f'{upper:.4f}', note='M(mu)')
-    out.emit('ratesLength', '18', note='Length of the listed words')
-    out.emit('ratesWords', str(len(words)), note='Words of length 18')
+    left = cut(mean, 4)
+    right = str(upper.quantize(Decimal('0.0001'), rounding=ROUND_CEILING))
+    out.check('outward endpoints', Decimal(left) <= mean < 0 < upper
+              <= Decimal(right))
+    out.emit('rateLow', left, note='m(mu) rounded down')
+    out.emit('rateHigh', right, note='M(mu) rounded up')
+    out.emit('ratesLength', str(length), note='Chosen word length')
+    out.emit('ratesWords', str(len(words)), note=f'Words of length {length}')
     out.emit('ratesReal', str(count[True]), note='Realizable ones')
     out.emit('ratesMin', f'{min(rates.values()):.4f}', note='Least rate')
     out.emit('ratesMax', f'{max(rates.values()):.4f}', note='Largest rate')

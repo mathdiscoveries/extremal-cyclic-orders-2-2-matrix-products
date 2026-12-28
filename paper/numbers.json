@@ -7,6 +7,11 @@
     },
     {
       "detail": "",
+      "name": "cycle near the floor",
+      "ok": true
+    },
+    {
+      "detail": "",
       "name": "third rate",
       "ok": true
     },
@@ -17,7 +22,27 @@
     },
     {
       "detail": "",
+      "name": "rounded down 2 1 1.5849",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 2 1 1.5954",
+      "ok": true
+    },
+    {
+      "detail": "",
       "name": "floor 1 2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 1 2 1.5849",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 1 2 1.5917",
       "ok": true
     },
     {
@@ -27,7 +52,27 @@
     },
     {
       "detail": "",
+      "name": "rounded down 3 2 2.3219",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 3 2 2.3311",
+      "ok": true
+    },
+    {
+      "detail": "",
       "name": "floor 2 3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 2 3 2.3219",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 2 3 2.3288",
       "ok": true
     },
     {
@@ -37,7 +82,27 @@
     },
     {
       "detail": "",
+      "name": "rounded down 4 1 2.3219",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 4 1 2.3305",
+      "ok": true
+    },
+    {
+      "detail": "",
       "name": "floor 1 4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 1 4 2.3219",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 1 4 2.3255",
       "ok": true
     },
     {
@@ -47,12 +112,42 @@
     },
     {
       "detail": "",
+      "name": "rounded down 6 1 2.8073",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 6 1 2.8120",
+      "ok": true
+    },
+    {
+      "detail": "",
       "name": "floor 1 6",
       "ok": true
     },
     {
       "detail": "",
+      "name": "rounded down 1 6 2.8073",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 1 6 2.8093",
+      "ok": true
+    },
+    {
+      "detail": "",
       "name": "floor 5 4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 5 4 3.1699",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounded down 5 4 3.1755",
       "ok": true
     },
     {
@@ -96,6 +191,11 @@
       "ok": true
     },
     {
+      "detail": "",
+      "name": "word lengths",
+      "ok": true
+    },
+    {
       "detail": "1038",
       "name": "necklaces",
       "ok": true
@@ -109,12 +209,17 @@
       "detail": "",
       "name": "signs",
       "ok": true
+    },
+    {
+      "detail": "",
+      "name": "outward endpoints",
+      "ok": true
     }
   ],
   "input_params": [],
   "schema": "paper-numbers-v1",
   "tables": {
-    "floors": "$2$ & $1$ & $1$ & $1.5850$ & $1.5954$ \\\\\n$1$ & $2$ & $1$ & $1.5850$ & $1.5918$ \\\\\n$3$ & $2$ & $2$ & $2.3219$ & $2.3311$ \\\\\n$2$ & $3$ & $2$ & $2.3219$ & $2.3289$ \\\\\n$4$ & $1$ & $2$ & $2.3219$ & $2.3305$ \\\\\n$1$ & $4$ & $2$ & $2.3219$ & $2.3255$ \\\\\n$6$ & $1$ & $2$ & $2.8074$ & $2.8121$ \\\\\n$1$ & $6$ & $2$ & $2.8074$ & $2.8094$ \\\\\n$5$ & $4$ & $3$ & $3.1699$ & $3.1756$ \\\\"
+    "floors": "$2$ & $1$ & $1$ & $1.5849$ & $1.5954$ \\\\\n$1$ & $2$ & $1$ & $1.5849$ & $1.5917$ \\\\\n$3$ & $2$ & $2$ & $2.3219$ & $2.3311$ \\\\\n$2$ & $3$ & $2$ & $2.3219$ & $2.3288$ \\\\\n$4$ & $1$ & $2$ & $2.3219$ & $2.3305$ \\\\\n$1$ & $4$ & $2$ & $2.3219$ & $2.3255$ \\\\\n$6$ & $1$ & $2$ & $2.8073$ & $2.8120$ \\\\\n$1$ & $6$ & $2$ & $2.8073$ & $2.8093$ \\\\\n$5$ & $4$ & $3$ & $3.1699$ & $3.1755$ \\\\"
   },
   "values": {
     "lapStates": {
@@ -174,7 +279,7 @@
     "rateHigh": {
       "auxiliary": false,
       "key": "rateHigh",
-      "note": "M(mu)",
+      "note": "M(mu) rounded up",
       "ratio": null,
       "raw": "0.0406",
       "tex": "0.0406",
@@ -183,16 +288,16 @@
     "rateLow": {
       "auxiliary": false,
       "key": "rateLow",
-      "note": "m(mu)",
+      "note": "m(mu) rounded down",
       "ratio": null,
-      "raw": "-0.0333",
-      "tex": "-0.0333",
+      "raw": "-0.0334",
+      "tex": "-0.0334",
       "word": null
     },
     "ratesLength": {
       "auxiliary": false,
       "key": "ratesLength",
-      "note": "Length of the listed words",
+      "note": "Chosen word length",
       "ratio": null,
       "raw": "18",
       "tex": "18",
