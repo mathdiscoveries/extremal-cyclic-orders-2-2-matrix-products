@@ -278,6 +278,8 @@ The files in `sources` are kept as they were written. These passages need a corr
 A related package by the same author, on `x_(n+1) = odd(2 x_n + x_(n-1) + c)` for `c = 1` and `c = -1`, is
 [*Even-Length Cycles Through Length 36 and Per-Length Finiteness for a Second-Order Collatz
 Map*](https://mathdiscoveries.org/results/c04-loops-of-every-even-length). No code is shared.
+- **Shigeki Akiyama, Bill Mance** (2026), *"Discretized rotation with fixed initial points"* ([arXiv:2507.12654](https://arxiv.org/abs/2507.12654))
+- **Dean Clark** (2006), *"Periodic solutions of arbitrary length in a simple integer iteration"* ([doi:10.1155/ade/2006/35847](https://doi.org/10.1155/ade/2006/35847))
 
 ## Verification
 

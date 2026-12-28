@@ -275,6 +275,25 @@ sources:
     x_(n+1) = odd(a x_n + b x_(n-1) + c) has S/L > θ(a, b), and no larger constant works for all positive odd c.
     For a = 2 and b = 1 the bound is θ(2, 1) ≈ 1.5954, while log_2 3 ≈ 1.5850. This numerical comparison is not
     formalized.
+- title: "Discretized rotation with fixed initial points"
+  authors:
+    - "Shigeki Akiyama"
+    - "Bill Mance"
+  id: "https://arxiv.org/abs/2507.12654v4"
+  type: paper
+  location: "arXiv:2507.12654v4, Conjecture 1.1"
+  relationship: background
+  author_endorsement: n/a
+  note: "For lambda = -a the map (x, y) ↦ (y, -x - floor(lambda y)) gives Clark’s ceiling recurrence. Periodicity for every integer pair and every -2 < lambda < 2 is stated as a conjecture."
+- title: "Periodic solutions of arbitrary length in a simple integer iteration"
+  authors:
+    - "Dean Clark"
+  id: "https://doi.org/10.1155/ADE/2006/35847"
+  type: paper
+  location: "Advances in Difference Equations 2006, abstract"
+  relationship: background
+  author_endorsement: n/a
+  note: "Clark’s abstract claims that for real a with |a| < 2 and a outside {0, 1, -1}, every integer solution of y_(n+1) = ceil(a y_n) - y_(n-1) is periodic. Only the abstract was read."
 lean:
   version: leanprover/lean4:v4.35.0
   mathlib_version: v4.35.0
