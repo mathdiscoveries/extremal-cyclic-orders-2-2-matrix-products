@@ -123,7 +123,7 @@ theorem exists_quantile_word {K : Finset (ℕ × ℕ)} {μ : ℕ × ℕ → ℚ}
       exact_mod_cast hμ.2
     rw [h2, mul_one] at h1
     exact_mod_cast h1.symm
-  -- the quantile function is constant on each interval of length `1 / L`
+  -- the quantile function is constant on each cell `(i / L, (i + 1) / L]` for `0 ≤ i < L`
   have hq : ∀ i < L, ∀ u : ℝ, (i : ℝ) / L < u → u ≤ ((i : ℝ) + 1) / L →
       quantile μ ks u = ks.getD (idx N ks i) (0, 0) := by
     intro i hi u h1 h2

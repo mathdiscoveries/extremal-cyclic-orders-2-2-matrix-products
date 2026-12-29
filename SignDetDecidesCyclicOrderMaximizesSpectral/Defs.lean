@@ -37,7 +37,7 @@ def diagMat (s t : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![s, 0; 0, t]
 
 /-- The spectral radius `ρ(X)` of a real 2 by 2 matrix: the largest absolute value of a complex
-eigenvalue of `X`. It is Mathlib's `spectralRadius` over `ℂ`, read as a real number. For a square
+eigenvalue of `X`. It is Mathlib's `spectralRadius` over `ℂ`, read as a real number. For this 2 by 2
 matrix that is the supremum of `‖z‖` over the complex eigenvalues `z`, of which there are one or
 two, so the supremum is a finite maximum. -/
 noncomputable def specRadius (X : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=

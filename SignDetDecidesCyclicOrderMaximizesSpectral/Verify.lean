@@ -10,7 +10,8 @@ public import SignDetDecidesCyclicOrderMaximizesSpectral
 /-!
 # Axioms
 
-The axioms of 322 theorems of the library, 89 of them in `Sanity.lean`. Each of the 322 uses only
+Axiom reports for 322 declarations of the library, including 89 theorems in `Sanity.lean`
+and seven structure projections. Each of the 322 uses only
 `propext`, `Classical.choice` and `Quot.sound`, or fewer.
 -/
 

@@ -1,203 +1,219 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "sources_sha256": "6f2e3de834252fecaff2bed9bed98570636ac3fe93d422e1b7f53ec15f071c3b",
+  "sources_sha256": "5a09940aec088f8156f2363d04e4291a65390fdd8cc20bfade4b4654a16a6a61",
   "scope": {
     "axiom_reports": 322,
     "specification_definitions": 38,
     "compared_theorems": 16,
     "supporting": 306,
-    "note": "Verify.lean queries 322 theorem and projection names. Of these, 16 are compared theorems and 306 are supporting reports, including 89 in Sanity. The comparator also checks 38 definition entries. The packet presents 31 source definitions. Auxiliary definitions and generated helpers need not have standalone axiom reports."
+    "note": "SignDetDecidesCyclicOrderMaximizesSpectral/Verify.lean runs #print axioms on 322 declarations: the 16 compared theorems and 306 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. The query list comes from #print axioms in Verify.lean. The specification figures follow the kernel comparator. Supporting coverage excludes the compared names."
   },
   "claims": [
     {
       "id": "C1",
       "claim_id": "C1",
-      "is_main": true,
       "informal_statement": "PART A (the sign of one determinant decides the extremal order). Let M = [[alpha,beta],[gamma,delta]] be any real matrix with nonnegative entries, let n >= 3, and let D_i = diag(s_i,t_i), i = 1..n, have positive entries and be numbered so that t_1/s_1 <= ... <= t_n/s_n. For a cyclic arrangement g of 1..n put R(g) = rho(D_{g(1)} M D_{g(2)} M ... D_{g(n)} M), and let Z(g) be the trace of the same product.\n\n> (i) If det M < 0, then R and Z are both maximal at the cycle C- in which i < j are neighbours exactly when i+j = n, or i+j = n+2, or {i,j} = {1,n}, or (n even) {i,j} = {n/2,n/2+1}.\n\n> (ii) If det M > 0, then R and Z are both maximal at the cycle C+ = 1,3,5,...,6,4,2, in which i < j are neighbours exactly when j-i = 2, or {i,j} = {1,2}, or {i,j} = {n-1,n}.\n\n> (iii) If det M = 0, then R and Z do not depend on g.\n\n> The sign condition is exact. For two matrices D_a, D_b, each used twice, Z(a,b,a,b) - Z(a,a,b,b) = -det(M) beta gamma (s_a t_b - s_b t_a)^2. So when beta gamma > 0 and t_a/s_a != t_b/s_b, each of the two orders fails strictly on the other side of det M = 0.\n\n> PART B (coupled halving maps and the second-order recurrence). Consider two families.\n\n> (B1) x' = odd(a x + b y + c), y' = odd(e x + d y + f) on pairs of positive odd integers, where M = [[a,b],[e,d]] has nonnegative integer entries, b,e >= 1, (a,d) != (0,0) and det M is odd. A letter is a pair (w,v) of positive integers, the numbers of halvings in the two coordinates, and D_(w,v) = diag(2^-w,2^-v).\n\n> (B2) x_{n+1} = odd(a x_n + b x_{n-1} + c), where a,b >= 1 and a+b is odd, with M = [[a,b],[1,0]], letters w >= 1 and D_w = diag(2^-w,1).\n\n> In B1 fix integers c0,f0 >= 0, not both 0, with c0 = a+b and f0 = e+d mod 2. In B2 take c0 = 1. Call a finite word of letters realizable if it is the halving word of a closed lap of positive odd integers for the offsets N c0 (and N f0 in B1), for some positive odd N. For a word of length L >= 1 let P be the product, in time order from right to left, of the matrices D_letter M. Let S be the total number of halvings and Q = 2^S P. Then the word is realizable if and only if rho(P) < 1, and this holds if and only if both tr Q < 2^S + (det M)^L and |det M|^L < 2^S. Hence, for a multiset of L >= 3 letters ranked by t/s, every ordering is realizable if and only if one ordering is: the ordering C- if det M < 0, and the ordering C+ if det M > 0.\n\n> PART C (long words). In either family let K be a finite set of letters and mu a rational probability vector on K with all mu_k > 0. Put r_k = log_2 rho(D_k M), h(k,l) = (1/2) log_2 rho(D_k M D_l M) and m(mu) = sum_k mu_k r_k. Let q be the quantile function of mu for the order by t/s, and M(mu) = integral_0^1 h(q(u),q(1-u)) du. For a word w of length L with letter frequencies exactly mu, write rate(w) = (1/L) log_2 rho(P(w)).\n\n> (i) If det M < 0, then m(mu) <= rate(w) <= M(mu), the left inequality is strict unless all letters of w have the same t/s, and the set of limits of rate(w) as L -> infinity is exactly [m(mu),M(mu)]. So no such word is realizable if m(mu) >= 0, every such word is realizable if M(mu) <= 0, and if m(mu) < 0 < M(mu) both kinds occur at every large admissible L.\n\n> (ii) If det M > 0, then rate(w) <= m(mu), strictly unless all letters of w have the same t/s, and m(mu) is the supremum of the limits of the rates. So every word with frequencies mu, of every length, is realizable if and only if m(mu) <= 0. If m(mu) > 0, unrealizable words occur at every large admissible L.\n\n> PART D (sharp floor in B2). Let j = floor(log_2(a+b)) and theta(a,b) = j + r_j/(r_j - r_{j+1}). Every cycle of positive odd integers of x_{n+1} = odd(a x_n + b x_{n-1} + c), for every positive odd c, has S/L > theta(a,b), and no larger constant works for all positive odd c.",
+      "is_main": true,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
       "lean_statement_sha256": "511096735d114176f4b6ff178c37ed91391cc21a02109dd9c0b4ca6799435fc9",
+      "witness_coverage": "inapplicable",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "inapplicable"
+      "justification": "Main.lean constructs the closed conjunction directly from C2 through C16. Each conjunct binds its own data, including the determinant sign where relevant. The two family constructors, exact frequencies, existential odd multiplier and universal sharpness test retain their separate scopes. No result from the paper is an extra premise."
     },
     {
       "id": "C2",
       "claim_id": "C2",
-      "is_main": false,
       "informal_statement": "For every n ≥ 3 some arrangement of n indices runs along the cycle C-, and the arrangement 1, 3, 5, …, 6, 4, 2 runs along the cycle C+.",
+      "is_main": false,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.extremal_cycles_exist",
       "lean_statement_sha256": "2c3889c94aff6b6f0a2c5a4a3645534a00ef31ce26bc990b8d89a84ad532f8be",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "Neighbours uses both orientations and wraps the final position to the first. IsCMinus and IsCPlus translate each ordered pair of distinct labels by adding one to its Fin index. For every n ≥ 3 Lean exhibits both permutations. The C+ label at position k is 2k+1 for 2k<n and 2(n−k) otherwise, exactly the ascending odds followed by descending evens.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.extremal_cycles_exist_nonvacuous"
     },
     {
       "id": "C3",
       "claim_id": "C3",
-      "is_main": false,
       "informal_statement": "It is identified with its rotations and its reversal, so it is a Hamiltonian cycle on 1..n, given by its pairs of neighbours.",
+      "is_main": false,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.cycle_determines_product",
       "lean_statement_sha256": "692de16417b8c0cba4873585793b2c575a453846597e059a0d85781f3ff017e1",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "The source identifies arrangements for purposes of trace and spectral radius. The theorem makes both values equal whenever the undirected neighbour relations agree. It requires neither a ratio ranking nor a sign choice. Rotations and reversals preserve these edges. The claim map asks for no equality of product matrices or classification of permutations.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.cycle_determines_product_nonvacuous"
     },
     {
       "id": "C4",
       "claim_id": "C4",
-      "is_main": false,
       "informal_statement": "(i) If det M < 0, then R and Z are both maximal at the cycle C- in which i < j are neighbours exactly when i+j = n, or i+j = n+2, or {i,j} = {1,n}, or (n even) {i,j} = {n/2,n/2+1}.",
+      "is_main": true,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_neg",
       "lean_statement_sha256": "387a61fe9866522d559d3e33fe5ec86638c9eedd8fda490e1fe5b04785076f75",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "For every nonnegative real M with negative determinant and every ranked positive diagonal list of length at least three, both values at any competitor are ≤ those at every IsCMinus permutation. Monotone allows ties and C2 supplies existence.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partA_det_neg_nonvacuous"
     },
     {
       "id": "C5",
       "claim_id": "C5",
-      "is_main": false,
       "informal_statement": "(ii) If det M > 0, then R and Z are both maximal at the cycle C+ = 1,3,5,...,6,4,2, in which i < j are neighbours exactly when j-i = 2, or {i,j} = {1,2}, or {i,j} = {n-1,n}.",
+      "is_main": true,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_pos",
       "lean_statement_sha256": "2e435a2e07e9284a78ae2dfc648d1f9066fec67780dd35692118b940feff0702",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "For positive determinant, the two weak comparisons hold against every competitor for each IsCPlus arrangement, with the same positivity, length and nondecreasing ratio assumptions. C2 identifies the displayed order. No uniqueness is required.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partA_det_pos_nonvacuous"
     },
     {
       "id": "C6",
       "claim_id": "C6",
-      "is_main": false,
       "informal_statement": "(iii) If det M = 0, then R and Z do not depend on g.",
+      "is_main": true,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_zero",
       "lean_statement_sha256": "5a8435fa397cc38c96849fca618f1d0a80b85b3bc88842689bf79cb84ae95c4f",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "With determinant zero the theorem equates both traces and both spectral radii for arbitrary permutations of the positive diagonal data. It also covers the zero matrix and dispenses with sorting, as the claim map permits.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partA_det_zero_nonvacuous"
     },
     {
       "id": "C7",
       "claim_id": "C7",
-      "is_main": false,
       "informal_statement": "For two matrices D_a, D_b, each used twice, Z(a,b,a,b) - Z(a,a,b,b) = -det(M) beta gamma (s_a t_b - s_b t_a)^2.",
+      "is_main": true,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.four_letter_identity",
       "lean_statement_sha256": "155e47f1c820f72564298ee28b3ab2d3adfdd31ccf365a8ecc7c38c33c8b57e3",
+      "witness_coverage": "inapplicable",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "inapplicable"
+      "justification": "Expanding A = D_a M and B = D_b M gives precisely tr(ABAB) minus tr(AABB). The right side has the negative determinant, both off-diagonal entries and the squared cross difference. The identity holds over all real inputs."
     },
     {
       "id": "C8",
       "claim_id": "C8",
-      "is_main": false,
       "informal_statement": "So when beta gamma > 0 and t_a/s_a != t_b/s_b, each of the two orders fails strictly on the other side of det M = 0.",
+      "is_main": true,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.sign_condition_exact",
       "lean_statement_sha256": "46bb3f3938033ea02ca041c225f5cf85e1f4456bf17379fe5823f897e1e7653f",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "The two implications compare both observables strictly. ABAB loses for positive determinant and AABB loses for negative determinant. They hold for either order of unequal ratios. For the ranked doubled list the final conjunct gives the same strict comparisons for all C− and C+ representatives. Exchanging the letter names handles the opposite ranking.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.sign_condition_exact_nonvacuous"
     },
     {
       "id": "C9",
       "claim_id": "C9",
-      "is_main": false,
       "informal_statement": "In B1 the state is a pair (x_i,y_i) of positive odd integers and the lap equations are 2^{w_i} x_{i+1} = a x_i + b y_i + c and 2^{v_i} y_{i+1} = e x_i + d y_i + f.",
+      "is_main": false,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.coupled_lap_iff_map",
       "lean_statement_sha256": "d8490b4b0a76302e5375872f5a436cb6794cb5cb7e149c57ea963a4f89d76f78",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "The biconditional uses the two stated equations at every cyclic index and recovers both odd parts and both exact valuations. Odd natural states are positive. The positive cross coefficients keep the inputs positive even at zero offsets. No parity condition on the offsets is added here.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.coupled_lap_iff_map_nonvacuous"
     },
     {
       "id": "C10",
       "claim_id": "C10",
-      "is_main": false,
       "informal_statement": "In B2 the x_i are positive odd integers, the state is (x_i,x_{i-1}), and the equations are 2^{w_i} x_{i+1} = a x_i + b x_{i-1} + c.",
+      "is_main": false,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_lap_iff_cycle",
       "lean_statement_sha256": "6859b5e842325eecdefb46754d8085c635a45ea100c21752bde77f0ac3108661",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "The shifted coordinate is the preceding x modulo L. For each positive length the displayed equation is equivalent to IsCycle together with equality of every exponent to the valuation of its input. The theorem permits any natural offset, including zero.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.recurrence_lap_iff_cycle_nonvacuous"
     },
     {
       "id": "C11",
       "claim_id": "C11",
-      "is_main": false,
       "informal_statement": "The halving word of the lap is the sequence of letters (w_i,v_i) in B1, or w_i in B2, for i = 1,...,L.",
+      "is_main": false,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.lap_word_letters",
       "lean_statement_sha256": "14a7d4f10500e9caf5483b685be0a242ab67fa842a89492369c177b9ae9835cb",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "For any valid family and odd N, a lap implies IsLetter at every position. The input word initially has natural coordinates. The conclusion forces both counts positive in B1, and a positive first count and a zero auxiliary coordinate in B2. This gives the stated letter convention without assuming it of the lap.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.lap_word_letters_nonvacuous"
     },
     {
       "id": "C12",
       "claim_id": "C12",
-      "is_main": false,
       "informal_statement": "Then the word is realizable if and only if rho(P) < 1, and this holds if and only if both tr Q < 2^S + (det M)^L and |det M|^L < 2^S.",
+      "is_main": true,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.partB_realizable_iff",
       "lean_statement_sha256": "171388005135892a8f1dc20faa6ac3fbbe10503abe4331bfcfca1c567206e876",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "IsValid imposes the B1 congruences, signed odd determinant and nonzero base vector, or the B2 coefficient and parity conditions. Realizable quantifies one odd N shared across the entire lap and allowed to vary by word. The reversed factor list and totalHalvings give P and S. The two biconditionals use scalar multiplication of P, the signed determinant power in the trace bound and its absolute power in the other strict test.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partB_realizable_iff_nonvacuous"
     },
     {
       "id": "C13",
       "claim_id": "C13",
-      "is_main": false,
       "informal_statement": "Hence, for a multiset of L >= 3 letters ranked by t/s, every ordering is realizable if and only if one ordering is: the ordering C- if det M < 0, and the ordering C+ if det M > 0.",
+      "is_main": true,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.partB_one_ordering",
       "lean_statement_sha256": "9bf2f4bb26e8a13c928e6c8d8bf9acd17058d2424f60a9c9a07b986b75daadce",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "Permuting positions preserves multiplicities even for repeated letters. The theorem proves the determinant nonzero and gives the all-orderings equivalence for each representative of the sign-selected cycle at L ≥ 3. C2 supplies representatives. wordMatrix_comp and neighbours_rev account for the time convention. Each ordering may have its own multiplier.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partB_one_ordering_nonvacuous"
     },
     {
       "id": "C14",
       "claim_id": "C14",
-      "is_main": false,
       "informal_statement": "PART C (long words). In either family let K be a finite set of letters and mu a rational probability vector on K with all mu_k > 0. Put r_k = log_2 rho(D_k M), h(k,l) = (1/2) log_2 rho(D_k M D_l M) and m(mu) = sum_k mu_k r_k. Let q be the quantile function of mu for the order by t/s, and M(mu) = integral_0^1 h(q(u),q(1-u)) du. For a word w of length L with letter frequencies exactly mu, write rate(w) = (1/L) log_2 rho(P(w)).\n\n> (i) If det M < 0, then m(mu) <= rate(w) <= M(mu), the left inequality is strict unless all letters of w have the same t/s, and the set of limits of rate(w) as L -> infinity is exactly [m(mu),M(mu)]. So no such word is realizable if m(mu) >= 0, every such word is realizable if M(mu) <= 0, and if m(mu) < 0 < M(mu) both kinds occur at every large admissible L.",
+      "is_main": true,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.partC_det_neg",
       "lean_statement_sha256": "d6d1fff0c54b6bc8d41ed9b788b3956f0a5ae8ac68edeceb5dd5e58fe141ff43",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "For every ranking of the finite alphabet with the stated positive rational weights, exact counts give both bounds at every positive length. Strictness on the left is equivalent to unequal ratios somewhere. The set equality gives the whole closed interval, including the degenerate case. The two weak thresholds and the mixed case retain their quantifiers. The cutoff precedes every compatible family with the same matrix. The ensuing property is independent of the ranking, and upperRate_eq_of_ranking also gives equal endpoints.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partC_det_neg_nonvacuous"
     },
     {
       "id": "C15",
       "claim_id": "C15",
-      "is_main": false,
       "informal_statement": "(ii) If det M > 0, then rate(w) <= m(mu), strictly unless all letters of w have the same t/s, and m(mu) is the supremum of the limits of the rates. So every word with frequencies mu, of every length, is realizable if and only if m(mu) <= 0. If m(mu) > 0, unrealizable words occur at every large admissible L.",
+      "is_main": true,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.partC_det_pos",
       "lean_statement_sha256": "b5b439b0caa0b0b5a9ef33b153492318c5ee2a9763246d5357b13f53dd0b3e2f",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "Under positive determinant the upper bound is strict exactly when two ratios differ. IsLUB and membership give the requested supremum and its attainment as a limit. The universal assertion over positive lengths and words is inside the biconditional with m ≤ 0. For m > 0 the same cutoff works for every compatible family and every sufficiently large admissible length.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partC_det_pos_nonvacuous"
     },
     {
       "id": "C16",
       "claim_id": "C16",
-      "is_main": false,
       "informal_statement": "Let a, b ≥ 1 with a + b odd, j = ⌊log₂(a + b)⌋, r_k = log₂ ρ(diag(2^-k, 1) [[a, b], [1, 0]]) and θ(a, b) = j + r_j/(r_j - r_(j+1)). Then r_k = log₂(a + √(a² + 4 b 2^k)) - k - 1 for every natural number k. Every cycle of positive odd integers of x_(n+1) = odd(a x_n + b x_(n-1) + c), for every positive odd c, has S/L > θ(a, b), where L is its length and S its total number of halvings. For every real θ' > θ(a, b) some positive odd c has a cycle with S/L < θ'.",
+      "is_main": true,
       "lean_theorem": "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
       "lean_statement_sha256": "a43be513191c8bba4386b14a2a332e383462b61f03a2dd8760be4e0dd9e22ba0",
+      "witness_coverage": "required",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "required",
+      "justification": "For a,b ≥ 1 with odd sum the explicit rate formula holds even at k = 0. The natural floor agrees with the usual floor and the adjacent rates straddle zero. IsCycle uses the actual odd-part recurrence, and cycleHalvings sums its valuations. Every odd c and every positive period satisfy the strict bound. For each larger real bound Lean supplies an odd c and a cycle strictly below that bound, establishing uniform sharpness.",
       "nonvacuous_witness": "SignDetDecidesCyclicOrderMaximizesSpectral.Sanity.partD_sharp_floor_nonvacuous"
     }
   ],
@@ -205,187 +221,187 @@
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.IsLapWord",
       "kind": "nat_truncating_sub",
-      "justification": "The recurrence branch indexes x by Fin L. Its predecessor expression has no natural-number subtraction."
+      "justification": "The flagged i−1 has type Fin L. With NeZero L it wraps at zero, as required by the recurrence."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.HalvingFamily.IsLapWord",
       "kind": "truncating_sub",
-      "justification": "Subtraction by one in Fin L wraps position zero to the final state, as required for a closed lap. NeZero L includes the one-state case."
+      "justification": "Subtraction in Fin L takes the cyclic predecessor. It fixes the sole position when L = 1."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCMinus",
       "kind": "division_operator",
-      "justification": "The middle edge requires Even n, so natural division n / 2 is exact whenever that edge is tested."
+      "justification": "The middle edge is guarded by Even n. Natural division by two therefore gives the exact half in both endpoints."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCPlus",
       "kind": "nat_truncating_sub",
-      "justification": "NeZero n gives n ≥ 1. The penultimate label n − 1 in the plus edge rule occurs with n ≥ 3 in the cycle claims."
+      "justification": "The last edge uses the label n−1. The input has NeZero n and the cycle claims take n ≥ 3, so there is no underflow."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle",
       "kind": "nat_truncating_sub",
-      "justification": "The input of oddPart uses a Fin L predecessor. The natural-valued state is evaluated after the index has been shifted."
+      "justification": "The predecessor in the odd-part input is computed in Fin L. Its value at index zero is the last position."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle",
       "kind": "truncating_sub",
-      "justification": "IsCycle requires NeZero L. The cyclic predecessor of zero is the last index, including zero itself at length one."
+      "justification": "The nonzero period makes i−1 modular, including the one-position cycle where it equals i."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings",
       "kind": "nat_truncating_sub",
-      "justification": "The sum of valuations uses i − 1 as a Fin L argument to x. The state values undergo no subtraction."
+      "justification": "The index in the valuation sum is in Fin L. No natural subtraction is applied to the state or to its valuation."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings",
       "kind": "truncating_sub",
-      "justification": "The predecessor in every valuation wraps modulo the nonzero length, exactly as in the recurrence defining a cycle."
+      "justification": "Each valuation uses the same cyclic predecessor as IsCycle, so the last state supplies the input at zero."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
       "kind": "division_operator",
-      "justification": "The ranked ratios have positive first diagonal entries. Both four-letter ratios have positive denominators. Every displayed cycle average has a real denominator given by a nonzero natural length."
+      "justification": "Each ratio premise has a strictly positive first diagonal entry. The two S/L comparisons use real division with NeZero L, including the existential cycle."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
       "kind": "junk_value_api",
-      "justification": "The recurrence conjunct assumes a,b ≥ 1. Thus a² + 4b·2^k and the argument of log base two are positive at every natural k."
+      "justification": "In the recurrence conjunct a,b ≥ 1 make a²+4b·2^k strictly positive and a plus its square root positive. The logarithm has base two."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
       "kind": "nat_truncating_sub",
-      "justification": "In the explicit tour formula k lies in Fin n, hence n − k ≥ 1. The differences of traces and the subtractions in the log formula are real."
+      "justification": "The explicit C+ formula subtracts k.val from n with k.val < n. The differences in the trace and rate formulas are real."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
       "kind": "truncating_sub",
-      "justification": "The recurrence equations and their valuations use subtraction on Fin L with NeZero L, including the wrap at position zero."
+      "justification": "The recurrence conjunct uses subtraction modulo the nonzero length in both the state equation and the valuation."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.extremal_cycles_exist",
       "kind": "nat_truncating_sub",
-      "justification": "For each k in Fin n the inequality k < n makes the descending branch 2(n − k) an ordinary positive even label."
+      "justification": "The descending even labels use n−k for k in Fin n. Since k.val < n the result is at least one even on the last position."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.four_letter_identity",
       "kind": "nat_truncating_sub",
-      "justification": "The traces, diagonal entries and cross difference all lie in the reals. Either sign of the difference is preserved."
+      "justification": "Both the trace difference and the cross difference of diagonal entries are real subtractions. Their signs are preserved."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor",
       "kind": "division_operator",
-      "justification": "For the Part D hypotheses floor_spec and rate_sign give r_j > 0 > r_(j+1). Their difference is positive. The raw definition permits total real division outside these hypotheses."
+      "justification": "The expression is total even at a zero divisor. Under the hypotheses of partD_sharp_floor, floor_spec and rate_sign give r_j > 0 > r_(j+1), hence a positive divisor."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor",
       "kind": "junk_value_api",
-      "justification": "Part D gives a+b odd and at least three, so the base-two logarithm has positive input and its natural floor agrees with the integer floor."
+      "justification": "The definition accepts arbitrary natural coefficients. In partD_sharp_floor their odd sum is at least three, so the base-two logarithm is positive and its natural floor agrees with the integer floor."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor",
       "kind": "nat_truncating_sub",
-      "justification": "The two rates are real. Subtracting consecutive rates is signed real subtraction even though their indices are natural."
+      "justification": "The difference of the two letter rates is taken in ℝ. The natural successor j+1 involves no subtraction."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.letterMatrix",
       "kind": "division_operator",
-      "justification": "Both diagonal entries use powers of the real number 1/2. The constant denominator is nonzero and each power is positive."
+      "justification": "Both halves are real reciprocals of two. Their natural powers stay positive and exponent zero gives one in the recurrence convention."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.letterRate",
       "kind": "junk_value_api",
-      "justification": "In the rate claims a valid family supplies Ty i. Applying letterMatrix_mul_ty and Ty.specRadius_pos gives a positive radius for the base-two log. The bare definition allows other matrices."
+      "justification": "For a valid family, HalvingFamily.IsValid.exists_ty, letterMatrix_mul_ty and Ty.specRadius_pos give positive radius. Thus the base-two log in the claims never uses its value at zero."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.oddPart",
       "kind": "division_operator",
-      "justification": "The divisor is a positive power of two. On positive input pow_padicValNat_dvd gives exact division, as in two_pow_mul_eq_iff. The raw value at zero is zero."
+      "justification": "The divisor is a positive power of two. For positive input it divides the argument exactly by the valuation property. The maps in the claims have positive inputs, so oddPart at zero cannot affect a lap."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.pairRate",
       "kind": "division_operator",
-      "justification": "The normalization is real division by the nonzero constant two, giving half the logarithm."
+      "justification": "The prefactor is the real number one half. Multiplication by it averages over the two factors."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.pairRate",
       "kind": "junk_value_api",
-      "justification": "With valid coefficients both factors have the same Ty i by letterMatrix_mul_ty. Ty.mul and Ty.specRadius_pos give positive radius for the logged product after reassociation."
+      "justification": "After reassociation this is a product of two typed letter factors for a valid family. Ty.mul and Ty.specRadius_pos give a positive argument for log base two."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_neg",
       "kind": "division_operator",
-      "justification": "The premise hs supplies s i > 0 at every index used in the monotone ratio condition for the minus tour."
+      "justification": "The premise hs supplies s i > 0 at each position of the monotonicity test. Equal ratios are allowed."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_pos",
       "kind": "division_operator",
-      "justification": "The plus comparison assumes every s i strictly positive, so each real t i / s i is defined with a nonzero denominator."
+      "justification": "Every denominator in t i / s i is strictly positive by hs, independently of the positive determinant assumption."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
       "kind": "division_operator",
-      "justification": "Each universal and existential period carries NeZero L. Both cycle averages divide in the reals by a positive cast of L."
+      "justification": "Both the universal bound and the sharpness witness include NeZero L. Casting S and L to ℝ gives the intended average without rounding."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
       "kind": "junk_value_api",
-      "justification": "For a,b ≥ 1 and natural k the real radicand a² + 4b·2^k is positive and so is a plus its square root. Base two is positive and differs from one."
+      "justification": "For every natural k, a,b ≥ 1 give a²+4b·2^k > 0 and a+√(a²+4b·2^k) > 0. The square root and log base two have their ordinary values."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
       "kind": "nat_truncating_sub",
-      "justification": "The formula subtracts the cast of k and then one from a real log value. It can yield negative rates without truncation."
+      "justification": "The two trailing subtractions in the formula for r_k take place in ℝ after coercion of k. The result may be negative."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.quantile",
       "kind": "junk_value_api",
-      "justification": "For a valid ranking the list is nonempty and its final prefix has mass one. On [0,1] the least successful natural index is in range, including index zero at u = 0. For u > 1 an empty set can give index zero, outside the integral."
+      "justification": "A ranking of a probability vector is nonempty and its full cumulative mass is one. For 0 < u ≤ 1 the least qualifying prefix index is in range, including at ties with a cumulative weight. At zero the first prefix qualifies. Values outside the interval are immaterial."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.ratio",
       "kind": "division_operator",
-      "justification": "Both powers are of the real half, and the denominator is positive for every natural exponent. The quotient allows ratios below one."
+      "justification": "Both real half-powers are positive. Dividing them represents 2^(w−v) even for w < v without subtracting natural exponents."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_lap_iff_cycle",
       "kind": "nat_truncating_sub",
-      "justification": "The predecessor in the recurrence and in the valuation is a Fin L index. The natural input expression involves addition and multiplication."
+      "justification": "Both occurrences of i−1 index the sequence by Fin L. Subtracting one at zero selects the last state."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_lap_iff_cycle",
       "kind": "truncating_sub",
-      "justification": "Both sides refer to the previous position modulo L with NeZero L. In particular the first equation depends on the last state."
+      "justification": "The predecessor is modular on the positive period in the equation and the exponent test, including L = 1 and L = 2."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.sign_condition_exact",
       "kind": "division_operator",
-      "justification": "The hypotheses hsa and hsb make both ratios genuine real quotients for the inequality and the additional sorted comparison."
+      "justification": "Both first entries sa and sb are positive. The distinction and order of the real ratios therefore have their ordinary meaning."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.specRadius",
       "kind": "junk_value_api",
-      "justification": "The complex spectrum of the embedded matrix is the root set of a monic quadratic by mem_spectrum_map_iff. Its radius is finite. For nonnegative inputs specRadius_eq identifies the finite value before conversion."
+      "justification": "The spectrum of the complexified matrix is finite. mem_spectrum_map_iff identifies its quadratic equation, and specRadius_eq verifies the conversion for nonnegative matrices. No infinite radius becomes zero."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.upperRate",
       "kind": "junk_value_api",
-      "justification": "With the stated rational weights and ranking, admissible_mul gives a positive common length. In exists_quantile_word the reflected integrand is constant on each open cell and interval integrable there with endpoints immaterial."
+      "justification": "Positive rational weights admit a positive common subdivision length by admissible_mul. In exists_quantile_word, hf and hint establish constancy on each open cell and interval integrability, and hval evaluates each cell. Endpoint values have measure zero."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.upperRate",
       "kind": "nat_truncating_sub",
-      "justification": "The integration variable is real, so 1 − u reflects the unit interval by real subtraction."
+      "justification": "The reflected argument 1−u is a real difference in the interval integral. It stays in [0,1] for u in [0,1]."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.wordRate",
       "kind": "division_operator",
-      "justification": "Every individual rate comparison requires NeZero L. In rateLimits the lengths tend to infinity, so the totalized value at zero length affects at most a finite prefix."
+      "justification": "Pointwise claims require NeZero L. In rateLimits, lengths tending to infinity are eventually positive, so any initial zero-length terms with totalized reciprocal zero leave the limit unchanged."
     },
     {
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.wordRate",
       "kind": "junk_value_api",
-      "justification": "For positive lengths wordMatrix_ty and Ty.specRadius_pos give positive radius for a valid family. The empty product is the identity, with radius one."
+      "justification": "wordMatrix_ty and Ty.specRadius_pos give positive radius at nonzero lengths for valid families. The empty product in a possible initial sequence term is the identity with radius one. The logarithm uses base two."
     }
   ],
   "verdict": "PASS",

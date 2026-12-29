@@ -287,7 +287,7 @@ end Sum
 def plusFun (n k : ℕ) : ℕ := if 2 * k < n then 2 * k else 2 * (n - k) - 1
 
 /-- The relabelling that carries `C+` to `C-`: it lists `0, n-1, n-2, 1, 2, n-3, n-4, 3, 4, …`, the order in
-which Section 4 places the labels. -/
+which Section 3 of the paper places the labels, shifted down by one. -/
 def minusFun (n j : ℕ) : ℕ := if j % 4 = 1 ∨ j % 4 = 2 then n - 1 - j / 2 else j / 2
 
 /-- A self-map of `{0, …, n - 1}` given by natural numbers, as a permutation. -/

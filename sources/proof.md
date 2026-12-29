@@ -54,7 +54,7 @@ multiplicativity of det). No step depends on a computation.
 
 ## 0. Conventions and elementary facts
 
-All matrices are real 2 by 2. The two indices ("states") are 1 and 2. For
+The matrices in the cyclic products are real 2 by 2. The coefficient matrices in Section 6 may be larger. The two indices ("states") are 1 and 2. For
 a diagonal matrix D = diag(s,t) write D(1) = s, D(2) = t and
 tau(D) = ln(t/s). Inequalities between matrices or vectors are entrywise.
 rho is the spectral radius, tr the trace, ln the natural logarithm and
@@ -381,7 +381,7 @@ q <= q'. Then
     E(p,q') + E(p',q) - E(p,q) - E(p',q') = - int_p^p' int_q^q' E_xy dy dx,
 
 which is >= 0 if det M < 0 and <= 0 if det M > 0, and is nonzero if
-moreover p < p' and q < q'. (If p = p' or q = q' both sides are 0.) In particular, if (p,p) and (q,q) are in
+det M != 0, p < p' and q < q'. (If p = p' or q = q' both sides are 0.) In particular, if (p,p) and (q,q) are in
 Omega and p != q, then
 
     2 E(p,q) > eps(p) + eps(q)  if det M < 0,
@@ -389,7 +389,7 @@ Omega and p != q, then
 
 *Proof.* The rectangle lies in Omega (Lemma 3.1), where E is twice
 continuously differentiable, so the identity is the fundamental theorem
-of calculus applied twice. The integrand is continuous and has a strict
+of calculus applied twice. The integrand is continuous and, when det M != 0, has a strict
 sign (Lemma 3.2). For the last claim take the rectangle with corners
 (min(p,q), min(p,q)) and (max(p,q), max(p,q)) and use
 E(p,q) = E(q,p). QED
@@ -644,7 +644,7 @@ odd integers x_i (i in Z/L) with
     2^{w_i} x_{i+1} = a x_i + b x_{i-1} + c.                           (6.2)
 
 Letters are positive integers w, D_w = diag(2^-w, 1), c0 = 1 and
-S = sum_i w_i. For odd c and odd x_i, x_{i-1} the number
+S = sum_i w_i. For positive odd c and positive odd x_i, x_{i-1} the number
 a x_i + b x_{i-1} + c is positive and is a + b + c = 0 modulo 2, so every
 number of halvings is at least 1: the halving word of every closed lap,
 for every positive odd offset c = N c0, is a word of letters.
@@ -1090,5 +1090,6 @@ lower bound of S/L for all positive odd c. This completes Part D. QED
 
 ## 9. What is not claimed
 
-Nothing is claimed here about the minimum of R or Z, about matrices larger
-than 2 by 2, or about a prescribed value of the multiplier N in Part B.
+Nothing is claimed here about the minimum of R or Z, about cyclic products
+of matrices larger than 2 by 2, or about classifying realizable words
+for a prescribed value of the multiplier N in Part B.

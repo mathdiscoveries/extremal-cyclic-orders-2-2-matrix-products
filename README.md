@@ -104,8 +104,8 @@ is no `sorry` outside `Challenge.lean` and no `native_decide`. The only axioms a
 16. `det_sign_extremal_cyclic_orders_and_halving_maps`. The conjunction of the 15 statements above,
     each with its own hypotheses.
 
-Nothing is claimed about the minimum over cyclic orders, about larger matrices, or about realizability for a
-prescribed multiplier `N`.
+Nothing is claimed about the minimum over cyclic orders, about cyclic products of larger matrices, or about
+classifying realizable words for a prescribed multiplier `N`.
 
 ## How the proof goes
 
@@ -151,7 +151,12 @@ prescribed multiplier `N`.
   - `Supplement.lean`: side statements of the written proof, not used by the compared theorems.
   - `Main.lean`: the 16 compared theorems.
   - `Sanity.lean`: witnesses for the hypotheses and tests of the definitions (89 theorems).
-  - `Verify.lean`: prints the axioms of 322 theorems, those of `Sanity.lean` included.
+  - `Verify.lean`: requests 322 axiom reports. The paper counts 315 replayed declarations.
+    The seven other reports cover the projections Near.lower, Near.nonneg, Near.upper,
+    Ty.diag, Ty.nonneg, Ty.off01 and Ty.off10.
+    The receipt counts 14 required witnesses of satisfiable hypotheses. The paper also
+    counts the binder check for four_letter_identity, whose five arguments have no
+    hypotheses. This gives 15 binder checks plus three separate sanity checks.
 
 ## Prior Work and Antecedents
 
@@ -177,24 +182,27 @@ prescribed multiplier `N`.
 - **Fred Supnick** (1957), *Extreme Hamiltonian lines* (`https://doi.org/10.2307/1970124`).
   Supnick's fixed-tour theorem: for a symmetric Monge cost matrix one tour, here C+, has the least
   cost. The supporting lemma sum\_le\_of\_isCPlus is this theorem for n ≥ 3 with costs of the
-  opposite sign, and is proved here by reversing segments. The original was not opened. The
-  statement is known through later papers.
+  opposite sign, and is proved here by reversing segments. We did not read the original. We use
+  the statement as quoted in Çela, Deineko and Woeginger, Theorem 2.1, and as quoted in Liang,
+  Theorem 3.1.
 - **Haiyang Yu** (2018), *Circular rearrangement inequality*
-  (`https://doi.org/10.7153/jmi-2018-12-48`). Theorems 1 and 2: for n ≥ 3 real numbers the sum of
-  the products of neighbours on a cycle is largest at C+ and smallest at C-. They are the cases c(i,
-  j) = a\_i a\_j of the supporting lemma sum\_le\_of\_isCPlus and c(i, j) = -a\_i a\_j of
+  (`https://doi.org/10.7153/jmi-2018-12-48`). Theorems 1 and 2: for n ≥ 3 real numbers a\_1 ≥ … ≥
+  a\_n the sum of the products of neighbours on a cycle is largest at C+ and smallest at C-. The
+  increasing order gives the same two cycles. For a monotone list a they are the cases c(i, j) =
+  a\_i a\_j of the supporting lemma sum\_le\_of\_isCPlus and c(i, j) = -a\_i a\_j of
   sum\_le\_of\_isCMinus, which are proved here by another argument. The product case is not stated
   separately in Lean.
 - **Gabriel Raposo** (2026), *Circular Rearrangement Inequality and Optimal Cyclic Birth and Death
-  Chains* (`https://arxiv.org/abs/2609.11774`). Theorem 1.5: for positive numbers the sum of the
-  products of k consecutive terms on a cycle is largest at the greedy order. For k = 2 and n ≥ 3
+  Chains* (`https://arxiv.org/abs/2609.11774`). Theorem 1.5: for positive numbers x\_1 ≤ … ≤ x\_n the
+  sum of the products of k consecutive terms on a cycle is largest at the greedy order. For k = 2 and n ≥ 3
   this is the case c(i, j) = x\_i x\_j of the supporting lemma sum\_le\_of\_isCPlus, proved here by
   another argument. Other values of k and the birth and death chains are not formalized.
 - **Xing Liang** (2026), *Variational Principles and Rearrangement Inequalities for asymmetric
   Operators on Periodic Lattices* (`https://arxiv.org/abs/2608.11986`). Uses Supnick's theorem to
   show that one order of a periodic potential maximizes a principal eigenvalue of an operator on a
-  cycle. It treats N by N matrices, not products of 2 by 2 matrices. It is our source for the
-  statement of Supnick's theorem.
+  cycle. It treats N by N matrices, not products of 2 by 2 matrices. Theorem 3.1 states Supnick's
+  shortest-tour theorem for symmetric Monge costs. For n ≥ 3, `sum_le_of_isCPlus` proves its
+  sign-reversed form by segment reversals for use in `partA_det_pos`.
 - **Alessandro De Luca and Luca Q. Zamboni** (2021), *On the extremal values of the cyclic
   continuants of Motzkin and Straus* (`https://arxiv.org/abs/2108.11313`). Extremal cyclic
   arrangements for regular cyclic continuants with digits at least 2, a neighbouring question on
@@ -229,18 +237,26 @@ prescribed multiplier `N`.
 - **Dean Clark** (1995), *Second order difference equations related to the Collatz 3n+1 conjecture*
   (`https://doi.org/10.1080/10236199508808008`). Limits of solutions of second-order difference
   equations of Collatz type. Only the zbMATH review was read.
+- **Shigeki Akiyama and Bill Mance** (2026), *Discretized rotation with fixed initial points*
+  (https://arxiv.org/abs/2507.12654v4). For lambda = -a the map (x, y) ↦ (y, -x - floor(lambda y)) gives Clark’s ceiling recurrence. Periodicity for every integer pair and every -2 < lambda < 2 is stated as a conjecture.
+- **Dean Clark** (2006), *Periodic solutions of arbitrary length in a simple integer iteration*
+  (`https://doi.org/10.1155/ADE/2006/35847`). Clark’s abstract claims that for real a with |a| < 2 and a outside {0, 1, -1},
+  every integer solution of y_(n+1) = ceil(a y_n) - y_(n-1) is periodic. Only the abstract was read.
 - **Eranda Çela, Vladimir G. Deineko and Gerhard J. Woeginger** (2016), *The multi-stripe travelling
-  salesman problem* (`https://arxiv.org/abs/1609.09796`). States Supnick's theorem: for a symmetric
-  Monge cost matrix 1, 3, 5, …, 6, 4, 2 is a shortest tour. It treats sums over neighbours and no
-  matrix products.
+  salesman problem* (`https://arxiv.org/abs/1609.09796`). Theorem 2.1 states Supnick's
+  shortest-tour theorem for symmetric Monge costs. It treats sums over neighbours and no
+  matrix products. For n ≥ 3, `sum_le_of_isCPlus` proves its sign-reversed form by segment
+  reversals for use in `partA_det_pos`.
 - **Victor Kozyakin** (2014), *Matrix products with constraints on the sliding block relative
   frequencies of different factors* (`https://arxiv.org/abs/1403.5050`). A Berger-Wang formula for
   products whose factors have frequencies within given bounds in every block of a fixed length. It
   holds in every dimension and does not evaluate the growth rate.
 - **Victor Kozyakin** (2021), *Non-Sturmian sequences of matrices providing the maximum growth rate
-  of matrix products* (`https://arxiv.org/abs/2112.00391`). A class of matrices whose products of
-  largest growth have index sequences that are not Sturmian. The frequencies of the factors are free
-  there. Only the abstract was read.
+  of matrix products* (`https://arxiv.org/abs/2112.00391`). Numerical evidence that for some
+  pairs of 2 by 2 matrices similar to rotations the products of largest growth have index sequences
+  that are not Sturmian. The abstract says that this part rests on numerical modeling, is not
+  mathematically rigorous and should be read as a set of questions. The frequencies of the factors
+  are free there. Only the abstract was read.
 - **Rainer E. Burkard, Vladimir G. Deineko, René van Dal, Jack A. A. van der Veen and Gerhard J.
   Woeginger** (1998), *Well-Solvable Special Cases of the Traveling Salesman Problem: A Survey*
   (`https://doi.org/10.1137/S0036144596297514`). A survey of travelling salesman problems with
@@ -255,12 +271,12 @@ prescribed multiplier `N`.
   and S the total number of halvings. The theorem partD\_sharp\_floor strengthens and extends this
   bound. For all integers a, b ≥ 1 with a + b odd and every positive odd c, every cycle of positive
   odd integers of x\_(n+1) = odd(a x\_n + b x\_(n-1) + c) has S/L > θ(a, b), and no larger constant
-  works for all positive odd c. For a = 2 and b = 1 the bound is θ(2, 1) ≈ 1.5954, while log\_2 3 ≈
-  1.5850. This numerical comparison is not formalized.
+  works for all positive odd c. For a = 2 and b = 1 the bound is θ(2, 1) > 1.5954, while log\_2 3 >
+  1.5849 (both rounded down). This numerical comparison is not formalized.
 
 ### Corrections to the saved sources
 
-The files in `sources` are kept as they were written. These passages need a correction.
+The search log in `sources/litsearch.md` is kept as it was written. These passages need a correction.
 
 - **Search log, Restatement B.** It states the bounds for the rates, and their limits, for every
   finite alphabet of nonnegative matrices D\_k M. For det M > 0 that is too general. Take M = I and
@@ -272,14 +288,14 @@ The files in `sources` are kept as they were written. These passages need a corr
 - **Search log, rows C3 and C5.** Row C3 omits that the digits in Proposition 3.9 of De Luca and
   Zamboni are at least 2. Row C5 quotes Lemma 5.1 of Laskawiec as printed, and the lemma fails when
   the largest singular value of a factor repeats.
-- **Written proof, Corollary 3.3** (`sources/proof.md`). The clause “nonzero if moreover” needs det
-  M ≠ 0. The proof uses it only in that case.
+- **Search log, row C10.** It quotes Theorems 1 and 2 of Yu without the hypothesis that the numbers
+  are listed in decreasing order.
+- **Search log, “Not searched”.** The list names C15, the article of Clark from 1995, among the works
+  read in their official abstracts. What was read is the zbMATH review.
 
 A related package by the same author, on `x_(n+1) = odd(2 x_n + x_(n-1) + c)` for `c = 1` and `c = -1`, is
 [*Even-Length Cycles Through Length 36 and Per-Length Finiteness for a Second-Order Collatz
 Map*](https://mathdiscoveries.org/results/c04-loops-of-every-even-length). No code is shared.
-- **Shigeki Akiyama, Bill Mance** (2026), *"Discretized rotation with fixed initial points"* ([arXiv:2507.12654](https://arxiv.org/abs/2507.12654))
-- **Dean Clark** (2006), *"Periodic solutions of arbitrary length in a simple integer iteration"* ([doi:10.1155/ade/2006/35847](https://doi.org/10.1155/ade/2006/35847))
 
 ## Verification
 
@@ -291,4 +307,4 @@ lake env lean SignDetDecidesCyclicOrderMaximizesSpectral/Verify.lean
 
 Companion page: https://mathdiscoveries.org/results/extremal-cyclic-orders-2-2-matrix-products
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

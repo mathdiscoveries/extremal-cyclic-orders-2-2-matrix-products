@@ -3,15 +3,16 @@ version: v0.4
 project:
   name: The sign of det M decides which cyclic order maximizes the spectral radius of a product of matrices D_i
     M, for a nonnegative 2 by 2 matrix M and positive diagonal D_i
-  description: For a nonnegative real 2 by 2 matrix M and n>=3 positive diagonal matrices D_i=diag(s_i,t_i), numbered
-    with t_i/s_i nondecreasing, one explicit cyclic order of the matrices D_i M maximizes the trace and the spectral
-    radius of the product if det M<0, another one does if det M>0, and all orders agree if det M=0. This is applied
-    to two families of integer maps that divide out powers of 2 (hypotheses in the README). A word of halving numbers
-    belongs to a closed lap of positive odd integers, for some positive odd multiple of the base offsets, exactly
-    when its matrix product has spectral radius below 1. For words with prescribed positive rational letter frequencies,
-    all limits of the growth rates are determined if det M<0, and the largest limit if det M>0. For x_(n+1)=odd(a
-    x_n+b x_(n-1)+c), with a,b>=1 and a+b odd, the sharp lower bound of halvings per step, over all positive odd
-    c together, is proved. Lean proves 16 of 16 compared statements. Generated and checked by AI systems. No human
+  description: For a nonnegative real 2×2 matrix M, rank n>=3 positive diagonal matrices D_i=diag(s_i,t_i)
+    by nondecreasing t_i/s_i. The cyclic product of the D_i M has maximal trace and spectral radius
+    at C- if det M<0 and at C+ if det M>0. All orders tie if det M=0.
+    For either halving family in the README, a nonempty halving word occurs on a closed lap of positive
+    odd integers for some positive odd multiple of the base offsets exactly when its matrix product has
+    spectral radius below 1. For prescribed positive rational letter frequencies on a finite alphabet,
+    we determine all growth rate limits if det M<0 and the largest if det M>0.
+    For x_(n+1)=odd(a x_n+b x_(n-1)+c), with positive integers a,b,c and both a+b and c odd, we prove
+    a strict lower bound on mean halvings per step along cycles of positive odd integers, sharp over
+    all such c together. Lean proves 16 of 16 compared statements. Generated and checked by AI systems. No human
     mathematician has yet refereed the proof. https://mathdiscoveries.org/results/extremal-cyclic-orders-2-2-matrix-products
   authors:
   - Tyler B. Hughes
@@ -75,11 +76,12 @@ sources:
   id: https://doi.org/10.2307/1970124
   type: paper
   location: Annals of Mathematics (2) 66 (1957), 179–201
-  relationship: independently-proves
+  relationship: adapts
   author_endorsement: n/a
-  note: 'Supnick''s fixed-tour theorem: for a symmetric Monge cost matrix one tour, here C+, has the least cost.
-    The supporting lemma sum_le_of_isCPlus is this theorem for n ≥ 3 with costs of the opposite sign, and is proved
-    here by reversing segments. The original was not opened. The statement is known through later papers.'
+  note: We use Supnick's fixed-tour theorem as quoted in Eranda Çela, Vladimir G. Deineko and Gerhard J. Woeginger,
+    Theorem 2.1, and as quoted in Xing Liang, Theorem 3.1. We did not read the original. For symmetric Monge costs,
+    C+ is a shortest tour. For n ≥ 3, sum_le_of_isCPlus proves the sign-reversed comparison by segment reversals
+    for use in partA_det_pos.
 - title: Circular rearrangement inequality
   authors:
   - Haiyang Yu
@@ -88,10 +90,10 @@ sources:
   location: Journal of Mathematical Inequalities 12 (2018), no. 3, 635–643, Theorems 1 and 2
   relationship: independently-proves
   author_endorsement: n/a
-  note: 'Theorems 1 and 2: for n ≥ 3 real numbers the sum of the products of neighbours on a cycle is largest at
-    C+ and smallest at C-. They are the cases c(i, j) = a_i a_j of the supporting lemma sum_le_of_isCPlus and c(i,
-    j) = -a_i a_j of sum_le_of_isCMinus, which are proved here by another argument. The product case is not stated
-    separately in Lean.'
+  note: 'Theorems 1 and 2: for n ≥ 3 real numbers a_1 ≥ … ≥ a_n the sum of the products of neighbours on a cycle
+    is largest at C+ and smallest at C-. The increasing order gives the same two cycles. For a monotone list a they
+    are the cases c(i, j) = a_i a_j of the supporting lemma sum_le_of_isCPlus and c(i, j) = -a_i a_j of sum_le_of_isCMinus,
+    which are proved here by another argument. The product case is not stated separately in Lean.'
 - title: Circular Rearrangement Inequality and Optimal Cyclic Birth and Death Chains
   authors:
   - Gabriel Raposo
@@ -100,8 +102,8 @@ sources:
   location: arXiv:2609.11774, Theorem 1.5
   relationship: independently-proves
   author_endorsement: n/a
-  note: 'Theorem 1.5: for positive numbers the sum of the products of k consecutive terms on a cycle is largest
-    at the greedy order. For k = 2 and n ≥ 3 this is the case c(i, j) = x_i x_j of the supporting lemma sum_le_of_isCPlus,
+  note: 'Theorem 1.5: for positive numbers x_1 ≤ … ≤ x_n the sum of the products of k consecutive terms on a cycle
+    is largest at the greedy order. For k = 2 and n ≥ 3 this is the case c(i, j) = x_i x_j of the supporting lemma sum_le_of_isCPlus,
     proved here by another argument. Other values of k and the birth and death chains are not formalized.'
 - title: Variational Principles and Rearrangement Inequalities for asymmetric Operators on Periodic Lattices
   authors:
@@ -109,11 +111,12 @@ sources:
   id: https://arxiv.org/abs/2608.11986
   type: paper
   location: arXiv:2608.11986, Theorem 1.5 and Theorem 3.1
-  relationship: background
+  relationship: adapts
   author_endorsement: n/a
   note: Uses Supnick's theorem to show that one order of a periodic potential maximizes a principal eigenvalue of
-    an operator on a cycle. It treats N by N matrices, not products of 2 by 2 matrices. It is our source for the
-    statement of Supnick's theorem.
+    an operator on a cycle. It treats N by N matrices, not products of 2 by 2 matrices. Theorem 3.1 states
+    Supnick's shortest-tour theorem for symmetric Monge costs. For n ≥ 3, sum_le_of_isCPlus proves its sign-reversed
+    form by segment reversals for use in partA_det_pos.
 - title: On the extremal values of the cyclic continuants of Motzkin and Straus
   authors:
   - Alessandro De Luca
@@ -204,6 +207,26 @@ sources:
   relationship: background
   author_endorsement: n/a
   note: Limits of solutions of second-order difference equations of Collatz type. Only the zbMATH review was read.
+- title: Discretized rotation with fixed initial points
+  authors:
+  - Shigeki Akiyama
+  - Bill Mance
+  id: https://arxiv.org/abs/2507.12654v4
+  type: paper
+  location: arXiv:2507.12654v4, Conjecture 1.1
+  relationship: background
+  author_endorsement: n/a
+  note: For lambda = -a the map (x, y) ↦ (y, -x - floor(lambda y)) gives Clark’s ceiling recurrence. Periodicity for every integer pair and every -2 < lambda < 2 is stated as a conjecture.
+- title: Periodic solutions of arbitrary length in a simple integer iteration
+  authors:
+  - Dean Clark
+  id: https://doi.org/10.1155/ADE/2006/35847
+  type: paper
+  location: Advances in Difference Equations 2006, abstract
+  relationship: background
+  author_endorsement: n/a
+  note: Clark’s abstract claims that for real a with |a| < 2 and a outside {0, 1, -1}, every integer solution of
+    y_(n+1) = ceil(a y_n) - y_(n-1) is periodic. Only the abstract was read.
 - title: The multi-stripe travelling salesman problem
   authors:
   - Eranda Çela
@@ -212,10 +235,11 @@ sources:
   id: https://arxiv.org/abs/1609.09796
   type: paper
   location: arXiv:1609.09796, Theorem 2.1
-  relationship: background
+  relationship: adapts
   author_endorsement: n/a
-  note: 'States Supnick''s theorem: for a symmetric Monge cost matrix 1, 3, 5, …, 6, 4, 2 is a shortest tour. It
-    treats sums over neighbours and no matrix products.'
+  note: Theorem 2.1 states Supnick's shortest-tour theorem for symmetric Monge costs. It treats sums over neighbours
+    and no matrix products. For n ≥ 3, sum_le_of_isCPlus proves its sign-reversed form by segment reversals for
+    use in partA_det_pos.
 - title: Matrix products with constraints on the sliding block relative frequencies of different factors
   authors:
   - Victor Kozyakin
@@ -234,8 +258,10 @@ sources:
   location: arXiv:2112.00391, abstract
   relationship: background
   author_endorsement: n/a
-  note: A class of matrices whose products of largest growth have index sequences that are not Sturmian. The frequencies
-    of the factors are free there. Only the abstract was read.
+  note: Numerical evidence that for some pairs of 2 by 2 matrices similar to rotations the products of largest growth
+    have index sequences that are not Sturmian. The abstract says that this part rests on numerical modeling, is
+    not mathematically rigorous and should be read as a set of questions. The frequencies of the factors are free
+    there. Only the abstract was read.
 - title: 'Well-Solvable Special Cases of the Traveling Salesman Problem: A Survey'
   authors:
   - Rainer E. Burkard
@@ -273,27 +299,8 @@ sources:
     length and S the total number of halvings. The theorem partD_sharp_floor strengthens and extends this bound.
     For all integers a, b ≥ 1 with a + b odd and every positive odd c, every cycle of positive odd integers of
     x_(n+1) = odd(a x_n + b x_(n-1) + c) has S/L > θ(a, b), and no larger constant works for all positive odd c.
-    For a = 2 and b = 1 the bound is θ(2, 1) ≈ 1.5954, while log_2 3 ≈ 1.5850. This numerical comparison is not
+    For a = 2 and b = 1 the bound is θ(2, 1) > 1.5954, while log_2 3 > 1.5849 (both rounded down). This numerical comparison is not
     formalized.
-- title: "Discretized rotation with fixed initial points"
-  authors:
-    - "Shigeki Akiyama"
-    - "Bill Mance"
-  id: "https://arxiv.org/abs/2507.12654v4"
-  type: paper
-  location: "arXiv:2507.12654v4, Conjecture 1.1"
-  relationship: background
-  author_endorsement: n/a
-  note: "For lambda = -a the map (x, y) ↦ (y, -x - floor(lambda y)) gives Clark’s ceiling recurrence. Periodicity for every integer pair and every -2 < lambda < 2 is stated as a conjecture."
-- title: "Periodic solutions of arbitrary length in a simple integer iteration"
-  authors:
-    - "Dean Clark"
-  id: "https://doi.org/10.1155/ADE/2006/35847"
-  type: paper
-  location: "Advances in Difference Equations 2006, abstract"
-  relationship: background
-  author_endorsement: n/a
-  note: "Clark’s abstract claims that for real a with |a| < 2 and a outside {0, 1, -1}, every integer solution of y_(n+1) = ceil(a y_n) - y_(n-1) is periodic. Only the abstract was read."
 lean:
   version: leanprover/lean4:v4.35.0
   mathlib_version: v4.35.0
@@ -391,23 +398,23 @@ alignment:
       equations 2^(w_i) x_(i+1) = a x_i + b x_(i-1) + c hold for all i if and only if x is a cycle of x_(n+1) =
       odd(a x_n + b x_(n-1) + c) and each w_i is the exponent of 2 divided out at step i.
   - name: lap_word_letters
-    informal: Take a family (B1) with natural a, b, e, d, b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
+    informal: Take a family (B1) with natural a, b, e, d with b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
       c₀, f₀ not both 0, c₀ ≡ a + b and f₀ ≡ e + d modulo 2; or (B2) with a, b ≥ 1 and a + b odd. For every positive
       odd N, the halving word of a closed lap of length L ≥ 1 for the base offsets multiplied by N uses only letters
       of the family.
   - name: partB_realizable_iff
-    informal: Take a family (B1) with natural a, b, e, d, b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
+    informal: Take a family (B1) with natural a, b, e, d with b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
       c₀, f₀ not both 0, c₀ ≡ a + b and f₀ ≡ e + d modulo 2; or (B2) with a, b ≥ 1 and a + b odd. Let w be a word
       of L ≥ 1 letters with product P, total number S of halvings and Q = 2^S P. The word is realizable if and only
       if ρ(P) < 1, and this holds if and only if both tr Q < 2^S + (det M)^L and abs(det M)^L < 2^S.
   - name: partB_one_ordering
-    informal: 'Take a family (B1) with natural a, b, e, d, b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
+    informal: 'Take a family (B1) with natural a, b, e, d with b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
       c₀, f₀ not both 0, c₀ ≡ a + b and f₀ ≡ e + d modulo 2; or (B2) with a, b ≥ 1 and a + b odd. For L ≥ 3 letters,
       repetitions allowed, numbered with t/s nondecreasing: det M ≠ 0; if det M < 0, every ordering is realizable
       if and only if the ordering along C- is; if det M > 0, every ordering is realizable if and only if the ordering
       along C+ is.'
   - name: partC_det_neg
-    informal: Take a family (B1) with natural a, b, e, d, b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
+    informal: Take a family (B1) with natural a, b, e, d with b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
       c₀, f₀ not both 0, c₀ ≡ a + b and f₀ ≡ e + d modulo 2; or (B2) with a, b ≥ 1 and a + b odd. Let K be a finite
       set of letters of the family and μ a rational frequency vector on K with all μ_k > 0 and total 1. Let det
       M < 0. Every word w of length L ≥ 1 with frequencies exactly μ has m(μ) ≤ rate(w) ≤ M(μ), and the left inequality
@@ -415,7 +422,7 @@ alignment:
       M(μ)]. No such word is realizable if m(μ) ≥ 0, and every such word is if M(μ) ≤ 0. If m(μ) < 0 < M(μ), both
       kinds occur at every admissible length above a bound that depends only on M, K and μ.
   - name: partC_det_pos
-    informal: Take a family (B1) with natural a, b, e, d, b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
+    informal: Take a family (B1) with natural a, b, e, d with b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
       c₀, f₀ not both 0, c₀ ≡ a + b and f₀ ≡ e + d modulo 2; or (B2) with a, b ≥ 1 and a + b odd. Let K be a finite
       set of letters of the family and μ a rational frequency vector on K with all μ_k > 0 and total 1. Let det
       M > 0. Every word w of length L ≥ 1 with frequencies exactly μ has rate(w) ≤ m(μ), strictly if and only if

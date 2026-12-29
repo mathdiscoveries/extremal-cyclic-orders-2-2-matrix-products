@@ -22,9 +22,9 @@ public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 The statements to be proved, with the definitions they use. The proofs in this file are placeholders;
 the library `SignDetDecidesCyclicOrderMaximizesSpectral` is to supply them.
 
-Throughout, `M` is a real 2 by 2 matrix, `D_i = diag(s_i, t_i)` a diagonal matrix with positive
-entries, `ρ` the spectral radius and `log₂` the logarithm to base `2`. The last theorem of the file
-states everything together.
+Here `M` is a real 2 by 2 matrix, `D_i = diag(s_i, t_i)` a diagonal matrix with positive
+diagonal entries except in the unrestricted four-letter identity, `ρ` the spectral radius and
+`log₂` the logarithm to base `2`. The last theorem of the file states everything together.
 -/
 
 @[expose] public section
@@ -40,7 +40,7 @@ def diagMat (s t : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![s, 0; 0, t]
 
 /-- The spectral radius `ρ(X)` of a real 2 by 2 matrix: the largest absolute value of a complex
-eigenvalue of `X`. It is Mathlib's `spectralRadius` over `ℂ`, read as a real number. For a square
+eigenvalue of `X`. It is Mathlib's `spectralRadius` over `ℂ`, read as a real number. For this 2 by 2
 matrix that is the supremum of `‖z‖` over the complex eigenvalues `z`, of which there are one or
 two, so the supremum is a finite maximum. -/
 noncomputable def specRadius (X : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
@@ -407,8 +407,8 @@ frequency vector on `K` with all `μ_k > 0`, and `ks` any ranking of `K` by `t/s
 * The set of limits of `rate(w)` as `L → ∞` is exactly `[m(μ), M(μ)]`.
 * If `m(μ) ≥ 0`, no such word is realizable. If `M(μ) ≤ 0`, every such word is realizable.
 * If `m(μ) < 0 < M(μ)`, then at every admissible length above a bound both kinds of word occur. The
-  bound is chosen before the family `F'`, which may be any family with the same matrix `M` for which
-  the members of `K` are letters. So it depends only on `M`, `K` and `μ`. -/
+  bound is chosen before the family `F'`, which may be any valid family with the same matrix `M`
+  for which the members of `K` are letters. So it depends only on `M`, `K` and `μ`. -/
 theorem partC_det_neg (F : HalvingFamily) (hF : F.IsValid) (K : Finset (ℕ × ℕ))
     (hK : ∀ k ∈ K, F.IsLetter k) (μ : ℕ × ℕ → ℚ) (hμ : IsFrequencyVector K μ)
     (ks : List (ℕ × ℕ)) (hks : IsRanking K ks) (hdet : F.matrix.det < 0) :

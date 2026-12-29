@@ -197,8 +197,8 @@ frequency vector on `K` with all `μ_k > 0`, and `ks` any ranking of `K` by `t/s
 * The set of limits of `rate(w)` as `L → ∞` is exactly `[m(μ), M(μ)]`.
 * If `m(μ) ≥ 0`, no such word is realizable. If `M(μ) ≤ 0`, every such word is realizable.
 * If `m(μ) < 0 < M(μ)`, then at every admissible length above a bound both kinds of word occur. The
-  bound is chosen before the family `F'`, which may be any family with the same matrix `M` for which
-  the members of `K` are letters. So it depends only on `M`, `K` and `μ`. -/
+  bound is chosen before the family `F'`, which may be any valid family with the same matrix `M`
+  for which the members of `K` are letters. So it depends only on `M`, `K` and `μ`. -/
 theorem partC_det_neg (F : HalvingFamily) (hF : F.IsValid) (K : Finset (ℕ × ℕ))
     (hK : ∀ k ∈ K, F.IsLetter k) (μ : ℕ × ℕ → ℚ) (hμ : IsFrequencyVector K μ)
     (ks : List (ℕ × ℕ)) (hks : IsRanking K ks) (hdet : F.matrix.det < 0) :
