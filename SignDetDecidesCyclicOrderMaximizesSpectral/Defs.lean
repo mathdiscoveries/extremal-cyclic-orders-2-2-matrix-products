@@ -171,7 +171,8 @@ noncomputable def letterRate (M : Matrix (Fin 2) (Fin 2) ℝ) (k : ℕ × ℕ) :
 noncomputable def pairRate (M : Matrix (Fin 2) (Fin 2) ℝ) (k l : ℕ × ℕ) : ℝ :=
   1 / 2 * Real.logb 2 (specRadius (letterMatrix k * M * letterMatrix l * M))
 
-/-- `rate(w) = (1/L) log₂ ρ(P(w))` for a word `w` of length `L`. -/
+/-- `rate(w) = (1/L) log₂ ρ(P(w))` for a word `w` of length `L ≥ 1`. For `L = 0` the formula gives `0`
+in Lean. -/
 noncomputable def wordRate (M : Matrix (Fin 2) (Fin 2) ℝ) {L : ℕ} (w : Fin L → ℕ × ℕ) : ℝ :=
   1 / (L : ℝ) * Real.logb 2 (specRadius (wordMatrix M w))
 
@@ -190,8 +191,8 @@ noncomputable def meanRate (M : Matrix (Fin 2) (Fin 2) ℝ) (K : Finset (ℕ × 
   ∑ k ∈ K, (μ k : ℝ) * letterRate M k
 
 /-- The quantile function `q(u)`, for `0 < u ≤ 1`: the first letter of the list `ks` at which the
-cumulative weight reaches `u`. Here `i` is the least index with `u ≤ μ(ks_0) + ⋯ + μ(ks_i)`. The
-default letter `(0, 0)` is used only if there is no such index. -/
+cumulative weight reaches `u`. Here `i` is the least index with `u ≤ μ(ks_0) + ⋯ + μ(ks_i)`. If there is no
+such index, Lean takes `i = 0`. The default letter `(0, 0)` is used only if the list `ks` is empty. -/
 noncomputable def quantile (μ : ℕ × ℕ → ℚ) (ks : List (ℕ × ℕ)) (u : ℝ) : ℕ × ℕ :=
   ks.getD (sInf {i : ℕ | u ≤ ((ks.take (i + 1)).map fun k => (μ k : ℝ)).sum}) (0, 0)
 
@@ -200,17 +201,20 @@ noncomputable def upperRate (M : Matrix (Fin 2) (Fin 2) ℝ) (μ : ℕ × ℕ �
   ∫ u in (0 : ℝ)..1, pairRate M (quantile μ ks u) (quantile μ ks (1 - u))
 
 /-- The word `w` of length `L` has letter frequencies exactly `μ`: its letters are in `K` and each
-`k` in `K` occurs `L μ_k` times. -/
+`k` in `K` occurs `L μ_k` times. The empty word, with `L = 0`, meets this condition too, so the statements
+about single words assume `L ≥ 1`. -/
 def HasFrequencies (K : Finset (ℕ × ℕ)) (μ : ℕ × ℕ → ℚ) {L : ℕ} (w : Fin L → ℕ × ℕ) : Prop :=
   (∀ i, w i ∈ K) ∧ ∀ k ∈ K, ((Finset.univ.filter fun i => w i = k).card : ℚ) = L * μ k
 
-/-- The length `L` is admissible: every `L μ_k` is an integer (it is not negative). -/
+/-- Every `L μ_k` is an integer (it is not negative). An integer `L ≥ 1` with this property is an
+admissible length. The number `0` has the property too, so the statements of Part C assume `L ≥ 1` next
+to it. -/
 def IsAdmissible (K : Finset (ℕ × ℕ)) (μ : ℕ × ℕ → ℚ) (L : ℕ) : Prop :=
   ∀ k ∈ K, ∃ m : ℕ, (L : ℚ) * μ k = m
 
 /-- The set of limits of `rate(w)` as the length tends to infinity: the real numbers `x` to which
 `rate(w_j)` converges for some sequence of words `w_j` with frequencies exactly `μ` and lengths
-tending to infinity. -/
+tending to infinity. Only finitely many of these words can be empty, and they do not change the limit. -/
 def rateLimits (M : Matrix (Fin 2) (Fin 2) ℝ) (K : Finset (ℕ × ℕ)) (μ : ℕ × ℕ → ℚ) : Set ℝ :=
   {x | ∃ (L : ℕ → ℕ) (w : ∀ j, Fin (L j) → ℕ × ℕ), (∀ j, HasFrequencies K μ (w j)) ∧
     Tendsto L atTop atTop ∧ Tendsto (fun j => wordRate M (w j)) atTop (𝓝 x)}

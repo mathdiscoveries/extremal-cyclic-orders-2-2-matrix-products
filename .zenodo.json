@@ -6,7 +6,7 @@
     }
   ],
   "title": "Extremal cyclic orders of 2 by 2 matrix products",
-  "description": "For a nonnegative real 2×2 matrix M, rank n>=3 positive diagonal matrices D_i=diag(s_i,t_i) by nondecreasing t_i/s_i. The cyclic product of the D_i M has maximal trace and spectral radius at C- if det M<0 and at C+ if det M>0. All orders tie if det M=0. For either halving family in the README, a nonempty halving word occurs on a closed lap of positive odd integers for some positive odd multiple of the base offsets exactly when its matrix product has spectral radius below 1. For prescribed positive rational letter frequencies on a finite alphabet, we determine all growth rate limits if det M<0 and the largest if det M>0. For x_(n+1)=odd(a x_n+b x_(n-1)+c), with positive integers a,b,c and both a+b and c odd, we prove a strict lower bound on mean halvings per step along cycles of positive odd integers, sharp over all such c together. Lean proves 16 of 16 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "For a nonnegative real 2×2 matrix M, rank n>=3 positive diagonal matrices D_i=diag(s_i,t_i) by nondecreasing t_i/s_i. The cyclic product of the D_i M has maximal trace and spectral radius at C- if det M<0 and at C+ if det M>0. All orders tie if det M=0. For either halving family in the README, a nonempty halving word occurs on a closed lap of positive odd integers for some positive odd multiple of the base offsets exactly when its matrix product has spectral radius below 1. For words in finitely many letters of such a family, with prescribed positive rational letter frequencies, we determine all growth rate limits if det M<0 and the largest if det M>0. For x_(n+1)=odd(a x_n+b x_(n-1)+c), with positive integers a,b,c and both a+b and c odd, we prove a strict lower bound on mean halvings per step along cycles of positive odd integers, sharp over all such c together. Lean proves 16 of 16 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -148,6 +148,11 @@
       "identifier": "10.5281/zenodo.25338131",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2507.12654",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

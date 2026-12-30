@@ -1,5 +1,7 @@
 # How the Lean proof follows `proof.md`
 
+> This package omits the external script described here.
+
 The statements are those of `target.md`. This file goes through `proof.md` from start to end and names, for
 each lemma or separate argument, the library theorem that proves it or takes its place.
 
@@ -126,12 +128,13 @@ off-diagonal entries and a positive diagonal entry at `i`. In Lean, positions an
 | Lemma 7.6, ties do not matter | Replaced | `upperRate_eq_of_ranking` (`Supplement`) | Proved for `det M < 0`, the only case in which `M(μ)` is used, from the set of limits of rates. |
 | `rate(w) ≤ M(μ)` for `det M < 0` | Proved | `upper_of_det_neg` (`PartC`) | Stated for `ln ρ(P(w)) = L rate(w) ln 2`. |
 | Lemma 7.7, blocks | Replaced | `exists_near_pow`, `Near.mul`, `Near.log`, `exists_grouped` (`Blocks`) | For a finite list of indices of matrices with `Ty i` there is a constant `C` such that every list of these indices can be reordered so that `ln ρ` of the product differs from the sum of the `ln ρ` of the factors by at most `C`. The constant `χ` and the bound `2 J ln χ` are not stated. |
-| Admissible lengths are the multiples of `L_0` | Replaced | `admissible_mul` (`PartC`) | Every multiple of the product of the denominators of the `μ_k` is admissible. |
+| Admissible lengths are the positive multiples of `L_0` | Replaced | `admissible_mul` (`PartC`) | For every natural `m`, the product of `m` and the denominators of the `μ_k` satisfies `IsAdmissible`. For `m ≥ 1` it is an admissible length. That `L_0` is the least one is not stated. |
 | The block word, (7.4) | Replaced | `exists_low_word` (`PartC`) | Some ordering of a word over `K` has `ln ρ` within a constant of `Σ ln ρ(D_i M)`, where the constant depends on `M` and `K` only. |
 | The pair word, (7.5) | Replaced | `exists_pairs` (`Blocks`), `exists_high_word` (`PartC`) | The same for the sum over opposite pairs. |
 | The mixed word, (7.6) | Replaced | `exists_swap_bound`, `exists_between` (`Blocks`), `exists_word_between` (`PartC`) | For every admissible `L ≥ 1` and every `x` in `[m(μ), M(μ)]` some word with frequencies `μ` has `ln ρ` within a constant of `L x ln 2`. |
 | Part C (i) | Proved | `partC_neg`, `mem_rateLimits`, `realizable_iff_logRad` (`PartC`) | All assertions. |
 | Part C (ii) | Proved | `partC_pos`, `exists_word_of_mean` (`PartC`) | All assertions, and that `m(μ)` is itself a limit of rates. |
+| The two remarks on the condition `L ≥ 1` | Replaced | `partC_neg`, `partC_pos` (`PartC`) | A family with the hypotheses of Part B, a finite set `K` of its letters and a rational frequency vector on `K` with positive weights are given. Every word of length `L ≥ 1` with these frequencies is realizable if `det M < 0` and `M(μ) ≤ 0`, or if `det M > 0` and `m(μ) ≤ 0`. The two examples of the remarks, with their constant laps and the values of `m(μ)`, are not stated. No proof uses them. In Lean `Realizable` is defined only for words of length `L ≥ 1`, so the question does not arise for the empty word. |
 
 ## Section 8
 
@@ -144,5 +147,10 @@ off-diagonal entries and a positive diagonal entry at `i`. In Lean, positions an
 | `r_k ≥ lin(k)` | Replaced | `secant_le` (`PartD`) | For all natural `j` and `k`; not for real `x`. |
 | The floor and its sharpness | Proved | `partD` (`PartD`) | Part D as stated. |
 | The remark on laps that repeat a shorter cycle | Replaced | none needed | A cycle in Lean (`IsCycle`) may have any length `L ≥ 1` that is a period, so the remark is not used and not proved. |
+
+## Sections 9 and 10
+
+Section 9 makes no claim. Section 10 describes the external script. No step of `proof.md` uses it, and Lean
+has no counterpart to it.
 
 The theorems of `Supplement.lean` are side statements of `proof.md`. No proof of a compared theorem uses them.

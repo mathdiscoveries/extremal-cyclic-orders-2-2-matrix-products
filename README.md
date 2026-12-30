@@ -31,10 +31,11 @@ divides it.
   word. The product of the word `l_1, …, l_L` is `P = D_(l_L) M ⋯ D_(l_1) M`, `S` is its total number of
   halvings, and `t/s` is the ratio of the diagonal entries of the matrix of a letter.
 - **Part C.** `K` is a finite set of letters of a family (B1) or (B2) and `μ` a rational frequency vector on `K`
-  with all `μ_k > 0` and total `1`. The rate of a word is `rate(w) = (1/L) log₂ ρ(P)`. The number `m(μ)` is the
-  mean of `log₂ ρ(D_k M)` with weights `μ_k`. The number `M(μ)` is the integral over `u` in `[0, 1]` of
+  with all `μ_k > 0` and total `1`. Every word here has length `L ≥ 1`, and its rate is
+  `rate(w) = (1/L) log₂ ρ(P)`. The number `m(μ)` is the mean of `log₂ ρ(D_k M)` with weights `μ_k`. The number
+  `M(μ)` is the integral over `u` in `[0, 1]` of
   `(1/2) log₂ ρ(D_q(u) M D_q(1-u) M)`, where `q` is the quantile function of `μ` for an order of `K` by `t/s`.
-  A length `L` is admissible if every `L μ_k` is an integer.
+  An integer `L ≥ 1` is admissible if every `L μ_k` is an integer.
 
 ## Scope and Verified Claims
 
@@ -87,14 +88,14 @@ is no `sorry` outside `Challenge.lean` and no `native_decide`. The only axioms a
     setting. Let det M < 0. Every word w of length L ≥ 1 with frequencies exactly μ has m(μ) ≤
     rate(w) ≤ M(μ), and the left inequality is strict if and only if two letters of w have different
     t/s. The set of limits of rate(w) as L → ∞ is [m(μ), M(μ)]. No such word is realizable if m(μ) ≥
-    0, and every such word is if M(μ) ≤ 0. If m(μ) < 0 < M(μ), both kinds occur at every admissible
-    length above a bound that depends only on M, K and μ.
+    0, and every such word of length L ≥ 1 is if M(μ) ≤ 0. If m(μ) < 0 < M(μ), both kinds occur at
+    every admissible length above a bound that depends only on M, K and μ.
 14. `partC_det_pos`. For a family (B1) or (B2) as in the setting, let `K` and `μ` be as in the
     setting. Let det M > 0. Every word w of length L ≥ 1 with frequencies exactly μ has rate(w) ≤
     m(μ), strictly if and only if two letters of w have different t/s. The number m(μ) is the
     supremum of the limits of the rates and is itself such a limit. Every such word, of every
-    length, is realizable if and only if m(μ) ≤ 0. If m(μ) > 0, words that are not realizable occur
-    at every admissible length above a bound that depends only on M, K and μ.
+    length L ≥ 1, is realizable if and only if m(μ) ≤ 0. If m(μ) > 0, words that are not realizable
+    occur at every admissible length above a bound that depends only on M, K and μ.
 15. `partD_sharp_floor`. Let a, b ≥ 1 with a + b odd, j = ⌊log₂(a + b)⌋, r\_k = log₂ ρ(diag(2^-k, 1)
     [[a, b], [1, 0]]) and θ(a, b) = j + r\_j/(r\_j - r\_(j+1)). Then r\_k = log₂(a + √(a² + 4 b
     2^k)) - k - 1 for every natural number k. Every cycle of positive odd integers of x\_(n+1) =

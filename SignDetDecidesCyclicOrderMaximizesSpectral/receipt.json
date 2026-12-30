@@ -59,7 +59,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 227,
+      "line": 231,
       "kind": "nat_truncating_sub",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.IsCycle",
       "snippet": "∀ i, Odd (x i) ∧ x (i + 1) = oddPart (a * x i + b * x (i - 1) + c)",
@@ -83,7 +83,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 232,
+      "line": 236,
       "kind": "nat_truncating_sub",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.cycleHalvings",
       "snippet": "∑ i, padicValNat 2 (a * x i + b * x (i - 1) + c)",
@@ -107,7 +107,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 494,
+      "line": 499,
       "kind": "division_operator",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
       "snippet": "(hrank : Monotone fun i => t i / s i) (hdet : M.det < 0)",
@@ -122,7 +122,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 599,
+      "line": 604,
       "kind": "junk_value_api",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
       "api": "Real.logb",
@@ -138,7 +138,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 486,
+      "line": 491,
       "kind": "nat_truncating_sub",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.det_sign_extremal_cyclic_orders_and_halving_maps",
       "snippet": "∀ k : Fin n, (g k : ℕ) + 1 = if 2 * (k : ℕ) < n then 2 * (k : ℕ) + 1 else 2 * (n - (k : ℕ))) ∧",
@@ -165,7 +165,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 252,
+      "line": 256,
       "kind": "nat_truncating_sub",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.extremal_cycles_exist",
       "snippet": "∀ k : Fin n, (g k : ℕ) + 1 = if 2 * (k : ℕ) < n then 2 * (k : ℕ) + 1 else 2 * (n - (k : ℕ))",
@@ -179,7 +179,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 302,
+      "line": 306,
       "kind": "nat_truncating_sub",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.four_letter_identity",
       "snippet": "(diagMat sa ta * M * diagMat sb tb * M * diagMat sa ta * M * diagMat sb tb * M).trace -",
@@ -190,7 +190,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 239,
+      "line": 243,
       "kind": "division_operator",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor",
       "snippet": "j + r j / (r j - r (j + 1))",
@@ -205,7 +205,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 237,
+      "line": 241,
       "kind": "junk_value_api",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor",
       "api": "Real.logb",
@@ -220,7 +220,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 239,
+      "line": 243,
       "kind": "nat_truncating_sub",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.halvingFloor",
       "snippet": "j + r j / (r j - r (j + 1))",
@@ -306,7 +306,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 271,
+      "line": 275,
       "kind": "division_operator",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_neg",
       "snippet": "(hrank : Monotone fun i => t i / s i) (hdet : M.det < 0)",
@@ -321,7 +321,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 283,
+      "line": 287,
       "kind": "division_operator",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partA_det_pos",
       "snippet": "(hrank : Monotone fun i => t i / s i) (hdet : 0 < M.det)",
@@ -336,7 +336,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 471,
+      "line": 476,
       "kind": "division_operator",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
       "snippet": "halvingFloor a b < (cycleHalvings a b c x : ℝ) / L) ∧",
@@ -351,7 +351,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 469,
+      "line": 474,
       "kind": "junk_value_api",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
       "api": "Real.logb",
@@ -367,7 +367,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 469,
+      "line": 474,
       "kind": "nat_truncating_sub",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.partD_sharp_floor",
       "snippet": "Real.logb 2 (a + √((a : ℝ) ^ 2 + 4 * b * 2 ^ k)) - k - 1) ∧",
@@ -378,7 +378,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 199,
+      "line": 200,
       "kind": "junk_value_api",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.quantile",
       "api": "sInf",
@@ -409,7 +409,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 362,
+      "line": 366,
       "kind": "nat_truncating_sub",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.recurrence_lap_iff_cycle",
       "snippet": "(∀ i, 2 ^ w i * x (i + 1) = a * x i + b * x (i - 1) + c) ↔",
@@ -433,7 +433,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 317,
+      "line": 321,
       "kind": "division_operator",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.sign_condition_exact",
       "snippet": "(hne : ta / sa ≠ tb / sb) :",
@@ -477,7 +477,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 203,
+      "line": 204,
       "kind": "nat_truncating_sub",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.upperRate",
       "snippet": "∫ u in (0 : ℝ)..1, pairRate M (quantile μ ks u) (quantile μ ks (1 - u))",
@@ -488,7 +488,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 179,
+      "line": 180,
       "kind": "division_operator",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.wordRate",
       "snippet": "1 / (L : ℝ) * Real.logb 2 (specRadius (wordMatrix M w))",
@@ -503,7 +503,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 179,
+      "line": 180,
       "kind": "junk_value_api",
       "declaration": "SignDetDecidesCyclicOrderMaximizesSpectral.wordRate",
       "api": "Real.logb",
@@ -538,15 +538,15 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "SignDetDecidesCyclicOrderMaximizesSpectral/Sanity.lean",
   "source_files": 19,
-  "sources_sha256": "5a09940aec088f8156f2363d04e4291a65390fdd8cc20bfade4b4654a16a6a61",
+  "sources_sha256": "413ddb2350ebef0feddb96377f0209c5e5cf6845a53227860fcdc5d12b565709",
   "per_file_sha256": {
     "SignDetDecidesCyclicOrderMaximizesSpectral.lean": "63954736905a88006bb87b6da0f53ca6861c586f0e6c30aee93e1aad795ac112",
     "SignDetDecidesCyclicOrderMaximizesSpectral/Basic.lean": "4518c619bce1ac9ecffff2e369c832db59af668aacaa4e5cd3367cd716f22729",
     "SignDetDecidesCyclicOrderMaximizesSpectral/Blocks.lean": "82b3644b401842e974b8005efe23f5aaff5aa9f761d83a6a2433823cf07f5192",
     "SignDetDecidesCyclicOrderMaximizesSpectral/Cycles.lean": "1897e97dc2cafe87e871868e6c6c3fd6522923b236f3ec63832d4bf494e93de1",
-    "SignDetDecidesCyclicOrderMaximizesSpectral/Defs.lean": "806bd846c3674eabcbeedea3a5951026312b98e7d66317b7923711418047de94",
+    "SignDetDecidesCyclicOrderMaximizesSpectral/Defs.lean": "82ff6eef40c526a15049c44694588acdde1c7622a52186ca31def118a82ee64b",
     "SignDetDecidesCyclicOrderMaximizesSpectral/Laps.lean": "9b37697f66dc561cbeb94201c703c80402067f6a2a27a83a7a87807d556f4cb6",
-    "SignDetDecidesCyclicOrderMaximizesSpectral/Main.lean": "ded9535df86b1b3b5eeb8361b0ab00f9a60924637b390eb1700fe2859896000d",
+    "SignDetDecidesCyclicOrderMaximizesSpectral/Main.lean": "0189c71de1da3b1f8a718b1cc61d9fc56b74357611a4329ea7872ad618f8a4ff",
     "SignDetDecidesCyclicOrderMaximizesSpectral/OneLetter.lean": "693f2eaa294586fdc2177f8fde5b80abdd33c1deaeafb01d3d355237d69b243b",
     "SignDetDecidesCyclicOrderMaximizesSpectral/PartA.lean": "e5e10d45e824cc86ce8a22d89bda538a0c0344465e72150b276724681754fa1f",
     "SignDetDecidesCyclicOrderMaximizesSpectral/PartB.lean": "93e7edb15865971fe4170fd76be765e344cbfc6043c38d7083f9c22ab2cea6fc",
@@ -566,9 +566,9 @@
     "SignDetDecidesCyclicOrderMaximizesSpectral/Basic.lean": "4518c619bce1ac9ecffff2e369c832db59af668aacaa4e5cd3367cd716f22729",
     "SignDetDecidesCyclicOrderMaximizesSpectral/Blocks.lean": "82b3644b401842e974b8005efe23f5aaff5aa9f761d83a6a2433823cf07f5192",
     "SignDetDecidesCyclicOrderMaximizesSpectral/Cycles.lean": "1897e97dc2cafe87e871868e6c6c3fd6522923b236f3ec63832d4bf494e93de1",
-    "SignDetDecidesCyclicOrderMaximizesSpectral/Defs.lean": "806bd846c3674eabcbeedea3a5951026312b98e7d66317b7923711418047de94",
+    "SignDetDecidesCyclicOrderMaximizesSpectral/Defs.lean": "82ff6eef40c526a15049c44694588acdde1c7622a52186ca31def118a82ee64b",
     "SignDetDecidesCyclicOrderMaximizesSpectral/Laps.lean": "9b37697f66dc561cbeb94201c703c80402067f6a2a27a83a7a87807d556f4cb6",
-    "SignDetDecidesCyclicOrderMaximizesSpectral/Main.lean": "ded9535df86b1b3b5eeb8361b0ab00f9a60924637b390eb1700fe2859896000d",
+    "SignDetDecidesCyclicOrderMaximizesSpectral/Main.lean": "0189c71de1da3b1f8a718b1cc61d9fc56b74357611a4329ea7872ad618f8a4ff",
     "SignDetDecidesCyclicOrderMaximizesSpectral/OneLetter.lean": "693f2eaa294586fdc2177f8fde5b80abdd33c1deaeafb01d3d355237d69b243b",
     "SignDetDecidesCyclicOrderMaximizesSpectral/PartA.lean": "e5e10d45e824cc86ce8a22d89bda538a0c0344465e72150b276724681754fa1f",
     "SignDetDecidesCyclicOrderMaximizesSpectral/PartB.lean": "93e7edb15865971fe4170fd76be765e344cbfc6043c38d7083f9c22ab2cea6fc",

@@ -195,9 +195,10 @@ frequency vector on `K` with all `μ_k > 0`, and `ks` any ranking of `K` by `t/s
 * Every word `w` of length `L ≥ 1` with frequencies exactly `μ` has `m(μ) ≤ rate(w) ≤ M(μ)`, and the
   left inequality is strict if and only if not all letters of `w` have the same `t/s`.
 * The set of limits of `rate(w)` as `L → ∞` is exactly `[m(μ), M(μ)]`.
-* If `m(μ) ≥ 0`, no such word is realizable. If `M(μ) ≤ 0`, every such word is realizable.
-* If `m(μ) < 0 < M(μ)`, then at every admissible length above a bound both kinds of word occur. The
-  bound is chosen before the family `F'`, which may be any valid family with the same matrix `M`
+* If `m(μ) ≥ 0`, no such word is realizable. If `M(μ) ≤ 0`, every such word of
+  length `L ≥ 1` is realizable.
+* If `m(μ) < 0 < M(μ)`, then at every admissible length `L ≥ 1` above a bound both kinds of word
+  occur. The bound is chosen before the family `F'`, which may be any valid family with the same matrix `M`
   for which the members of `K` are letters. So it depends only on `M`, `K` and `μ`. -/
 theorem partC_det_neg (F : HalvingFamily) (hF : F.IsValid) (K : Finset (ℕ × ℕ))
     (hK : ∀ k ∈ K, F.IsLetter k) (μ : ℕ × ℕ → ℚ) (hμ : IsFrequencyVector K μ)
@@ -226,8 +227,8 @@ on `K` with all `μ_k > 0`. Suppose `det M > 0` (this occurs only in (B1), since
   inequality is strict if and only if not all letters of `w` have the same `t/s`.
 * `m(μ)` is the supremum of the limits of the rates, and it is itself such a limit.
 * Every word with frequencies `μ`, of every length `L ≥ 1`, is realizable if and only if `m(μ) ≤ 0`.
-* If `m(μ) > 0`, then a word that is not realizable occurs at every admissible length above a bound.
-  The bound is chosen before the family `F'`, as in Part C (i). -/
+* If `m(μ) > 0`, then a word that is not realizable occurs at every admissible length `L ≥ 1`
+  above a bound. The bound is chosen before the family `F'`, as in Part C (i). -/
 theorem partC_det_pos (F : HalvingFamily) (hF : F.IsValid) (K : Finset (ℕ × ℕ))
     (hK : ∀ k ∈ K, F.IsLetter k) (μ : ℕ × ℕ → ℚ) (hμ : IsFrequencyVector K μ)
     (hdet : 0 < F.matrix.det) :

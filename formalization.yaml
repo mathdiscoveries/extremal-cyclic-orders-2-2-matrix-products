@@ -7,8 +7,9 @@ project:
     at C- if det M<0 and at C+ if det M>0. All orders tie if det M=0.
     For either halving family in the README, a nonempty halving word occurs on a closed lap of positive
     odd integers for some positive odd multiple of the base offsets exactly when its matrix product has
-    spectral radius below 1. For prescribed positive rational letter frequencies on a finite alphabet,
-    we determine all growth rate limits if det M<0 and the largest if det M>0.
+    spectral radius below 1. For words in finitely many letters of such a family, with
+    prescribed positive rational letter frequencies, we determine all growth rate limits if det M<0 and the
+    largest if det M>0.
     For x_(n+1)=odd(a x_n+b x_(n-1)+c), with positive integers a,b,c and both a+b and c odd, we prove
     a strict lower bound on mean halvings per step along cycles of positive odd integers, sharp over
     all such c together. Lean proves 16 of 16 compared statements. Generated and checked by AI systems. No human
@@ -417,15 +418,15 @@ alignment:
       set of letters of the family and μ a rational frequency vector on K with all μ_k > 0 and total 1. Let det
       M < 0. Every word w of length L ≥ 1 with frequencies exactly μ has m(μ) ≤ rate(w) ≤ M(μ), and the left inequality
       is strict if and only if two letters of w have different t/s. The set of limits of rate(w) as L → ∞ is [m(μ),
-      M(μ)]. No such word is realizable if m(μ) ≥ 0, and every such word is if M(μ) ≤ 0. If m(μ) < 0 < M(μ), both
-      kinds occur at every admissible length above a bound that depends only on M, K and μ.
+      M(μ)]. No such word is realizable if m(μ) ≥ 0, and every such word of length L ≥ 1 is if M(μ) ≤ 0. If m(μ)
+      < 0 < M(μ), both kinds occur at every admissible length above a bound that depends only on M, K and μ.
   - name: partC_det_pos
     informal: Take a family (B1) with natural a, b, e, d with b, e ≥ 1, (a, d) ≠ (0, 0), det M odd, natural base offsets
       c₀, f₀ not both 0, c₀ ≡ a + b and f₀ ≡ e + d modulo 2; or (B2) with a, b ≥ 1 and a + b odd. Let K be a finite
       set of letters of the family and μ a rational frequency vector on K with all μ_k > 0 and total 1. Let det
       M > 0. Every word w of length L ≥ 1 with frequencies exactly μ has rate(w) ≤ m(μ), strictly if and only if
       two letters of w have different t/s. The number m(μ) is the supremum of the limits of the rates and is itself
-      such a limit. Every such word, of every length, is realizable if and only if m(μ) ≤ 0. If m(μ) > 0, words
+      such a limit. Every such word, of every length L ≥ 1, is realizable if and only if m(μ) ≤ 0. If m(μ) > 0, words
       that are not realizable occur at every admissible length above a bound that depends only on M, K and μ.
   - name: partD_sharp_floor
     informal: Let a, b ≥ 1 with a + b odd, j = ⌊log₂(a + b)⌋, r_k = log₂ ρ(diag(2^-k, 1) [[a, b], [1, 0]]) and θ(a,
