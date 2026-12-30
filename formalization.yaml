@@ -1,8 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: The sign of det M decides which cyclic order maximizes the spectral radius of a product of matrices D_i
-    M, for a nonnegative 2 by 2 matrix M and positive diagonal D_i
+  name: "Extremal cyclic orders of 2 by 2 matrix products"
   description: For a nonnegative real 2×2 matrix M, rank n>=3 positive diagonal matrices D_i=diag(s_i,t_i)
     by nondecreasing t_i/s_i. The cyclic product of the D_i M has maximal trace and spectral radius
     at C- if det M<0 and at C+ if det M>0. All orders tie if det M=0.
@@ -30,8 +29,7 @@ classification:
   - 05A20
   - 11B83
 sources:
-- title: The sign of det M decides which cyclic order maximizes the spectral radius of a product of matrices D_i
-    M, for a nonnegative 2 by 2 matrix M and positive diagonal D_i
+- title: "Extremal cyclic orders of 2 by 2 matrix products"
   authors:
   - Tyler B. Hughes
   id: "https://doi.org/10.5281/zenodo.25671490"

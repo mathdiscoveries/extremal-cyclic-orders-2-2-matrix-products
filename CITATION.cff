@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "The sign of det M decides which cyclic order maximizes the spectral radius of a product of matrices D_i M, for a nonnegative 2 by 2 matrix M and positive diagonal D_i"
+title: "Extremal cyclic orders of 2 by 2 matrix products"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

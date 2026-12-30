@@ -1,5 +1,7 @@
 # The sign of det M decides the extremal cyclic order of products D_i M, with consequences for coupled halving maps
 
+> This package omits the external script described here.
+
 This document proves the statement below in full. Sections 0 to 4 are
 general tools and Sections 5 to 8 prove Parts A to D. Everything is proved
 here except standard facts of calculus and linear algebra, which are named
@@ -15,7 +17,7 @@ multiplicativity of det). No step depends on a computation.
 >
 > Closed laps. Fix one of the maps B1 or B2 of the statement with its integer coefficients and its offsets (c and f in B1, c in B2). A closed lap of length L >= 1 is a sequence of states indexed by i modulo L in which the map sends state i to state i+1. Its length need not be its least period. In B1 the state is a pair (x_i,y_i) of positive odd integers and the lap equations are 2^{w_i} x_{i+1} = a x_i + b y_i + c and 2^{v_i} y_{i+1} = e x_i + d y_i + f. In B2 the x_i are positive odd integers, the state is (x_i,x_{i-1}), and the equations are 2^{w_i} x_{i+1} = a x_i + b x_{i-1} + c. The halving word of the lap is the sequence of letters (w_i,v_i) in B1, or w_i in B2, for i = 1,...,L. The total number of halvings S is the sum of all w_i + v_i in B1 and the sum of all w_i in B2. The base offsets are the integers c0 and f0 in B1 and c0 = 1 in B2; the actual offsets are c = N c0 and f = N f0 in B1 and c = N in B2, where N is a positive odd integer that may depend on the word. For a word l_1,...,l_L the product in time order from right to left is P = D_{l_L} M ... D_{l_2} M D_{l_1} M, and P(w) denotes this matrix for the word w. An ordering of a multiset of letters is a word that uses each letter with its multiplicity. The ordering C- or C+ is the cyclic word obtained by numbering the L letters 1..L with t/s nondecreasing and placing them along that cycle with n = L.
 >
-> Ranking, frequencies and rates. The ratio t/s of a letter is the ratio of the second to the first diagonal entry of its matrix D: 2^{w-v} for (w,v) in B1 and 2^w in B2. Ties in the ranking are broken arbitrarily. In the part on long words, K is a finite nonempty set of letters, mu gives each k in K a positive rational weight mu_k with total 1, D_k is the diagonal matrix of the letter k, and k,l range over K. The quantile function q(u), for 0 < u <= 1, is the first letter, in the order by t/s, at which the cumulative weight reaches u. The integrand h(q(u),q(1-u)) is a step function, so M(mu) is a finite sum. M(mu), always written with its argument, is a real number, while M alone is the matrix. A length L is admissible if every L mu_k is an integer. "Frequencies exactly mu" means that each letter k occurs L mu_k times. A limit of rate(w) as L -> infinity is a real number to which rate(w_i) converges for some sequence of words w_i with frequencies exactly mu and lengths tending to infinity. "At every large admissible L" means at every admissible L above a bound that depends only on M, K and mu.
+> Ranking, frequencies and rates. The ratio t/s of a letter is the ratio of the second to the first diagonal entry of its matrix D: 2^{w-v} for (w,v) in B1 and 2^w in B2. Ties in the ranking are broken arbitrarily. In the part on long words, K is a finite nonempty set of letters, mu gives each k in K a positive rational weight mu_k with total 1, D_k is the diagonal matrix of the letter k, and k,l range over K. The quantile function q(u), for 0 < u <= 1, is the first letter, in the order by t/s, at which the cumulative weight reaches u. The integrand h(q(u),q(1-u)) is a step function, so M(mu) is a finite sum. M(mu), always written with its argument, is a real number, while M alone is the matrix. In the part on long words every word has length L >= 1 (the empty word is left out), and an integer L >= 1 is admissible if every L mu_k is an integer. "Frequencies exactly mu" means that each letter k occurs L mu_k times. A limit of rate(w) as L -> infinity is a real number to which rate(w_i) converges for some sequence of words w_i with frequencies exactly mu and lengths tending to infinity. "At every large admissible L" means at every admissible L above a bound that depends only on M, K and mu.
 >
 > The last part concerns B2 only. There r_k = log_2 rho(D_k M) for the letter k, that is, r_k = log_2(a + sqrt(a^2 + 4b 2^k)) - k - 1, and j is the integer part of log_2(a+b). A cycle of the recurrence is a closed lap for the given c, L is its length and S its total number of halvings.
 >
@@ -30,9 +32,9 @@ multiplicativity of det). No step depends on a computation.
 > (B2) x_{n+1} = odd(a x_n + b x_{n-1} + c), where a,b >= 1 and a+b is odd, with M = [[a,b],[1,0]], letters w >= 1 and D_w = diag(2^-w,1).
 > In B1 fix integers c0,f0 >= 0, not both 0, with c0 = a+b and f0 = e+d mod 2. In B2 take c0 = 1. Call a finite word of letters realizable if it is the halving word of a closed lap of positive odd integers for the offsets N c0 (and N f0 in B1), for some positive odd N. For a word of length L >= 1 let P be the product, in time order from right to left, of the matrices D_letter M. Let S be the total number of halvings and Q = 2^S P. Then the word is realizable if and only if rho(P) < 1, and this holds if and only if both tr Q < 2^S + (det M)^L and |det M|^L < 2^S. Hence, for a multiset of L >= 3 letters ranked by t/s, every ordering is realizable if and only if one ordering is: the ordering C- if det M < 0, and the ordering C+ if det M > 0.
 >
-> PART C (long words). In either family let K be a finite set of letters and mu a rational probability vector on K with all mu_k > 0. Put r_k = log_2 rho(D_k M), h(k,l) = (1/2) log_2 rho(D_k M D_l M) and m(mu) = sum_k mu_k r_k. Let q be the quantile function of mu for the order by t/s, and M(mu) = integral_0^1 h(q(u),q(1-u)) du. For a word w of length L with letter frequencies exactly mu, write rate(w) = (1/L) log_2 rho(P(w)).
-> (i) If det M < 0, then m(mu) <= rate(w) <= M(mu), the left inequality is strict unless all letters of w have the same t/s, and the set of limits of rate(w) as L -> infinity is exactly [m(mu),M(mu)]. So no such word is realizable if m(mu) >= 0, every such word is realizable if M(mu) <= 0, and if m(mu) < 0 < M(mu) both kinds occur at every large admissible L.
-> (ii) If det M > 0, then rate(w) <= m(mu), strictly unless all letters of w have the same t/s, and m(mu) is the supremum of the limits of the rates. So every word with frequencies mu, of every length, is realizable if and only if m(mu) <= 0. If m(mu) > 0, unrealizable words occur at every large admissible L.
+> PART C (long words). In either family let K be a finite set of letters and mu a rational probability vector on K with all mu_k > 0. Put r_k = log_2 rho(D_k M), h(k,l) = (1/2) log_2 rho(D_k M D_l M) and m(mu) = sum_k mu_k r_k. Let q be the quantile function of mu for the order by t/s, and M(mu) = integral_0^1 h(q(u),q(1-u)) du. For a word w of length L >= 1 with letter frequencies exactly mu, write rate(w) = (1/L) log_2 rho(P(w)).
+> (i) If det M < 0, then m(mu) <= rate(w) <= M(mu), the left inequality is strict unless all letters of w have the same t/s, and the set of limits of rate(w) as L -> infinity is exactly [m(mu),M(mu)]. So no such word is realizable if m(mu) >= 0, every such word of length L >= 1 is realizable if M(mu) <= 0, and if m(mu) < 0 < M(mu) both kinds occur at every large admissible L.
+> (ii) If det M > 0, then rate(w) <= m(mu), strictly unless all letters of w have the same t/s, and m(mu) is the supremum of the limits of the rates. So every word with frequencies mu, of every length L >= 1, is realizable if and only if m(mu) <= 0. If m(mu) > 0, unrealizable words occur at every large admissible L.
 >
 > PART D (sharp floor in B2). Let j = floor(log_2(a+b)) and theta(a,b) = j + r_j/(r_j - r_{j+1}). Every cycle of positive odd integers of x_{n+1} = odd(a x_n + b x_{n-1} + c), for every positive odd c, has S/L > theta(a,b), and no larger constant works for all positive odd c.
 
@@ -786,7 +788,12 @@ completes Part B. QED
 ## 7. Proof of Part C
 
 **Setting.** Either family of Section 6, a finite set K of letters, and
-N_k = D_k M for k in K. For a word w = (l_1, ..., l_L) with letters in K,
+N_k = D_k M for k in K. All words in this section are nonempty: a word has
+length L >= 1, and an admissible length is an integer L >= 1 for which every
+L mu_k is an integer. The empty word is left out because the quotient that
+defines its rate would be 0/0, and because it is not the halving word of a
+closed lap, whose length is at least 1 by definition.
+For a word w = (l_1, ..., l_L) with letters in K and L >= 1,
 P(w) = N_{l_L} ... N_{l_1}, rate(w) = (1/L) log_2 rho(P(w)),
 r_k = log_2 rho(N_k), h(k,l) = (1/2) log_2 rho(N_k N_l). Since
 rho(XY) = rho(YX), h(k,l) = h(l,k), and h(k,k) = r_k. Write
@@ -822,14 +829,14 @@ in Omega. Fix such a p_k for every k in K.
 maximizes eps + U_k over [0,1]. So eps'(p_k) + tau_k = 0. If p_k = p_l
 then tau_k = tau_l. QED
 
-**Lemma 7.2 (equal ratios).** If all letters of w have the same t/s,
-then rate(w) = (1/L) sum_i r_{l_i}.
+**Lemma 7.2 (equal ratios).** If all letters of a word w of length L >= 1 have
+the same t/s, then rate(w) = (1/L) sum_i r_{l_i}.
 
 *Proof.* Then D_{l_i} = c_i D for a fixed D and scalars c_i > 0, so
 P(w) = (prod c_i) (DM)^L and rho(N_{l_i}) = c_i rho(DM). QED
 
 **7.2 The average of the one-letter rates.** Let w = (l_1..l_L) be a
-word with letter frequencies mu, so that m(mu) = (1/L) sum_i r_{l_i}.
+word of length L >= 1 with letter frequencies mu, so that m(mu) = (1/L) sum_i r_{l_i}.
 
 *Case det M < 0: m(mu) <= rate(w), strictly unless all letters of w have
 the same t/s.* Put p_i = p_{l_i}. The points (p_i,p_i) are in Omega,
@@ -913,7 +920,7 @@ h(a_i, a_sigma(i')) + h(a_i', a_sigma(i)) - h(a_i, a_sigma(i))
 tau_{a_sigma(i)} <= tau_{a_sigma(i')}). The new permutation agrees with
 i -> L+1-i on 1..i. Induct. QED
 
-**Lemma 7.6 (the number M(mu)).** Let L be admissible and let
+**Lemma 7.6 (the number M(mu)).** Let L >= 1 be admissible and let
 a_1, ..., a_L be the letters of K, each k repeated L mu_k times, listed
 in the order by t/s that defines q. Then
 M(mu) = (1/L) sum_{i=1..L} h(a_i, a_{L+1-i}), and M(mu) does not depend
@@ -928,7 +935,7 @@ where h0 depends only on the two ratios. So M(mu) = sum_k mu_k log_2 s_k
 the order among letters with equal ratio. QED
 
 *Proof that rate(w) <= M(mu) when det M < 0.* Let w have frequencies mu
-and length L, and let a_1..a_L be as in Lemma 7.6. Choose a bijection r
+and length L >= 1, and let a_1..a_L be as in Lemma 7.6. Choose a bijection r
 from positions to {1..L} with l_i = a_{r(i)}. Then
 (l_i, l_{i+1}) = (a_j, a_sigma(j)) for j = r(i) and the permutation
 sigma = r o (shift) o r^{-1}. By Lemmas 7.3, 7.5 and 7.6,
@@ -966,9 +973,10 @@ Using Fact 0.1 (2 min <= rho <= 2 max) for X and for each X_i:
     rho(X) <= 2 max(X) <= 2^J prod max(X_i) <= 2^J chi^{2J} prod min(X_i)
            <= chi^{2J} prod rho(X_i).   QED
 
-Write mu_k = m_k/n_k in lowest terms. L mu_k is an integer exactly when
-n_k divides L, so L is admissible exactly when L is a multiple of
-L0 := lcm of the n_k, the least admissible length. For an admissible L
+Write mu_k = m_k/n_k in lowest terms with n_k >= 1. For an integer L >= 1,
+L mu_k is an integer exactly when n_k divides L, so the admissible lengths
+are the positive multiples of L0 := lcm of the n_k. Hence L0 >= 1 is itself
+admissible, and it is the least admissible length. For an admissible L
 let a_1..a_L be as in Lemma 7.6.
 
 *The block word.* For admissible L >= 2 L0 let w_blk(L) be the
@@ -1016,19 +1024,36 @@ The criteria. By Theorem B a word is realizable if and only if
 rho(P) < 1, that is rate < 0, and rate = 0 never happens (Lemma 6.3).
 If m(mu) >= 0 then rate(w) >= 0 for every word with frequencies mu, so
 none is realizable. If M(mu) <= 0 then rate(w) <= 0, hence rate(w) < 0,
-for every such word, so all are realizable. If m(mu) < 0 < M(mu), then
+for every such word of length L >= 1, so all of these are realizable. If m(mu) < 0 < M(mu), then
 by (7.4) and (7.5), for every admissible L larger than a bound depending
 only on M, K and mu, rate(w_blk(L)) < 0 and rate(w_pair(L)) > 0: the
 first word is realizable and the second is not.
+
+*Remark (the condition L >= 1 in (i)).* Take B2 with (a,b) = (2,1),
+K = {2} and mu_2 = 1. Then det M = -1 and
+M(mu) = m(mu) = r_2 = log_2((1 + sqrt(5))/4) < 0, and the words with
+frequencies mu and length L >= 1 are the constant words 2^L. Each of them is
+realizable: x_i = 1 for all i is a closed lap for c = 1, since
+4 = 2 + 1 + 1. The empty word also contains the letter 2 exactly 0 mu_2
+times, but no closed lap has length 0. So the criterion for M(mu) <= 0 is a
+statement about nonempty words.
 
 **Proof of Part C(ii).** Let det M > 0. The inequality rate(w) <= m(mu)
 and the strictness statement are 7.2. So every limit of rates is
 <= m(mu), and by (7.4) the words w_blk(L) have rates tending to m(mu):
 m(mu) is the supremum (indeed the maximum) of the limits. If
-m(mu) <= 0 then every word with frequencies mu, of every length, has
+m(mu) <= 0 then every word with frequencies mu, of every length L >= 1, has
 rate <= 0, hence < 0 (Lemma 6.3), and is realizable. If m(mu) > 0 then
 by (7.4), rate(w_blk(L)) > 0 for every large admissible L, and these
 words are not realizable. This completes Part C. QED
+
+*Remark (the condition L >= 1 in (ii)).* Take B1 with M = [[2,1],[1,2]],
+c0 = f0 = 1, K = {(2,2)} and weight 1. Then det M = 3 and
+m(mu) = log_2(3/4) < 0, and the words with frequencies mu and length L >= 1
+are the constant words (2,2)^L. Each of them is realizable, by the closed lap
+x_i = y_i = 1 for the offsets c = f = 1, since 4 = 2 + 1 + 1. Again the empty
+word has the right letter counts but is not the word of a closed lap, so
+"every length" means every length L >= 1.
 
 ## 8. Proof of Part D
 
@@ -1093,3 +1118,51 @@ lower bound of S/L for all positive odd c. This completes Part D. QED
 Nothing is claimed here about the minimum of R or Z, about cyclic products
 of matrices larger than 2 by 2, or about classifying realizable words
 for a prescribed value of the multiplier N in Part B.
+
+## 10. What the external script computes
+
+No step above uses the program. It evaluates the statements on finitely many
+examples and proves none of them in general. Unless "double precision" is
+said below, it computes with integers, with fractions, or with integer
+enclosures of square roots to about 160 bits; there an equality of two
+spectral radii means only that their enclosures overlap.
+
+- `cycles` (Lemmas 4.1 and 4.2): the rules for C- and C+ give Hamiltonian
+  cycles for 3 <= n <= 60, and for n = 6 the two cycles named in the
+  statement.
+- `part_a`, `four_letter` (Section 5): for random M and D_i with
+  3 <= n <= 7, the trace Z over all cyclic orders is largest at C- or C+, or
+  constant if det M = 0. The same comparison for R is also made in double
+  precision, with relative tolerance 10^-12; by Lemma 1.2(b) it follows from
+  the one for Z. The four-letter identity is expanded as a polynomial
+  identity.
+- `exchanges` (Section 4): the reversals in the proofs of Lemmas 4.1 and 4.2,
+  carried out on cycles with 3 <= n <= 14.
+- `variational` (Sections 2 and 3): Proposition 2.1 and the mixed derivative
+  of Lemma 3.2 in double precision; only the algebraic step before (3.1) is
+  computed with fractions.
+- `realizable`, `one_ordering` (Section 6): Theorem B on words of length 1 to
+  5, with the laps written out, and on multisets of 3 to 6 letters.
+- `short_words` (7.2 and 7.3): the inequalities for rate(w) on all orderings
+  of some multisets of 1 to 8 letters.
+- `long_words` (7.4): in double precision, the submodularity of h (Lemma 7.4)
+  and the rates of words of length 405 to 427. Each kind of word is compared
+  with its own bound: w_blk(L) with 2 |K| log_2 chi / L from (7.4), w_pair(L)
+  with (2 (|K|^2 + 1) log_2 chi + G3)/L from (7.5), and w_mix(n1,n2) with
+  C0/L from (7.6). The deviation has to be at most the smaller of this bound
+  and 0.02, plus 10^-9 for rounding. The number 0.02 is a choice of the
+  program for these examples and is not a claim of Section 7. The rates are
+  also compared with m(mu) and, if det M < 0, with M(mu). In the examples that
+  double precision places at det M < 0 and m(mu) < 0 < M(mu), the integer
+  criterion of Theorem B then shows that w_blk(L) is realizable and w_pair(L)
+  is not, for four lengths L. In those with det M > 0 it agrees with the sign
+  of m(mu) on w_blk(L).
+- `floor`, `floor_direct` (Section 8): no word up to a given length with
+  S/L <= theta(a,b) satisfies the criterion of Theorem B, cycles found by
+  running the recurrence lie above theta(a,b), and no violation of
+  r_k >= lin(k) is found for 1 <= k <= 24. In double precision, some realizable words of length 400
+  have S/L within 0.012 of theta(a,b).
+
+Each of these computations is also run with one or two wrong inputs, for
+example with C- and C+ exchanged, and has to fail there. This shows that it
+can fail, not that every single comparison in it can.

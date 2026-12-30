@@ -1,4 +1,4 @@
-# The sign of det M decides which cyclic order maximizes the spectral radius of a product of matrices D\_i M, for a nonnegative 2 by 2 matrix M and positive diagonal D\_i (Lean 4)
+# Extremal cyclic orders of 2 by 2 matrix products (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
